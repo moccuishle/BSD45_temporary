@@ -968,6 +968,23 @@ void *JIT_TrialAlloc::GenAllocArray(Flags flags)
     // If this is the allocator for use from unmanaged code, ECX contains the
     // element type descriptor, or the CorElementType.
 
+    // BSD45: the NO_FRAME allocators (fastObjectArrayAllocator / fastPrimitiveArrayAllocator)
+    // are called from EDG-compiled C++ as cdecl: arg1=[esp+4], arg2=[esp+8].
+    if (flags & NO_FRAME)
+    {
+        // mov ecx, [esp+4]
+        sl.Emit8(0x8b);
+        sl.Emit8(0x4c);
+        sl.Emit8(0x24);
+        sl.Emit8(0x04);
+
+        // mov edx, [esp+8]
+        sl.Emit8(0x8b);
+        sl.Emit8(0x54);
+        sl.Emit8(0x24);
+        sl.Emit8(0x08);
+    }
+
     // We need to save ECX for later
 
     // push ecx
@@ -1167,13 +1184,17 @@ void *JIT_TrialAlloc::GenAllocString(Flags flags)
     CodeLabel *noLock  = sl.NewCodeLabel();
     CodeLabel *noAlloc = sl.NewCodeLabel();
 
-    // We were passed the number of characters in ECX
+    // BSD45: EDG-compiled callers (fastStringAllocator / FCall FastAllocateString) are cdecl,
+    // so the character count arrives at [esp+4], not in ECX.
 
-    // push ecx
-    sl.X86EmitPushReg(kECX);
+    // mov eax, [esp+4]
+    sl.Emit8(0x8b);
+    sl.Emit8(0x44);
+    sl.Emit8(0x24);
+    sl.Emit8(0x04);
 
-    // mov eax, ecx
-    sl.Emit16(0xc18b);
+    // push eax (save count for later pop ecx)
+    sl.X86EmitPushReg(kEAX);
 
     // we need to load the method table for string from the global
 
