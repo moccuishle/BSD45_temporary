@@ -502,11 +502,7 @@ __declspec (naked) void ResolveWorkerChainLookupAsmStub()
 #ifndef _MSC_VER
 
 //@ROTORTODO: What do we do with these?
-void ResolveWorkerAsmStub()
-{
-    _ASSERTE(!"NYI");
-}
-
+// ResolveWorkerAsmStub is implemented in asmhelpers.s for the BSD45 port.
 void InContextTPDispatchAsmStub()
 {
     _ASSERTE(!"NYI");
@@ -527,10 +523,7 @@ void DispatchInterfaceCallWorkerAsmStub()
     _ASSERTE(!"NYI");
 }
 
-void BackPatchWorkerAsmStub()
-{
-    _ASSERTE(!"NYI");
-}
+// BackPatchWorkerAsmStub is implemented in asmhelpers.s for the BSD45 port.
 
 #else
 

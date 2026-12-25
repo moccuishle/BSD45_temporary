@@ -887,3 +887,65 @@ _ProfileTailcallNaked:
     pop %edx
     pop %ecx
     ret $12
+_ResolveWorkerAsmStub:
+.globl _ResolveWorkerAsmStub
+    push %ecx
+    push %edx
+    lea 16(%esp), %edx
+    push %edx
+    lea 24(%esp), %edx
+    push %edx
+    push %ebp
+    push %esp
+    push %ebx
+    push %esp
+    push %esi
+    push %esp
+    push %edi
+    push %esp
+    lea 40(%esp), %edx
+    push %edx
+    lea 4(%esp), %edx
+    push %edx
+    mov 56(%esp), %eax
+    push %eax
+    push %ecx
+    mov 68(%esp), %edx
+    push %edx
+    mov 76(%esp), %edx
+    push %edx
+    call _ResolveWorkerStatic__22VirtualCallStubManagerSFPCUcPPPCUcP6ObjectUiP9MachStateP17ArgumentRegisters
+    add $24, %esp
+    mov 4(%esp), %edi
+    mov 12(%esp), %esi
+    mov 20(%esp), %ebx
+    mov 28(%esp), %ebp
+    add $40, %esp
+    pop %edx
+    pop %ecx
+    add $8, %esp
+    jmp *%eax
+_BackPatchWorkerAsmStub:
+.globl _BackPatchWorkerAsmStub
+    push %ebp
+    mov %esp, %ebp
+    push %eax
+    push %ebx
+    push %ecx
+    push %edx
+    push %esi
+    push %edi
+    mov 8(%ebp), %ebx
+    push %eax
+    push %ebx
+    call _BackPatchWorkerStatic__22VirtualCallStubManagerSFPCUcPPPCUc
+    add $8, %esp
+    pop %edi
+    pop %esi
+    pop %edx
+    pop %ecx
+    pop %ebx
+    pop %eax
+    mov %ebp, %esp
+    pop %ebp
+    ret
