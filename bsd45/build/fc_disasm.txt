@@ -1,0 +1,540 @@
+﻿
+build\runtime_wks_fresh.bin:     file format elf32-i386
+
+
+Disassembly of section .text:
+
+083d1414 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind>:
+ 83d1414:	55                   	push   %ebp
+ 83d1415:	89 e5                	mov    %esp,%ebp
+ 83d1417:	81 ec 58 01 00 00    	sub    $0x158,%esp
+ 83d141d:	57                   	push   %edi
+ 83d141e:	56                   	push   %esi
+ 83d141f:	53                   	push   %ebx
+ 83d1420:	e8 b7 ec 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1425:	8b 00                	mov    (%eax),%eax
+ 83d1427:	89 45 c4             	mov    %eax,-0x3c(%ebp)
+ 83d142a:	e8 ad ec 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d142f:	89 e9                	mov    %ebp,%ecx
+ 83d1431:	83 c1 c4             	add    $0xffffffc4,%ecx
+ 83d1434:	89 08                	mov    %ecx,(%eax)
+ 83d1436:	c6 45 c8 01          	movb   $0x1,-0x38(%ebp)
+ 83d143a:	c7 45 cc cc f9 8e 08 	movl   $0x88ef9cc,-0x34(%ebp)
+ 83d1441:	89 ef                	mov    %ebp,%edi
+ 83d1443:	83 c7 bc             	add    $0xffffffbc,%edi
+ 83d1446:	89 7d d0             	mov    %edi,-0x30(%ebp)
+ 83d1449:	e8 06 ec 49 00       	call   8870054 <___edg_eh_state>
+ 83d144e:	66 8b 00             	mov    (%eax),%ax
+ 83d1451:	66 89 45 d8          	mov    %ax,-0x28(%ebp)
+ 83d1455:	e8 fa eb 49 00       	call   8870054 <___edg_eh_state>
+ 83d145a:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d145f:	c7 85 bc fe ff ff 00 	movl   $0x0,-0x144(%ebp)
+ 83d1466:	00 00 00 
+ 83d1469:	c7 85 b4 fe ff ff 00 	movl   $0x0,-0x14c(%ebp)
+ 83d1470:	00 00 00 
+ 83d1473:	c6 85 ac fe ff ff 00 	movb   $0x0,-0x154(%ebp)
+ 83d147a:	a1 34 1b 91 08       	mov    0x8911b34,%eax
+ 83d147f:	ff d0                	call   *%eax
+ 83d1481:	8b 40 0c             	mov    0xc(%eax),%eax
+ 83d1484:	89 85 b0 fe ff ff    	mov    %eax,-0x150(%ebp)
+ 83d148a:	c7 85 b8 fe ff ff 01 	movl   $0x1,-0x148(%ebp)
+ 83d1491:	00 00 00 
+ 83d1494:	c7 85 d0 fe ff ff 00 	movl   $0x0,-0x130(%ebp)
+ 83d149b:	00 00 00 
+ 83d149e:	c7 85 dc fe ff ff 00 	movl   $0x0,-0x124(%ebp)
+ 83d14a5:	00 00 00 
+ 83d14a8:	c7 85 e0 fe ff ff 00 	movl   $0x0,-0x120(%ebp)
+ 83d14af:	00 00 00 
+ 83d14b2:	c7 85 a8 fe ff ff 00 	movl   $0x0,-0x158(%ebp)
+ 83d14b9:	00 00 00 
+ 83d14bc:	e8 1b ec 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d14c1:	8b 00                	mov    (%eax),%eax
+ 83d14c3:	89 45 80             	mov    %eax,-0x80(%ebp)
+ 83d14c6:	e8 11 ec 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d14cb:	89 e9                	mov    %ebp,%ecx
+ 83d14cd:	83 c1 80             	add    $0xffffff80,%ecx
+ 83d14d0:	89 08                	mov    %ecx,(%eax)
+ 83d14d2:	c6 45 84 00          	movb   $0x0,-0x7c(%ebp)
+ 83d14d6:	c7 45 b0 e4 f9 8e 08 	movl   $0x88ef9e4,-0x50(%ebp)
+ 83d14dd:	c7 45 b4 00 00 00 00 	movl   $0x0,-0x4c(%ebp)
+ 83d14e4:	e8 6b eb 49 00       	call   8870054 <___edg_eh_state>
+ 83d14e9:	66 8b 00             	mov    (%eax),%ax
+ 83d14ec:	66 89 45 b8          	mov    %ax,-0x48(%ebp)
+ 83d14f0:	8d 45 88             	lea    -0x78(%ebp),%eax
+ 83d14f3:	50                   	push   %eax
+ 83d14f4:	e8 37 6b 4c 00       	call   8898030 <__setjmp>
+ 83d14f9:	83 c4 04             	add    $0x4,%esp
+ 83d14fc:	85 c0                	test   %eax,%eax
+ 83d14fe:	0f 85 9c 01 00 00    	jne    83d16a0 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x28c>
+ 83d1504:	8d b5 c0 fe ff ff    	lea    -0x140(%ebp),%esi
+ 83d150a:	90                   	nop
+ 83d150b:	90                   	nop
+ 83d150c:	83 bd b8 fe ff ff 02 	cmpl   $0x2,-0x148(%ebp)
+ 83d1513:	0f 85 2b 01 00 00    	jne    83d1644 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x230>
+ 83d1519:	6a 01                	push   $0x1
+ 83d151b:	8d 9d c8 fe ff ff    	lea    -0x138(%ebp),%ebx
+ 83d1521:	53                   	push   %ebx
+ 83d1522:	e8 f1 91 02 00       	call   83fa718 <_Init__10EECodeInfoSFv+0x2b90>
+ 83d1527:	83 c4 08             	add    $0x8,%esp
+ 83d152a:	89 5d bc             	mov    %ebx,-0x44(%ebp)
+ 83d152d:	e8 22 eb 49 00       	call   8870054 <___edg_eh_state>
+ 83d1532:	66 c7 00 00 00       	movw   $0x0,(%eax)
+ 83d1537:	6a 01                	push   $0x1
+ 83d1539:	a1 34 1b 91 08       	mov    0x8911b34,%eax
+ 83d153e:	ff d0                	call   *%eax
+ 83d1540:	ff 70 0c             	push   0xc(%eax)
+ 83d1543:	56                   	push   %esi
+ 83d1544:	e8 97 a2 02 00       	call   83fb7e0 <_ComputeMarshalingRequired__17NDirectMethodDescFv+0xb10>
+ 83d1549:	83 c4 0c             	add    $0xc,%esp
+ 83d154c:	89 75 c0             	mov    %esi,-0x40(%ebp)
+ 83d154f:	e8 00 eb 49 00       	call   8870054 <___edg_eh_state>
+ 83d1554:	66 c7 00 01 00       	movw   $0x1,(%eax)
+ 83d1559:	ff 75 18             	push   0x18(%ebp)
+ 83d155c:	ff 75 14             	push   0x14(%ebp)
+ 83d155f:	ff 75 10             	push   0x10(%ebp)
+ 83d1562:	ff 75 0c             	push   0xc(%ebp)
+ 83d1565:	ff 75 08             	push   0x8(%ebp)
+ 83d1568:	e8 17 75 01 00       	call   83e8a84 <_findClassInternal__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind>
+ 83d156d:	83 c4 14             	add    $0x14,%esp
+ 83d1570:	89 85 bc fe ff ff    	mov    %eax,-0x144(%ebp)
+ 83d1576:	ff 75 18             	push   0x18(%ebp)
+ 83d1579:	ff b5 bc fe ff ff    	push   -0x144(%ebp)
+ 83d157f:	ff 75 08             	push   0x8(%ebp)
+ 83d1582:	e8 4d 72 01 00       	call   83e87d4 <_CheckTokenKind__7CEEInfoFP21CORINFO_CLASS_STRUCT_16CorInfoTokenKind>
+ 83d1587:	83 c4 0c             	add    $0xc,%esp
+ 83d158a:	c7 85 c4 fe ff ff 00 	movl   $0x0,-0x13c(%ebp)
+ 83d1591:	00 00 00 
+ 83d1594:	e8 bb ea 49 00       	call   8870054 <___edg_eh_state>
+ 83d1599:	66 c7 00 00 00       	movw   $0x0,(%eax)
+ 83d159e:	6a 02                	push   $0x2
+ 83d15a0:	56                   	push   %esi
+ 83d15a1:	e8 3e a5 02 00       	call   83fbae4 <_ComputeMarshalingRequired__17NDirectMethodDescFv+0xe14>
+ 83d15a6:	83 c4 08             	add    $0x8,%esp
+ 83d15a9:	e8 a6 ea 49 00       	call   8870054 <___edg_eh_state>
+ 83d15ae:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d15b3:	83 bd cc fe ff ff 00 	cmpl   $0x0,-0x134(%ebp)
+ 83d15ba:	74 40                	je     83d15fc <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x1e8>
+ 83d15bc:	ff b5 c8 fe ff ff    	push   -0x138(%ebp)
+ 83d15c2:	e8 0d 5d 02 00       	call   83f72d4 <_BackoutJitData__10CEEJitInfoFP11IJitManager+0x29b0>
+ 83d15c7:	83 c4 04             	add    $0x4,%esp
+ 83d15ca:	85 c0                	test   %eax,%eax
+ 83d15cc:	0f 85 be 00 00 00    	jne    83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d15d2:	8b 95 c8 fe ff ff    	mov    -0x138(%ebp),%edx
+ 83d15d8:	c7 42 08 01 00 00 00 	movl   $0x1,0x8(%edx)
+ 83d15df:	a1 5c 83 91 08       	mov    0x891835c,%eax
+ 83d15e4:	85 c0                	test   %eax,%eax
+ 83d15e6:	0f 84 a4 00 00 00    	je     83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d15ec:	52                   	push   %edx
+ 83d15ed:	e8 0a 28 21 00       	call   85e3dfc <_RareDisablePreemptiveGC__6ThreadFv>
+ 83d15f2:	83 c4 04             	add    $0x4,%esp
+ 83d15f5:	e9 96 00 00 00       	jmp    83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d15fa:	90                   	nop
+ 83d15fb:	90                   	nop
+ 83d15fc:	83 bd c8 fe ff ff 00 	cmpl   $0x0,-0x138(%ebp)
+ 83d1603:	0f 84 87 00 00 00    	je     83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d1609:	ff b5 c8 fe ff ff    	push   -0x138(%ebp)
+ 83d160f:	e8 c0 5c 02 00       	call   83f72d4 <_BackoutJitData__10CEEJitInfoFP11IJitManager+0x29b0>
+ 83d1614:	83 c4 04             	add    $0x4,%esp
+ 83d1617:	85 c0                	test   %eax,%eax
+ 83d1619:	74 75                	je     83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d161b:	8b 95 c8 fe ff ff    	mov    -0x138(%ebp),%edx
+ 83d1621:	c7 42 08 00 00 00 00 	movl   $0x0,0x8(%edx)
+ 83d1628:	8b 42 04             	mov    0x4(%edx),%eax
+ 83d162b:	a8 5f                	test   $0x5f,%al
+ 83d162d:	75 09                	jne    83d1638 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x224>
+ 83d162f:	83 3d 44 e5 8b 08 00 	cmpl   $0x0,0x88be544
+ 83d1636:	74 58                	je     83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d1638:	52                   	push   %edx
+ 83d1639:	e8 06 3b 21 00       	call   85e5144 <_RareEnablePreemptiveGC__6ThreadFv>
+ 83d163e:	83 c4 04             	add    $0x4,%esp
+ 83d1641:	eb 4d                	jmp    83d1690 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x27c>
+ 83d1643:	90                   	nop
+ 83d1644:	83 bd b8 fe ff ff 01 	cmpl   $0x1,-0x148(%ebp)
+ 83d164b:	0f 85 bb fe ff ff    	jne    83d150c <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0xf8>
+ 83d1651:	c7 85 d4 fe ff ff 00 	movl   $0x0,-0x12c(%ebp)
+ 83d1658:	00 00 00 
+ 83d165b:	c7 85 d8 fe ff ff 00 	movl   $0x0,-0x128(%ebp)
+ 83d1662:	00 00 00 
+ 83d1665:	c7 85 e0 fe ff ff 03 	movl   $0x3,-0x120(%ebp)
+ 83d166c:	00 00 00 
+ 83d166f:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1675:	50                   	push   %eax
+ 83d1676:	e8 ad 4e 4a 00       	call   8876528 <_PAL_TryHelper>
+ 83d167b:	83 c4 04             	add    $0x4,%esp
+ 83d167e:	c7 85 b8 fe ff ff 02 	movl   $0x2,-0x148(%ebp)
+ 83d1685:	00 00 00 
+ 83d1688:	e9 7f fe ff ff       	jmp    83d150c <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0xf8>
+ 83d168d:	90                   	nop
+ 83d168e:	90                   	nop
+ 83d168f:	90                   	nop
+ 83d1690:	e8 bf e9 49 00       	call   8870054 <___edg_eh_state>
+ 83d1695:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d169a:	e9 9d 00 00 00       	jmp    83d173c <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x328>
+ 83d169f:	90                   	nop
+ 83d16a0:	e8 af e9 49 00       	call   8870054 <___edg_eh_state>
+ 83d16a5:	83 78 04 01          	cmpl   $0x1,0x4(%eax)
+ 83d16a9:	75 6d                	jne    83d1718 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x304>
+ 83d16ab:	e8 a4 e9 49 00       	call   8870054 <___edg_eh_state>
+ 83d16b0:	8b 40 08             	mov    0x8(%eax),%eax
+ 83d16b3:	8b 18                	mov    (%eax),%ebx
+ 83d16b5:	e8 a6 df 49 00       	call   886f660 <___exception_caught>
+ 83d16ba:	89 9d a8 fe ff ff    	mov    %ebx,-0x158(%ebp)
+ 83d16c0:	8a 85 dc fe ff ff    	mov    -0x124(%ebp),%al
+ 83d16c6:	24 01                	and    $0x1,%al
+ 83d16c8:	74 29                	je     83d16f3 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x2df>
+ 83d16ca:	8b 7b 18             	mov    0x18(%ebx),%edi
+ 83d16cd:	89 bd b4 fe ff ff    	mov    %edi,-0x14c(%ebp)
+ 83d16d3:	57                   	push   %edi
+ 83d16d4:	ff b5 b0 fe ff ff    	push   -0x150(%ebp)
+ 83d16da:	e8 19 85 f5 ff       	call   8329bf8 <_UnwindAndContinueRethrowHelperInsideCatch__FP5FrameP9Exception>
+ 83d16df:	83 c4 08             	add    $0x8,%esp
+ 83d16e2:	c6 85 ac fe ff ff 01 	movb   $0x1,-0x154(%ebp)
+ 83d16e9:	8a 85 dc fe ff ff    	mov    -0x124(%ebp),%al
+ 83d16ef:	24 01                	and    $0x1,%al
+ 83d16f1:	75 1e                	jne    83d1711 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x2fd>
+ 83d16f3:	6a 01                	push   $0x1
+ 83d16f5:	6a 04                	push   $0x4
+ 83d16f7:	68 cc ed 8e 08       	push   $0x88eedcc
+ 83d16fc:	e8 87 e6 49 00       	call   886fd88 <___throw_setup>
+ 83d1701:	83 c4 0c             	add    $0xc,%esp
+ 83d1704:	8b 8d a8 fe ff ff    	mov    -0x158(%ebp),%ecx
+ 83d170a:	89 08                	mov    %ecx,(%eax)
+ 83d170c:	e8 a3 df 49 00       	call   886f6b4 <___throw>
+ 83d1711:	e8 f6 e6 49 00       	call   886fe0c <___free_thrown_object>
+ 83d1716:	eb 24                	jmp    83d173c <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x328>
+ 83d1718:	8d 85 b8 fe ff ff    	lea    -0x148(%ebp),%eax
+ 83d171e:	50                   	push   %eax
+ 83d171f:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1725:	50                   	push   %eax
+ 83d1726:	8d 85 bc fe ff ff    	lea    -0x144(%ebp),%eax
+ 83d172c:	50                   	push   %eax
+ 83d172d:	e8 ca e7 49 00       	call   886fefc <___suppress_optim_on_vars_in_try>
+ 83d1732:	83 c4 0c             	add    $0xc,%esp
+ 83d1735:	e9 ca fd ff ff       	jmp    83d1504 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0xf0>
+ 83d173a:	90                   	nop
+ 83d173b:	90                   	nop
+ 83d173c:	e8 9b e9 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1741:	8b 7d 80             	mov    -0x80(%ebp),%edi
+ 83d1744:	89 38                	mov    %edi,(%eax)
+ 83d1746:	83 bd a8 fe ff ff 00 	cmpl   $0x0,-0x158(%ebp)
+ 83d174d:	75 19                	jne    83d1768 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x354>
+ 83d174f:	6a 00                	push   $0x0
+ 83d1751:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1757:	50                   	push   %eax
+ 83d1758:	e8 ef 4d 4a 00       	call   887654c <_PAL_EndTryHelper>
+ 83d175d:	83 c4 08             	add    $0x8,%esp
+ 83d1760:	89 85 b8 fe ff ff    	mov    %eax,-0x148(%ebp)
+ 83d1766:	eb 0a                	jmp    83d1772 <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x35e>
+ 83d1768:	c7 85 b8 fe ff ff 00 	movl   $0x0,-0x148(%ebp)
+ 83d176f:	00 00 00 
+ 83d1772:	83 bd b8 fe ff ff 00 	cmpl   $0x0,-0x148(%ebp)
+ 83d1779:	0f 85 3d fd ff ff    	jne    83d14bc <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0xa8>
+ 83d177f:	80 bd ac fe ff ff 00 	cmpb   $0x0,-0x154(%ebp)
+ 83d1786:	74 14                	je     83d179c <_findClass__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind+0x388>
+ 83d1788:	ff b5 b4 fe ff ff    	push   -0x14c(%ebp)
+ 83d178e:	ff b5 b0 fe ff ff    	push   -0x150(%ebp)
+ 83d1794:	e8 63 85 f5 ff       	call   8329cfc <_UnwindAndContinueRethrowHelperAfterCatch__FP5FrameP9Exception>
+ 83d1799:	83 c4 08             	add    $0x8,%esp
+ 83d179c:	8b 9d bc fe ff ff    	mov    -0x144(%ebp),%ebx
+ 83d17a2:	e8 ad e8 49 00       	call   8870054 <___edg_eh_state>
+ 83d17a7:	66 8b 4d d8          	mov    -0x28(%ebp),%cx
+ 83d17ab:	66 89 08             	mov    %cx,(%eax)
+ 83d17ae:	e8 29 e9 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d17b3:	8b 7d c4             	mov    -0x3c(%ebp),%edi
+ 83d17b6:	89 38                	mov    %edi,(%eax)
+ 83d17b8:	89 d8                	mov    %ebx,%eax
+ 83d17ba:	8d a5 9c fe ff ff    	lea    -0x164(%ebp),%esp
+ 83d17c0:	5b                   	pop    %ebx
+ 83d17c1:	5e                   	pop    %esi
+ 83d17c2:	5f                   	pop    %edi
+ 83d17c3:	c9                   	leave
+ 83d17c4:	c3                   	ret
+ 83d17c5:	00 00                	add    %al,(%eax)
+	...
+
+083d17c8 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_>:
+ 83d17c8:	55                   	push   %ebp
+ 83d17c9:	89 e5                	mov    %esp,%ebp
+ 83d17cb:	81 ec 58 01 00 00    	sub    $0x158,%esp
+ 83d17d1:	57                   	push   %edi
+ 83d17d2:	56                   	push   %esi
+ 83d17d3:	53                   	push   %ebx
+ 83d17d4:	e8 03 e9 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d17d9:	8b 00                	mov    (%eax),%eax
+ 83d17db:	89 45 c4             	mov    %eax,-0x3c(%ebp)
+ 83d17de:	e8 f9 e8 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d17e3:	89 e9                	mov    %ebp,%ecx
+ 83d17e5:	83 c1 c4             	add    $0xffffffc4,%ecx
+ 83d17e8:	89 08                	mov    %ecx,(%eax)
+ 83d17ea:	c6 45 c8 01          	movb   $0x1,-0x38(%ebp)
+ 83d17ee:	c7 45 cc f0 f9 8e 08 	movl   $0x88ef9f0,-0x34(%ebp)
+ 83d17f5:	89 ef                	mov    %ebp,%edi
+ 83d17f7:	83 c7 bc             	add    $0xffffffbc,%edi
+ 83d17fa:	89 7d d0             	mov    %edi,-0x30(%ebp)
+ 83d17fd:	e8 52 e8 49 00       	call   8870054 <___edg_eh_state>
+ 83d1802:	66 8b 00             	mov    (%eax),%ax
+ 83d1805:	66 89 45 d8          	mov    %ax,-0x28(%ebp)
+ 83d1809:	e8 46 e8 49 00       	call   8870054 <___edg_eh_state>
+ 83d180e:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d1813:	c7 85 bc fe ff ff 00 	movl   $0x0,-0x144(%ebp)
+ 83d181a:	00 00 00 
+ 83d181d:	c7 85 b4 fe ff ff 00 	movl   $0x0,-0x14c(%ebp)
+ 83d1824:	00 00 00 
+ 83d1827:	c6 85 ac fe ff ff 00 	movb   $0x0,-0x154(%ebp)
+ 83d182e:	a1 34 1b 91 08       	mov    0x8911b34,%eax
+ 83d1833:	ff d0                	call   *%eax
+ 83d1835:	8b 40 0c             	mov    0xc(%eax),%eax
+ 83d1838:	89 85 b0 fe ff ff    	mov    %eax,-0x150(%ebp)
+ 83d183e:	c7 85 b8 fe ff ff 01 	movl   $0x1,-0x148(%ebp)
+ 83d1845:	00 00 00 
+ 83d1848:	c7 85 d0 fe ff ff 00 	movl   $0x0,-0x130(%ebp)
+ 83d184f:	00 00 00 
+ 83d1852:	c7 85 dc fe ff ff 00 	movl   $0x0,-0x124(%ebp)
+ 83d1859:	00 00 00 
+ 83d185c:	c7 85 e0 fe ff ff 00 	movl   $0x0,-0x120(%ebp)
+ 83d1863:	00 00 00 
+ 83d1866:	c7 85 a8 fe ff ff 00 	movl   $0x0,-0x158(%ebp)
+ 83d186d:	00 00 00 
+ 83d1870:	e8 67 e8 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1875:	8b 00                	mov    (%eax),%eax
+ 83d1877:	89 45 80             	mov    %eax,-0x80(%ebp)
+ 83d187a:	e8 5d e8 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d187f:	89 e9                	mov    %ebp,%ecx
+ 83d1881:	83 c1 80             	add    $0xffffff80,%ecx
+ 83d1884:	89 08                	mov    %ecx,(%eax)
+ 83d1886:	c6 45 84 00          	movb   $0x0,-0x7c(%ebp)
+ 83d188a:	c7 45 b0 08 fa 8e 08 	movl   $0x88efa08,-0x50(%ebp)
+ 83d1891:	c7 45 b4 00 00 00 00 	movl   $0x0,-0x4c(%ebp)
+ 83d1898:	e8 b7 e7 49 00       	call   8870054 <___edg_eh_state>
+ 83d189d:	66 8b 00             	mov    (%eax),%ax
+ 83d18a0:	66 89 45 b8          	mov    %ax,-0x48(%ebp)
+ 83d18a4:	8d 45 88             	lea    -0x78(%ebp),%eax
+ 83d18a7:	50                   	push   %eax
+ 83d18a8:	e8 83 67 4c 00       	call   8898030 <__setjmp>
+ 83d18ad:	83 c4 04             	add    $0x4,%esp
+ 83d18b0:	85 c0                	test   %eax,%eax
+ 83d18b2:	0f 85 88 01 00 00    	jne    83d1a40 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x278>
+ 83d18b8:	8d b5 c0 fe ff ff    	lea    -0x140(%ebp),%esi
+ 83d18be:	90                   	nop
+ 83d18bf:	90                   	nop
+ 83d18c0:	83 bd b8 fe ff ff 02 	cmpl   $0x2,-0x148(%ebp)
+ 83d18c7:	0f 85 17 01 00 00    	jne    83d19e4 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x21c>
+ 83d18cd:	6a 01                	push   $0x1
+ 83d18cf:	8d 9d c8 fe ff ff    	lea    -0x138(%ebp),%ebx
+ 83d18d5:	53                   	push   %ebx
+ 83d18d6:	e8 3d 8e 02 00       	call   83fa718 <_Init__10EECodeInfoSFv+0x2b90>
+ 83d18db:	83 c4 08             	add    $0x8,%esp
+ 83d18de:	89 5d bc             	mov    %ebx,-0x44(%ebp)
+ 83d18e1:	e8 6e e7 49 00       	call   8870054 <___edg_eh_state>
+ 83d18e6:	66 c7 00 00 00       	movw   $0x0,(%eax)
+ 83d18eb:	6a 01                	push   $0x1
+ 83d18ed:	a1 34 1b 91 08       	mov    0x8911b34,%eax
+ 83d18f2:	ff d0                	call   *%eax
+ 83d18f4:	ff 70 0c             	push   0xc(%eax)
+ 83d18f7:	56                   	push   %esi
+ 83d18f8:	e8 e3 9e 02 00       	call   83fb7e0 <_ComputeMarshalingRequired__17NDirectMethodDescFv+0xb10>
+ 83d18fd:	83 c4 0c             	add    $0xc,%esp
+ 83d1900:	89 75 c0             	mov    %esi,-0x40(%ebp)
+ 83d1903:	e8 4c e7 49 00       	call   8870054 <___edg_eh_state>
+ 83d1908:	66 c7 00 01 00       	movw   $0x1,(%eax)
+ 83d190d:	6a 00                	push   $0x0
+ 83d190f:	ff 75 14             	push   0x14(%ebp)
+ 83d1912:	ff 75 10             	push   0x10(%ebp)
+ 83d1915:	ff 75 0c             	push   0xc(%ebp)
+ 83d1918:	ff 75 08             	push   0x8(%ebp)
+ 83d191b:	e8 98 75 01 00       	call   83e8eb8 <_findFieldInternal__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_16CorInfoTokenKind>
+ 83d1920:	83 c4 14             	add    $0x14,%esp
+ 83d1923:	89 85 bc fe ff ff    	mov    %eax,-0x144(%ebp)
+ 83d1929:	c7 85 c4 fe ff ff 00 	movl   $0x0,-0x13c(%ebp)
+ 83d1930:	00 00 00 
+ 83d1933:	e8 1c e7 49 00       	call   8870054 <___edg_eh_state>
+ 83d1938:	66 c7 00 00 00       	movw   $0x0,(%eax)
+ 83d193d:	6a 02                	push   $0x2
+ 83d193f:	56                   	push   %esi
+ 83d1940:	e8 9f a1 02 00       	call   83fbae4 <_ComputeMarshalingRequired__17NDirectMethodDescFv+0xe14>
+ 83d1945:	83 c4 08             	add    $0x8,%esp
+ 83d1948:	e8 07 e7 49 00       	call   8870054 <___edg_eh_state>
+ 83d194d:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d1952:	83 bd cc fe ff ff 00 	cmpl   $0x0,-0x134(%ebp)
+ 83d1959:	74 41                	je     83d199c <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x1d4>
+ 83d195b:	ff b5 c8 fe ff ff    	push   -0x138(%ebp)
+ 83d1961:	e8 6e 59 02 00       	call   83f72d4 <_BackoutJitData__10CEEJitInfoFP11IJitManager+0x29b0>
+ 83d1966:	83 c4 04             	add    $0x4,%esp
+ 83d1969:	85 c0                	test   %eax,%eax
+ 83d196b:	0f 85 bf 00 00 00    	jne    83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d1971:	8b 95 c8 fe ff ff    	mov    -0x138(%ebp),%edx
+ 83d1977:	c7 42 08 01 00 00 00 	movl   $0x1,0x8(%edx)
+ 83d197e:	a1 5c 83 91 08       	mov    0x891835c,%eax
+ 83d1983:	85 c0                	test   %eax,%eax
+ 83d1985:	0f 84 a5 00 00 00    	je     83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d198b:	52                   	push   %edx
+ 83d198c:	e8 6b 24 21 00       	call   85e3dfc <_RareDisablePreemptiveGC__6ThreadFv>
+ 83d1991:	83 c4 04             	add    $0x4,%esp
+ 83d1994:	e9 97 00 00 00       	jmp    83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d1999:	90                   	nop
+ 83d199a:	90                   	nop
+ 83d199b:	90                   	nop
+ 83d199c:	83 bd c8 fe ff ff 00 	cmpl   $0x0,-0x138(%ebp)
+ 83d19a3:	0f 84 87 00 00 00    	je     83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d19a9:	ff b5 c8 fe ff ff    	push   -0x138(%ebp)
+ 83d19af:	e8 20 59 02 00       	call   83f72d4 <_BackoutJitData__10CEEJitInfoFP11IJitManager+0x29b0>
+ 83d19b4:	83 c4 04             	add    $0x4,%esp
+ 83d19b7:	85 c0                	test   %eax,%eax
+ 83d19b9:	74 75                	je     83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d19bb:	8b 95 c8 fe ff ff    	mov    -0x138(%ebp),%edx
+ 83d19c1:	c7 42 08 00 00 00 00 	movl   $0x0,0x8(%edx)
+ 83d19c8:	8b 42 04             	mov    0x4(%edx),%eax
+ 83d19cb:	a8 5f                	test   $0x5f,%al
+ 83d19cd:	75 09                	jne    83d19d8 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x210>
+ 83d19cf:	83 3d 44 e5 8b 08 00 	cmpl   $0x0,0x88be544
+ 83d19d6:	74 58                	je     83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d19d8:	52                   	push   %edx
+ 83d19d9:	e8 66 37 21 00       	call   85e5144 <_RareEnablePreemptiveGC__6ThreadFv>
+ 83d19de:	83 c4 04             	add    $0x4,%esp
+ 83d19e1:	eb 4d                	jmp    83d1a30 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x268>
+ 83d19e3:	90                   	nop
+ 83d19e4:	83 bd b8 fe ff ff 01 	cmpl   $0x1,-0x148(%ebp)
+ 83d19eb:	0f 85 cf fe ff ff    	jne    83d18c0 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0xf8>
+ 83d19f1:	c7 85 d4 fe ff ff 00 	movl   $0x0,-0x12c(%ebp)
+ 83d19f8:	00 00 00 
+ 83d19fb:	c7 85 d8 fe ff ff 00 	movl   $0x0,-0x128(%ebp)
+ 83d1a02:	00 00 00 
+ 83d1a05:	c7 85 e0 fe ff ff 03 	movl   $0x3,-0x120(%ebp)
+ 83d1a0c:	00 00 00 
+ 83d1a0f:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1a15:	50                   	push   %eax
+ 83d1a16:	e8 0d 4b 4a 00       	call   8876528 <_PAL_TryHelper>
+ 83d1a1b:	83 c4 04             	add    $0x4,%esp
+ 83d1a1e:	c7 85 b8 fe ff ff 02 	movl   $0x2,-0x148(%ebp)
+ 83d1a25:	00 00 00 
+ 83d1a28:	e9 93 fe ff ff       	jmp    83d18c0 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0xf8>
+ 83d1a2d:	90                   	nop
+ 83d1a2e:	90                   	nop
+ 83d1a2f:	90                   	nop
+ 83d1a30:	e8 1f e6 49 00       	call   8870054 <___edg_eh_state>
+ 83d1a35:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d1a3a:	e9 9d 00 00 00       	jmp    83d1adc <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x314>
+ 83d1a3f:	90                   	nop
+ 83d1a40:	e8 0f e6 49 00       	call   8870054 <___edg_eh_state>
+ 83d1a45:	83 78 04 01          	cmpl   $0x1,0x4(%eax)
+ 83d1a49:	75 6d                	jne    83d1ab8 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x2f0>
+ 83d1a4b:	e8 04 e6 49 00       	call   8870054 <___edg_eh_state>
+ 83d1a50:	8b 40 08             	mov    0x8(%eax),%eax
+ 83d1a53:	8b 18                	mov    (%eax),%ebx
+ 83d1a55:	e8 06 dc 49 00       	call   886f660 <___exception_caught>
+ 83d1a5a:	89 9d a8 fe ff ff    	mov    %ebx,-0x158(%ebp)
+ 83d1a60:	8a 85 dc fe ff ff    	mov    -0x124(%ebp),%al
+ 83d1a66:	24 01                	and    $0x1,%al
+ 83d1a68:	74 29                	je     83d1a93 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x2cb>
+ 83d1a6a:	8b 7b 18             	mov    0x18(%ebx),%edi
+ 83d1a6d:	89 bd b4 fe ff ff    	mov    %edi,-0x14c(%ebp)
+ 83d1a73:	57                   	push   %edi
+ 83d1a74:	ff b5 b0 fe ff ff    	push   -0x150(%ebp)
+ 83d1a7a:	e8 79 81 f5 ff       	call   8329bf8 <_UnwindAndContinueRethrowHelperInsideCatch__FP5FrameP9Exception>
+ 83d1a7f:	83 c4 08             	add    $0x8,%esp
+ 83d1a82:	c6 85 ac fe ff ff 01 	movb   $0x1,-0x154(%ebp)
+ 83d1a89:	8a 85 dc fe ff ff    	mov    -0x124(%ebp),%al
+ 83d1a8f:	24 01                	and    $0x1,%al
+ 83d1a91:	75 1e                	jne    83d1ab1 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x2e9>
+ 83d1a93:	6a 01                	push   $0x1
+ 83d1a95:	6a 04                	push   $0x4
+ 83d1a97:	68 cc ed 8e 08       	push   $0x88eedcc
+ 83d1a9c:	e8 e7 e2 49 00       	call   886fd88 <___throw_setup>
+ 83d1aa1:	83 c4 0c             	add    $0xc,%esp
+ 83d1aa4:	8b 8d a8 fe ff ff    	mov    -0x158(%ebp),%ecx
+ 83d1aaa:	89 08                	mov    %ecx,(%eax)
+ 83d1aac:	e8 03 dc 49 00       	call   886f6b4 <___throw>
+ 83d1ab1:	e8 56 e3 49 00       	call   886fe0c <___free_thrown_object>
+ 83d1ab6:	eb 24                	jmp    83d1adc <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x314>
+ 83d1ab8:	8d 85 b8 fe ff ff    	lea    -0x148(%ebp),%eax
+ 83d1abe:	50                   	push   %eax
+ 83d1abf:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1ac5:	50                   	push   %eax
+ 83d1ac6:	8d 85 bc fe ff ff    	lea    -0x144(%ebp),%eax
+ 83d1acc:	50                   	push   %eax
+ 83d1acd:	e8 2a e4 49 00       	call   886fefc <___suppress_optim_on_vars_in_try>
+ 83d1ad2:	83 c4 0c             	add    $0xc,%esp
+ 83d1ad5:	e9 de fd ff ff       	jmp    83d18b8 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0xf0>
+ 83d1ada:	90                   	nop
+ 83d1adb:	90                   	nop
+ 83d1adc:	e8 fb e5 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1ae1:	8b 7d 80             	mov    -0x80(%ebp),%edi
+ 83d1ae4:	89 38                	mov    %edi,(%eax)
+ 83d1ae6:	83 bd a8 fe ff ff 00 	cmpl   $0x0,-0x158(%ebp)
+ 83d1aed:	75 19                	jne    83d1b08 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x340>
+ 83d1aef:	6a 00                	push   $0x0
+ 83d1af1:	8d 85 d0 fe ff ff    	lea    -0x130(%ebp),%eax
+ 83d1af7:	50                   	push   %eax
+ 83d1af8:	e8 4f 4a 4a 00       	call   887654c <_PAL_EndTryHelper>
+ 83d1afd:	83 c4 08             	add    $0x8,%esp
+ 83d1b00:	89 85 b8 fe ff ff    	mov    %eax,-0x148(%ebp)
+ 83d1b06:	eb 0a                	jmp    83d1b12 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x34a>
+ 83d1b08:	c7 85 b8 fe ff ff 00 	movl   $0x0,-0x148(%ebp)
+ 83d1b0f:	00 00 00 
+ 83d1b12:	83 bd b8 fe ff ff 00 	cmpl   $0x0,-0x148(%ebp)
+ 83d1b19:	0f 85 51 fd ff ff    	jne    83d1870 <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0xa8>
+ 83d1b1f:	80 bd ac fe ff ff 00 	cmpb   $0x0,-0x154(%ebp)
+ 83d1b26:	74 14                	je     83d1b3c <_findField__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_+0x374>
+ 83d1b28:	ff b5 b4 fe ff ff    	push   -0x14c(%ebp)
+ 83d1b2e:	ff b5 b0 fe ff ff    	push   -0x150(%ebp)
+ 83d1b34:	e8 c3 81 f5 ff       	call   8329cfc <_UnwindAndContinueRethrowHelperAfterCatch__FP5FrameP9Exception>
+ 83d1b39:	83 c4 08             	add    $0x8,%esp
+ 83d1b3c:	8b 9d bc fe ff ff    	mov    -0x144(%ebp),%ebx
+ 83d1b42:	e8 0d e5 49 00       	call   8870054 <___edg_eh_state>
+ 83d1b47:	66 8b 4d d8          	mov    -0x28(%ebp),%cx
+ 83d1b4b:	66 89 08             	mov    %cx,(%eax)
+ 83d1b4e:	e8 89 e5 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1b53:	8b 7d c4             	mov    -0x3c(%ebp),%edi
+ 83d1b56:	89 38                	mov    %edi,(%eax)
+ 83d1b58:	89 d8                	mov    %ebx,%eax
+ 83d1b5a:	8d a5 9c fe ff ff    	lea    -0x164(%ebp),%esp
+ 83d1b60:	5b                   	pop    %ebx
+ 83d1b61:	5e                   	pop    %esi
+ 83d1b62:	5f                   	pop    %edi
+ 83d1b63:	c9                   	leave
+ 83d1b64:	c3                   	ret
+ 83d1b65:	00 00                	add    %al,(%eax)
+	...
+
+083d1b68 <_findMethod__7CEEInfoFP22CORINFO_MODULE_STRUCT_UiP22CORINFO_METHOD_STRUCT_>:
+ 83d1b68:	55                   	push   %ebp
+ 83d1b69:	89 e5                	mov    %esp,%ebp
+ 83d1b6b:	81 ec 58 01 00 00    	sub    $0x158,%esp
+ 83d1b71:	57                   	push   %edi
+ 83d1b72:	56                   	push   %esi
+ 83d1b73:	53                   	push   %ebx
+ 83d1b74:	e8 63 e5 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1b79:	8b 00                	mov    (%eax),%eax
+ 83d1b7b:	89 45 c4             	mov    %eax,-0x3c(%ebp)
+ 83d1b7e:	e8 59 e5 49 00       	call   88700dc <___edg_eh_stack_slot>
+ 83d1b83:	89 e9                	mov    %ebp,%ecx
+ 83d1b85:	83 c1 c4             	add    $0xffffffc4,%ecx
+ 83d1b88:	89 08                	mov    %ecx,(%eax)
+ 83d1b8a:	c6 45 c8 01          	movb   $0x1,-0x38(%ebp)
+ 83d1b8e:	c7 45 cc 14 fa 8e 08 	movl   $0x88efa14,-0x34(%ebp)
+ 83d1b95:	89 ef                	mov    %ebp,%edi
+ 83d1b97:	83 c7 bc             	add    $0xffffffbc,%edi
+ 83d1b9a:	89 7d d0             	mov    %edi,-0x30(%ebp)
+ 83d1b9d:	e8 b2 e4 49 00       	call   8870054 <___edg_eh_state>
+ 83d1ba2:	66 8b 00             	mov    (%eax),%ax
+ 83d1ba5:	66 89 45 d8          	mov    %ax,-0x28(%ebp)
+ 83d1ba9:	e8 a6 e4 49 00       	call   8870054 <___edg_eh_state>
+ 83d1bae:	66 c7 00 ff ff       	movw   $0xffff,(%eax)
+ 83d1bb3:	c7 85 bc fe ff ff 00 	movl   $0x0,-0x144(%ebp)
+ 83d1bba:	00 00 00 
+ 83d1bbd:	c7 85 b4 fe ff ff 00 	movl   $0x0,-0x14c(%ebp)
+ 83d1bc4:	00 00 00 
+ 83d1bc7:	c6 85 ac fe ff ff 00 	movb   $0x0,-0x154(%ebp)
+ 83d1bce:	a1 34 1b 91 08       	mov    0x8911b34,%eax
+ 83d1bd3:	ff d0                	call   *%eax
+ 83d1bd5:	8b 40 0c             	mov    0xc(%eax),%eax
+ 83d1bd8:	89 85 b0 fe ff ff    	mov    %eax,-0x150(%ebp)
+ 83d1bde:	c7 85 b8 fe ff ff 01 	movl   $0x1,-0x148(%ebp)
+ 83d1be5:	00 00 00 
+ 83d1be8:	c7 85 d0 fe ff ff 00 	movl   $0x0,-0x130(%ebp)
+ 83d1bef:	00 00 00 
+ 83d1bf2:	c7 85 dc fe ff ff 00 	movl   $0x0,-0x124(%ebp)
+ 83d1bf9:	00 00 00 
+ 83d1bfc:	c7                   	.byte 0xc7
+ 83d1bfd:	85 e0                	test   %esp,%eax
+ 83d1bff:	fe                   	.byte 0xfe

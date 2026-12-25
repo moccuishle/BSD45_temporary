@@ -1,0 +1,4 @@
+!wait 1
+echo /tmp/.rotor*
+rm -rf /tmp/.rotor-pal-*
+echo AFTER_$(echo DONE)

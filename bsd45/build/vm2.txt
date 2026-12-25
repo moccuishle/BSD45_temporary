@@ -1,0 +1,13 @@
+!wait 3
+smpon
+!wait 8
+smpuser 1
+!wait 1
+!shell
+!wait 2
+sh /mnt/edg30/run_w99.sh
+echo RBD_$(echo ONE)
+sh /mnt/edg30/build_wave3.sh
+echo W3D_$(echo ONE)
+sh /mnt/edg30/test_csc.sh
+echo ALLD_$(echo ONE)

@@ -1,0 +1,29 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/g2.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break *0x83d1b64 if $eax == 0
+commands
+silent
+printf "FC_NULL caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+break *0x8323c8c if *(unsigned int*)($esp+4) == 0x8007000B
+commands
+silent
+printf "THROWHR_BADIMG caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+run /mnt/tmp/hello.exe
+printf "STOPPED\n"
+bt 8
+info registers
+frame 2
+x/24i $pc-48
+XEOF
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g2.cmd > /mnt/tmp/g2.out 2>&1
+echo G2C_$(echo DONE)

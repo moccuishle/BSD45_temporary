@@ -1,0 +1,2 @@
+!wait 1
+sh /mnt/tmp/run_gdb.sh g15.cmd

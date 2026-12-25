@@ -1,0 +1,37 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/g4.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break *0x83e8eb4 if $eax == 0
+commands
+silent
+printf "FCI_NULL caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+break *0x83e8e22
+commands
+silent
+printf "FCI_THROWHR caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+break *0x83d17c4 if $eax == 0
+commands
+silent
+printf "FC_NULL caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+run /mnt/tmp/hello.exe
+printf "STOPPED\n"
+bt 8
+frame 2
+info registers
+x/64bx $pc-0x51
+x/30i $pc-0x51
+XEOF
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g4.cmd > /mnt/tmp/g4.out 2>&1
+echo G4D_$(echo DONE)

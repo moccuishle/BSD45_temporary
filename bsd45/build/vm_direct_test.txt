@@ -1,0 +1,8 @@
+!wait 1
+echo HELLO > /tmp/testx
+cat /tmp/testx
+cd /mnt/tmp
+rm -rf /tmp/.rotor-pal-*
+/mnt/tmp/runtime_wks /mnt/tmp/hello.exe
+echo RCTEST=$$
+echo XTEST_$(echo DONE)

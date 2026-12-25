@@ -1,0 +1,12 @@
+!wait 1
+cat > /mnt/tmp/g10.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break __abort_execution
+run /mnt/tmp/hello.exe
+printf "STOPPED\n"
+bt 15
+info registers
+XEOF
+echo G10UP_$(echo OK)

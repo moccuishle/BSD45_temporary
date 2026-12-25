@@ -1,0 +1,4 @@
+!wait 1
+cd /mnt/tmp
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g3.cmd > /mnt/tmp/g3.out 2>&1
+echo G3D_$(echo DONE)

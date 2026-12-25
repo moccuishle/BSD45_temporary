@@ -1,0 +1,12 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/relink.sh << 'XEOF'
+cd /mnt/edg30/gdb-4.7.LBL/gdb
+rm -f gdb
+make -j2 CC=/usr/bin/gcc AR=/usr/bin/ar RANLIB=/usr/bin/ranlib AS=/usr/bin/as CFLAGS="-g -O -I. -I./../include -I./../bfd -I./../readline -I./../mmalloc -I./../libiberty" gdb > /mnt/tmp/gdb_relink.log 2>&1
+echo RELINK_RC=$?
+tail -8 /mnt/tmp/gdb_relink.log
+ls -l gdb
+echo RELINK_$(echo DONE)
+XEOF
+sh /mnt/tmp/relink.sh

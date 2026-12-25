@@ -1,0 +1,33 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/g1.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break *0x83e8a84 if *(unsigned int*)($esp+12) == 0x2000033 || *(unsigned int*)($esp+12) == 0x200009b || *(unsigned int*)($esp+12) == 0x200009c
+commands
+silent
+printf "FCI_ENTRY tok=%x scope=%x\n", *(unsigned int*)($esp+12), *(unsigned int*)($esp+8)
+bt 8
+continue
+end
+break *0x83d1b64
+commands
+silent
+if $eax == 0
+printf "FC_NULL caller=%x\n", *(unsigned int*)($esp)
+bt 8
+end
+continue
+end
+break *0x8323c8c if *(unsigned int*)($esp+4) == 0x8007000B
+commands
+silent
+printf "THROWHR_BADIMG caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+run /mnt/tmp/hello.exe
+XEOF
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g1.cmd > /mnt/tmp/g1.out 2>&1
+echo G1BDONE

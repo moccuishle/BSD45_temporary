@@ -1,0 +1,2 @@
+!wait 1
+sh /mnt/edg30/rebuild_abi.sh

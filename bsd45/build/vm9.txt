@@ -1,0 +1,11 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/g0.cmd << XEOF
+set height 0
+file /mnt/tmp/runtime_wks
+run /mnt/tmp/hello.exe
+bt 12
+info registers
+XEOF
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g0.cmd > /mnt/tmp/g0.out 2>&1
+echo G0DONE

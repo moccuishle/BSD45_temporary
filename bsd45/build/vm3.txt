@@ -1,0 +1,9 @@
+!wait 3
+smpon
+!wait 8
+smpuser 1
+!wait 1
+!shell
+!wait 2
+sh /mnt/edg30/phase2.sh
+!wait 1

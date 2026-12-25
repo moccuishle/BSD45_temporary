@@ -1,0 +1,5 @@
+!wait 1
+cd /mnt/tmp
+/mnt/tmp/runtime_wks /mnt/tmp/hello.exe
+echo RUN_RC=$?
+echo RUN_ALLDONE

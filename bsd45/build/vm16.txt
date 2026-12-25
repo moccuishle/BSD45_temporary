@@ -1,0 +1,22 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/g3.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break *0x83d1b64 if $eax == 0
+commands
+silent
+printf "FC_NULL caller=%x\n", *(unsigned int*)($esp)
+bt 8
+continue
+end
+run /mnt/tmp/hello.exe
+printf "STOPPED\n"
+bt 8
+info registers
+frame 2
+x/28i $pc-64
+XEOF
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g3.cmd > /mnt/tmp/g3.out 2>&1
+echo G3C_$(echo DONE)

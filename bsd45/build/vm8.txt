@@ -1,0 +1,8 @@
+!wait 3
+smpon
+!wait 6
+smpuser 1
+!wait 1
+!shell
+!wait 2
+sh /mnt/edg30/run_gdb_build.sh

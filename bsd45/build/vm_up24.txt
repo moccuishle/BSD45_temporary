@@ -1,0 +1,22 @@
+!wait 1
+cat > /mnt/tmp/g24.cmd << 'XEOF'
+set height 0
+set width 200
+file /mnt/tmp/runtime_wks
+break __abort_execution
+run /mnt/tmp/hello.exe
+printf "STOPPED\n"
+bt 15
+info registers
+XEOF
+cat > /mnt/tmp/run_gdb_int.sh << 'XEOF'
+cd /mnt/tmp
+rm -rf /tmp/.rotor-pal-*
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/$1 > /mnt/tmp/$1.out 2>&1 &
+p=$!
+sleep 45
+kill -INT $p
+wait $p
+echo DBG_$(echo DONE)
+XEOF
+echo G24UP_$(echo OK)

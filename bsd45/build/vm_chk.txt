@@ -1,0 +1,4 @@
+!wait 1
+cd /mnt/tmp
+ls -l /mnt/edg30/gdb-4.7.LBL/gdb/gdb
+echo CHK_$(echo DONE)

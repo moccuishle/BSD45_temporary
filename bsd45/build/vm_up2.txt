@@ -1,0 +1,16 @@
+!wait 1
+cd /mnt/tmp
+cat > /mnt/tmp/t.cpp << 'XEOF'
+extern "C" int __fastcall f1(int a, int b, int c) { return a+b+c; }
+extern "C" int __stdcall f2(int a, int b, int c) { return a+b+c; }
+int g() { return f1(1,2,3) + f2(4,5,6); }
+XEOF
+cat > /mnt/tmp/t.sh << 'XEOF'
+export TMPDIR=/mnt/tmp
+cd /mnt/tmp
+/mnt/edg30/cfe -D__signed=signed -D__inline=inline -DPLATFORM_UNIX -D_X86_ -DUNICODE -D_UNICODE -DHAVE_CONFIG_H -DGC_SMP -DFJITONLY -DFJIT --no_wchar_t_keyword -p -I/mnt/sscli/clr/src/inc --gen_c_file_name=/mnt/tmp/t.int.c /mnt/tmp/t.cpp > /mnt/tmp/t.cfe.log 2>&1
+echo CFE_RC=$?
+cat /mnt/tmp/t.cfe.log
+echo T_$(echo DONE)
+XEOF
+echo UP2_$(echo OK)
