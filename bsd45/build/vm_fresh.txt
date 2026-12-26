@@ -1,0 +1,8 @@
+!wait 3
+smpon
+!wait 8
+smpuser 1
+!wait 1
+!shell
+!wait 2
+echo BOOT_READY_0

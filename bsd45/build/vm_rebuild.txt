@@ -1,0 +1,17 @@
+!wait 3
+smpon
+!wait 8
+smpuser 1
+!wait 1
+!shell
+!wait 2
+echo FRESH_BOOT_$(echo OK)
+sh /mnt/edg30/run_w99.sh
+echo FRESH_W99_$(echo DONE)
+sh /mnt/edg30/build_wave3.sh
+echo FRESH_W3_$(echo DONE)
+sh /mnt/edg30/test_csc.sh
+echo FRESH_TEST_$(echo DONE)
+sh /mnt/edg30/run_gdb_build.sh
+echo FRESH_GDB_$(echo DONE)
+echo FRESH_ALL_$(echo DONE)
