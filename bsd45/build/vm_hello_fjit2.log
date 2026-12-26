@@ -1,0 +1,39 @@
+sh /mnt/edg30/relink_rt.sh
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+user fault: pid 58 tid 58 sig 11 pc 4909a388 va 1 (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 4  live_cr3 2429000  ukpd 2429000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 80
+  tid 58 pid 58 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 8061652
+  tid 19 pid 19 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 68
+  tid 1928 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 1929 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 02429000 cr3 02429000 present-pde 11 pde[20] 0242b027 pde[2ff] 00000 pde[eip 24] 09cd027
+  fault dump pde-present: 20=0242b027 21=02a07027 22=020e0027 24=09cd027 124=09f9027 12c=02173027 12d=019fd027 12e=019f9027 136=0115a027 2c4=02ca3027 2fe=02202027
+  fault dump va 00001: no page table
+  fault dump pc 4909a388: PTE 01140067 frame 1140000 ref 1 rw
+  fault dump stack bfbfd280: PTE 0cbe067 frame cbe000 ref 1 rw
+  fault dump user esp bfbfd280: 4da7e1c7 49181a4c 00001 00000 00000 00000 00000 49181a4c 00000 00000 bfbfd2f8 4da7d56a 49182de0 000409 00000 00000 00000 00000 49182d18 49182c50 49182b88 49182de0 00000 00000
+SIGSEGV
+HOST_RUN_RC=139
+W102_DONE
+# 

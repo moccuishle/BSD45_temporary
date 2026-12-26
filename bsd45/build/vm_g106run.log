@@ -1,0 +1,21 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x8322d8c
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x8322d8c in RealCOMPlusThrow (0x4d690d24, 0x09016c00, 0x4d690cf0, 0x4d690cf0)
+AT_FIRST_THROW
+0xbfbfa3e0 <__TID_21CSimpleFusionBindSink+-1221999836>:  0x084223b3  0x49180ed4  0xbfbfa4c4  0x0867adac
+0xbfbfa3f0 <__TID_21CSimpleFusionBindSink+-1221999820>:  0xbfbfa3e8  0x00000002  0x00000000  0x00000000
+$1 = 0x084223b3
+ebp            0xbfbfaf6c	0xbfbfaf6c
+esp            0xbfbfa3e0	0xbfbfa3e0
+eip            0x08322d8c	0x8322d8c
+G106_END
+# 

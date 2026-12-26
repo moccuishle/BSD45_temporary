@@ -1,0 +1,39 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x8322dac
+Breakpoint 2 at 0x8322d8c
+Breakpoint 3 at 0x832518c
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+THROW_OBJ
+$1 = 0x49180ed4
+THROW_OBJ
+$2 = 0x49182194
+THROW_OBJ
+$3 = 0x49182194
+THROW_OBJ
+$4 = 0x49182194
+THROW_OBJ
+$5 = 0x49182194
+THROW_OBJ
+$6 = 0x49182194
+THROW_OBJ
+$7 = 0x49182194
+THROW_OBJ
+$8 = 0x49182194
+
+Breakpoint 3, 0x832518c in DefaultCatchHandlerExceptionMessageWorker (0xbfbff8b8, 0x00000000, 0x00000001, 0x00000001)
+AT_DCHW
+AT_DCHW
+$9 = 0x09016c00
+$10 = 0x49182194
+0x49182190 <__TID_21CSimpleFusionBindSink+1082278100>:  0x00000000  0x4d692c64  0x00000000  0x00000000
+0x491821a0 <__TID_21CSimpleFusionBindSink+1082278116>:  0x00000000  0x4918122c  0x00000000  0x00000000
+0x491821b0 <__TID_21CSimpleFusionBindSink+1082278132>:  0x00000000  0x49185768  0x00000000  0x00000000
+0x491821c0 <__TID_21CSimpleFusionBindSink+1082278148>:  0x00000000  0x00000000  0x00000000  0x80131522
+G101_END
+# 

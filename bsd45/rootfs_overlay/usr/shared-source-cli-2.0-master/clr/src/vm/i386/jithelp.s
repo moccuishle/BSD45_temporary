@@ -440,6 +440,7 @@ LMonEnterWorkerBody:
     testl %ecx, %ecx
     jz MonEnterFramedLockHelper
     call *_GetThread
+    movl 12(%esp), %ecx
     movl %eax, %esi
     movl 0x04(%esi), %eax
     andl $0x00000001, %eax
@@ -559,6 +560,7 @@ _JIT_MonTryEnter:
     cmpl $-1, %edx
     jl MonTryEnterFramedLockHelper
     call *_GetThread
+    movl 16(%esp), %ecx
     movl %eax, %esi
     movl 0x04(%esi), %eax
     andl $0x00000001, %eax
@@ -691,6 +693,7 @@ LMonExitWorkerBody:
     testl %ecx, %ecx
     jz MonExitFramedLockHelper
     call *_GetThread
+    movl 8(%esp), %ecx
     movl %eax, %esi
 MonExitRetryThinLock:
     movl -4(%ecx), %eax
@@ -735,7 +738,7 @@ MonExitRetryHelperThinLock:
     jmp MonExitRetryThinLock
 MonExitFramedLockHelper:
     popl %esi
-    jmp LMonExitWorkerBody
+    jmp _JIT_MonExitWorker_Portable
 MonExitLastRecursion:
     decl 0x18(%esi)
     movl $0, 8(%edx)
@@ -770,6 +773,7 @@ MonEnterStaticRetry:
     jnz MonEnterStaticRetryHelper
     popl %ebx
     call *_GetThread
+    movl 4(%esp), %ecx
     mov %eax, 8(%ecx)
     incl 4(%ecx)
     incl 0x18(%eax)
@@ -779,6 +783,7 @@ MonEnterStaticHaveWaiters:
     call *_GetThread
     movl %eax, %ebx
     popl %eax
+    movl 8(%esp), %ecx
     cmpl %ebx, 8(%ecx)
     jne MonEnterStaticPrepareToWait
     incl 4(%ecx)
@@ -795,6 +800,7 @@ _JIT_MonExitStatic:
     jmp LMonExitStaticBody
 LMonExitStaticBody:
     call *_GetThread
+    movl 4(%esp), %ecx
     cmpl %eax, 8(%ecx)
     jne MonExitStaticLockError
     decl 4(%ecx)

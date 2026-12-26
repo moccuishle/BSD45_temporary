@@ -1,0 +1,4 @@
+/bin/rm -f /mnt/tmp/fjit/fjit/fjit.o
+# cd /mnt/edg30
+# TMPDIR=/mnt/tmp /bin/make -f makefile.fjit /mnt/tmp/fjit/fjit/fjit.o
+# sh /mnt/edg30/re

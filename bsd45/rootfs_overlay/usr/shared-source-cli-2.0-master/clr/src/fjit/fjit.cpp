@@ -2713,6 +2713,24 @@ unsigned FJit::buildCall(CORINFO_SIG_INFO* sigInfo,
                          x86_mod_base_scale_disp(X86_EDX, X86_ESP, X86_NO_IDX_REG, offLo, 0));
                      lo++; hi--;
                  }
+                 /* BSD45: EDG 编译的 FCIMPLn(n>=4) 声明顺序为 (a1,a2,aN,...,a3)，
+                    在 __fastcall 被当作 cdecl 后仍保留该重排；把后缀槽位再翻转一次。 */
+                 if (argCount >= 4) {
+                     unsigned slo = 2, shi = argCount - 1;
+                     while (slo < shi) {
+                         unsigned offLo = slo * sizeof(void*);
+                         unsigned offHi = shi * sizeof(void*);
+                         x86_mov_reg(x86DirTo, x86Big,
+                             x86_mod_base_scale_disp(X86_EAX, X86_ESP, X86_NO_IDX_REG, offLo, 0));
+                         x86_mov_reg(x86DirTo, x86Big,
+                             x86_mod_base_scale_disp(X86_EDX, X86_ESP, X86_NO_IDX_REG, offHi, 0));
+                         x86_mov_reg(x86DirFrom, x86Big,
+                             x86_mod_base_scale_disp(X86_EAX, X86_ESP, X86_NO_IDX_REG, offHi, 0));
+                         x86_mov_reg(x86DirFrom, x86Big,
+                             x86_mod_base_scale_disp(X86_EDX, X86_ESP, X86_NO_IDX_REG, offLo, 0));
+                         slo++; shi--;
+                     }
+                 }
                  nativeStackSize = argCount * sizeof(void*);
                  stackPadorRetBase = 0;
                  LABELSTACK(outPtr-codeBuffer, 0);

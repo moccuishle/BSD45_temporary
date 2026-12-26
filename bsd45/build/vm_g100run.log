@@ -1,0 +1,32 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Unhandled Exception: 
+Program received signal 11, SIGSEGV
+0xbfbfe662 in __TID_21CSimpleFusionBindSink (0xbfbfe7a0, 0x08189abc, 0xbfbfe7f0, 0x00000000)
+CRASHED
+eax            0xbfbf0105	-1078001403
+ecx            0x00000000	0
+edx            0x00000000	0
+ebx            0xbfbfe578	-1077942920
+esp            0x00000000	0x0
+ebp            0xbfbfe684	0xbfbfe684
+esi            0x00000000	0
+edi            0xbfbfe6a8	-1077942616
+eip            0xbfbfe662	0xbfbfe662
+ps             0x00010206	66054
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0x0:  Cannot access memory at address 0x0.
+# 

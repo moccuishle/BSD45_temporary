@@ -1,0 +1,55 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x83b9414
+Breakpoint 2 at 0x805425c
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 2, 0x805425c in ThrowOutOfMemory (0x00000000, 0x000001bb, 0xbfbf8f98, 0x086c4b80)
+HIT_THROW
+eax            0x00000000	0
+ecx            0xbfbf8fb4	-1077964876
+edx            0x00000000	0
+ebx            0x09032000	151199744
+esp            0xbfbf8f6c	0xbfbf8f6c
+ebp            0xbfbf8f70	0xbfbf8f70
+esi            0xbfbf9080	-1077964672
+edi            0xbfbf92d8	-1077964072
+eip            0x0805425c	0x805425c
+ps             0x00000246	582
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0xbfbf8f6c <__TID_21CSimpleFusionBindSink+-1222005072>:  0x08323dc0  0xbfbf8f80  0x086be117  0x00000000
+0xbfbf8f7c <__TID_21CSimpleFusionBindSink+-1222005056>:  0x000001bb  0xbfbf8f98  0x086c4b80  0x0900b2e0
+0xbfbf8f8c <__TID_21CSimpleFusionBindSink+-1222005040>:  0x086c4734  0x09032000  0xbfbf9080  0xbfbf8ff0
+#0  0x805425c in ThrowOutOfMemory (0x00000000, 0x000001bb, 0xbfbf8f98, 0x086c4b80)
+#1  0x86be117 in NLSTable::GetResource (0x0900b2e0, 0x086c4734, 0x09032000, 0xbfbf9080)
+#2  0x86c4b80 in SortingTable::GetSortInformation (0x09032000, 0x0900b2e0, 0x00000001, 0xbfbf8fa8)
+#3  0x86c48d3 in SortingTable::__ct (0x00000000, 0x0900b2e0, 0x0901c500, 0x00000001)
+#4  0x86bd425 in NativeGlobalizationAssembly::__ct (0x00000000, 0x0901c500, 0x00000000, 0x00000000)
+#5  0x86aeb11 in nativeCreateGlobalizationAssembly__10COMNlsInfoSFP18AssemblyBaseObject (0x49180290, 0x49180dfc, 0x00000000, 0x49180290)
+#6  0x4d6476d7 in __TID_21CSimpleFusionBindSink (0x49180de4, 0x00000000, 0x49180de4, 0x49180de4)
+#7  0x4d6475c6 in __TID_21CSimpleFusionBindSink (0xbfbf93d0, 0x08189abc, 0xbfbf9420, 0x00000000)
+#8  0x881dc30 in CallDescrWorker (0xbfbf9420, 0x00000000, 0xbfbf93f0, 0x00000000)
+#9  0x8189abc in CallDescrWorkerWithHandler (0xbfbf9420, 0x00000000, 0xbfbf93f0, 0x00000000)
+#10 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d5f0ae8, 0x4d5f3048, 0xbfbf98f0, 0xbfbf9638)
+#11 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d5f0ae8, 0x4d5f3048, 0xbfbf98f0, 0xbfbf9638)
+#12 0x84efaea in ExecuteCodeWithGuaranteedCleanupHelper (0xbfbf9bac, 0x00000000, 0x00000000, 0xbfbf9c9c)
+#13 0x84fa5ae in ExecuteCodeWithGuaranteedCleanup__20ReflectionInvocationSFP6ObjectN21 (0x4917fb08, 0x4917fb28, 0x49180de4, 0x49180de4)
+#14 0x4d647363 in __TID_21CSimpleFusionBindSink (0x49180290, 0x49180db0, 0x49180dd0, 0x00000000)
+#15 0x4d646b0f in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#16 0x4d6465b7 in __TID_21CSimpleFusionBindSink (0xbfbf9d94, 0x08189abc, 0xbfbf9de4, 0x00000000)
+#17 0x881dc30 in CallDescrWorker (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+#18 0x8189abc in CallDescrWorkerWithHandler (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+#19 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d690cf8, 0x4d690db8, 0xbfbfa040, 0x00000000)
+G107_END
+# 

@@ -1,0 +1,153 @@
+sh /mnt/edg30/build_mscorlib.sh
+MSC_START
+gcc version 2.3.3
+/mnt/sscli/env/bin/ecmapublickey.snk
+MSC_PP_RC=0
+MSC_PP_LINES=955
+MSC_PP_LEFTOVER
+MSC_PP_LEFTOVER_LINES=1
+MSC_PP_HEAD
+                    path = Path.GetFullPathInternal(path);
+            }
+
+            return path;
+        }
+
+        private bool IsFilePath(String path)
+        {
+            return (path[0] == '/');
+        }
+
+        internal static String ApplicationBaseKey
+        {
+            get {
+                return "APPBASE";
+            }
+        }
+
+        public String ConfigurationFile
+        {
+            get {
+                return VerifyDir(Value[(int) LoaderInformation.ConfigurationFileValue], true);
+            }
+
+            set {
+                Value[(int) LoaderInformation.ConfigurationFileValue] = value;
+            }
+        }
+
+        // Used by the ResourceManager internally.  This must not do any 
+        // security checks to avoid infinite loops.
+MSC_CSC_START
+MSC_CSC_RC=0
+MSC_CSC_OUT_LINES=380
+MSC_CSC_HEAD
+/mnt/sscli/clr/src/bcl/system/iconvertible.cs(32,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/enum.cs(981,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/enum.cs(1026,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/enum.cs(1038,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/enum.cs(1061,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/array.cs(512,13): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/array.cs(750,21): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/array.cs(773,21): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/array.cs(1644,25): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/array.cs(1709,25): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/string.cs(1003,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/string.cs(1005,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/string.cs(1008,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/string.cs(1010,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/string.cs(1013,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/string.cs(2390,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(827,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(897,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(904,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(912,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(981,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1126,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1136,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1145,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/runtime/interopservices/iexception.cs(34,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(29,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/iappdomain.cs(50,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(45,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(44,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(53,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(71,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(91,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(98,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(105,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(225,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(233,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(241,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cfgparser.cs(251,13): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(61,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(661,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(674,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(712,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(765,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(848,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(861,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(372,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(392,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(401,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(410,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(469,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(484,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(494,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(505,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(561,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(566,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(571,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(576,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(581,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(587,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(593,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(599,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(605,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(611,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(617,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(623,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(629,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(634,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(639,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(644,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(651,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(656,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(688,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(699,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(710,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(721,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(779,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(788,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(799,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(814,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/convert.cs(855,10): warning CS3021:         message 3021
+MSC_CSC_TAIL
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1126,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1136,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/text/stringbuilder.cs(1145,11): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/runtime/interopservices/iexception.cs(34,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(29,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/iappdomain.cs(50,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(45,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(44,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(53,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/argiterator.cs(71,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(91,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(98,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(105,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(225,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(233,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/bitconverter.cs(241,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/cfgparser.cs(251,13): warning CS1058:         message 1058
+/mnt/sscli/clr/src/bcl/system/cominterfaces.cs(61,6): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(661,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(674,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(712,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(765,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(848,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/system/console.cs(861,10): warning CS3021:         message 3021
+/mnt/sscli/clr/src/bcl/sysMSC_OUT_LS
+/mnt/tmp/mscorlib.dll
+MSC_DONE_0
+# 

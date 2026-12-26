@@ -1,0 +1,86 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Program received signal 11, SIGSEGV
+0x4909a1c8 in __TID_21CSimpleFusionBindSink (0x49181ff8, 0x00000409, 0x00000000, 0x00000000)
+CRASH_109
+eax            0x490956f0	1225348848
+ecx            0x00000001	1
+edx            0x00000028	40
+ebx            0x00000000	0
+esp            0xbfbfdb3c	0xbfbfdb3c
+ebp            0xbfbfdb64	0xbfbfdb64
+esi            0x00000000	0
+edi            0xbfbfdebc	-1077944644
+eip            0x4909a1c8	0x4909a1c8
+ps             0x00010202	66050
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0x4909a1b4 <__TID_21CSimpleFusionBindSink+1081327308>:  xchgl  %eax,%esp
+0x4909a1b5 <__TID_21CSimpleFusionBindSink+1081327309>:  movl   0x10823,%eax
+0x4909a1ba <__TID_21CSimpleFusionBindSink+1081327314>:  addb   %al,(%eax)
+0x4909a1bc <__TID_21CSimpleFusionBindSink+1081327316>:  addb   %al,(%eax)
+0x4909a1be <__TID_21CSimpleFusionBindSink+1081327318>:  addb   %dh,(%esp,1)
+0x4909a1c1 <__TID_21CSimpleFusionBindSink+1081327321>:  addb   %al,(%eax)
+0x4909a1c3 <__TID_21CSimpleFusionBindSink+1081327323>:  addb   %al,0x811474c9(%ebp)
+0x4909a1c9 <__TID_21CSimpleFusionBindSink+1081327329>:  cmpl   %ecx,(%eax,2)
+0x4909a1cc <__TID_21CSimpleFusionBindSink+1081327332>:  movb   %al,0x500c754d
+0x4909a1d1 <__TID_21CSimpleFusionBindSink+1081327337>:  movl   0x8(%ecx),%eax
+0x4909a1d4 <__TID_21CSimpleFusionBindSink+1081327340>:  call   *0x14(%ecx)
+0x4909a1d7 <__TID_21CSimpleFusionBindSink+1081327343>:  testl  %eax,%eax
+0x4909a1d9 <__TID_21CSimpleFusionBindSink+1081327345>:  jne    0x4909a1e1 <__TID_21CSimpleFusionBindSink+1081327353>
+0x4909a1db <__TID_21CSimpleFusionBindSink+1081327347>:  popl   %eax
+0x4909a1dc <__TID_21CSimpleFusionBindSink+1081327348>:  jmp    0x823a194 <Clone__12ObjectNativeSFP6Object>
+0x4909a1e1 <__TID_21CSimpleFusionBindSink+1081327353>:  jmp    0x902340c <__TID_21CSimpleFusionBindSink+7098660>
+0x4909a1e6 <__TID_21CSimpleFusionBindSink+1081327358>:  addb   %al,(%eax)
+0x4909a1e8 <__TID_21CSimpleFusionBindSink+1081327360>:  addb   %al,(%eax)
+0x4909a1ea <__TID_21CSimpleFusionBindSink+1081327362>:  addb   %al,(%eax)
+0x4909a1ec <__TID_21CSimpleFusionBindSink+1081327364>:  addb   %al,(%eax)
+0xbfbfdb3c <__TID_21CSimpleFusionBindSink+-1221986220>:  0x4da6daef  0x491818c0  0x00000001  0x00000000
+0xbfbfdb4c <__TID_21CSimpleFusionBindSink+-1221986204>:  0x00000000  0x00000000  0x00000000  0x491818c0
+0xbfbfdb5c <__TID_21CSimpleFusionBindSink+-1221986188>:  0x00000000  0x00000000  0xbfbfdbb4  0x4da6ce92
+0xbfbfdb6c <__TID_21CSimpleFusionBindSink+-1221986172>:  0x49181ff8  0x00000409  0x00000000  0x00000000
+0xbfbfdb7c <__TID_21CSimpleFusionBindSink+-1221986156>:  0x00000000  0x00000000  0x49181f30  0x49181e68
+0xbfbfdb8c <__TID_21CSimpleFusionBindSink+-1221986140>:  0x49181da0  0x49181ff8  0x00000000  0x00000000
+0xbfbfdb9c <__TID_21CSimpleFusionBindSink+-1221986124>:  0x00000000  0x00000000  0x00000000  0x00000409
+0xbfbfdbac <__TID_21CSimpleFusionBindSink+-1221986108>:  0x00000000  0x00000000  0xbfbfdbec  0x4da6c916
+0xbfbfdbbc <__TID_21CSimpleFusionBindSink+-1221986092>:  0x00000000  0x00000000  0x00000409  0x00000000
+0xbfbfdbcc <__TID_21CSimpleFusionBindSink+-1221986076>:  0x00000001  0x00000000  0x00000000  0x00000000
+#0  0x4909a1c8 in __TID_21CSimpleFusionBindSink (0x49181ff8, 0x00000409, 0x00000000, 0x00000000)
+#1  0x4da6daef in __TID_21CSimpleFusionBindSink (0x49181ff8, 0x00000409, 0x00000000, 0x00000000)
+#2  0x4da6ce92 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000409, 0x00000000)
+#3  0x4da6c916 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#4  0x4da6c6df in __TID_21CSimpleFusionBindSink (0x49181d80, 0x00000001, 0x00000000, 0x49180cc4)
+#5  0x4da6c555 in __TID_21CSimpleFusionBindSink (0x00000409, 0x49180cc4, 0x49181d68, 0x00000000)
+#6  0x4da6c090 in __TID_21CSimpleFusionBindSink (0x00000001, 0x00000000, 0x00000000, 0x00000000)
+#7  0x4da6ba71 in __TID_21CSimpleFusionBindSink (0x89c3fb1d, 0x00000000, 0x00000000, 0x00000010)
+#8  0x4da6b801 in __TID_21CSimpleFusionBindSink (0x00000001, 0x00000000, 0x00000000, 0x49181434)
+#9  0x4d9bf219 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x49181434)
+#10 0x4d9bf11c in __TID_21CSimpleFusionBindSink (0xbfbfdd64, 0xbfbfdd68, 0x0000000b, 0x49181434)
+#11 0x4d9bec44 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#12 0x4da6a3ff in __TID_21CSimpleFusionBindSink (0x00000001, 0x00000001, 0x49181434, 0x49180558)
+#13 0x4d9bbd8a in __TID_21CSimpleFusionBindSink (0x49181434, 0x4917fa7c, 0x49180558, 0x00000000)
+#14 0x4d9b7332 in __TID_21CSimpleFusionBindSink (0xbfbfdfb4, 0x08189abc, 0xbfbfe004, 0x00000000)
+#15 0x881dc30 in CallDescrWorker (0xbfbfe004, 0x00000000, 0xbfbfdfd4, 0x00000000)
+#16 0x8189abc in CallDescrWorkerWithHandler (0xbfbfe004, 0x00000000, 0xbfbfdfd4, 0x00000000)
+#17 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d968ae8, 0x4d96b048, 0xbfbfe4d4, 0xbfbfe21c)
+#18 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d968ae8, 0x4d96b048, 0xbfbfe4d4, 0xbfbfe21c)
+#19 0x84efaea in ExecuteCodeWithGuaranteedCleanupHelper (0xbfbfe790, 0x00000000, 0x00000000, 0xbfbfe860)
+#20 0x84fa5ae in ExecuteCodeWithGuaranteedCleanup__20ReflectionInvocationSFP6ObjectN21 (0x4917fc5c, 0x4917fc7c, 0x4917fc44, 0x00000001)
+#21 0x4d9b6d03 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#22 0x4d9b61c9 in __TID_21CSimpleFusionBindSink (0xbfbfe958, 0x08189abc, 0xbfbfe9a8, 0x00000000)
+#23 0x881dc30 in CallDescrWorker (0xbfbfe9a8, 0x00000000, 0xbfbfe978, 0x00000000)
+#24 0x8189abc in CallDescrWorkerWithHandler (0xbfbfe9a8, 0x00000000, 0xbfbfe978, 0x00000000)
+G109_END
+# 

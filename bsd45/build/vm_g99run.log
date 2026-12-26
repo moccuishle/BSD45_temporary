@@ -1,0 +1,27 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe8
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe8 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+Breakpoint 2 at 0x8689448
+
+Breakpoint 2, 0x8689448 in JIT_MonExitWorker (0x49180de4, 0x4917fb28, 0x00000000, 0x49180de4)
+THREAD_PTR
+0x9016c00 <__TID_21CSimpleFusionBindSink+7048028>:  0x08921a34  0x00000220  0x00000001  0xbfbfaab0
+0x9016c10 <__TID_21CSimpleFusionBindSink+7048044>:  0x00000000  0x00000000  0x00000005  0x00000001
+0xbfbf91fc <__TID_21CSimpleFusionBindSink+-1222004392>:  0x00000000  0xbfbf9224
+Breakpoint 3 at 0x83bd778
+
+Breakpoint 3, 0x83bd778 in InitJITHelpers2 (0x49180dcc, 0x09016c00, 0x00000001, 0x00000000)
+ACTION_RET
+0x0:  Cannot access memory at address 0x0.
+# 

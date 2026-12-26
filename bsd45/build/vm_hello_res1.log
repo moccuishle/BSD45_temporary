@@ -1,0 +1,27 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/tmp/runtime_wks /mnt/tmp/hello.exe
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+user fault: pid 18 tid 18 sig 11 pc 813b0a1 va 0 (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 6  live_cr3 9ba000  ukpd 9ba000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 171
+  tid 18 pid 18 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 4860392
+  tid 1288 pid 18 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 1289 pid 18 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 09ba000 cr3 09ba000 present-pde 11 pde[20] 09bc027 pde[2ff] 00000 pde[eip 20] 09bc027
+  fault dump pde-present: 20=09bc027 21=05007027 22=04bb9027 24=09ce027 124=09b8027 12c=04958027 12d=0481c027 12e=0480f027 136=0391e027 2c4=0496c027 2fe=049a4027
+  fault dump va 00000: no page table
+  fault dump pc 0813b0a1: PTE 05279027 frame 5279000 ref 1 rw
+  fault dump stack bfbf98d0: PTE 03934067 frame 3934000 ref 1 rw
+  fault dump user esp bfbf98d0: 00000 00000 bfbf9eac 00000 bfbf9a00 bfbf9ca4 00000 09016c00 0901c400 bfbf9b68 00002 4b730144 0026598 0000b 00000 bfbf9908 088a18c5 bfbf9c10 bfbf9a01 088c8a18 bfbf990c 088a18c5 bfbf0000 088b8e29
+SIGSEGV
+# 

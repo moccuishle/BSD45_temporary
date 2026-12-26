@@ -1,0 +1,73 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x813b0a1
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x813b0a1 in GetResource__14AssemblyNativeSFP6ObjectP12StringObjectUcP14StackCrawlMarkPUL (0x49180290, 0x49180b5c, 0xbfbfb13c, 0xbfbfb174)
+AT_GETRESOURCE_STORE
+eax            0x00026598	157080
+ecx            0x00000000	0
+edx            0x00000000	0
+ebx            0xbfbfad30	-1077957328
+esp            0xbfbfaca4	0xbfbfaca4
+ebp            0xbfbfb114	0xbfbfb114
+esi            0x49180b5c	1226312540
+edi            0xbfbfafe4	-1077956636
+eip            0x0813b0a1	0x813b0a1
+ps             0x00000246	582
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+#0  0x813b0a1 in GetResource__14AssemblyNativeSFP6ObjectP12StringObjectUcP14StackCrawlMarkPUL (0x49180290, 0x49180b5c, 0xbfbfb13c, 0xbfbfb174)
+#1  0x4d9c0d2b in __TID_21CSimpleFusionBindSink (0x00000000, 0xbfbfb174, 0x49180b5c, 0x49180290)
+#2  0x4d9c0c8d in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#3  0x4d9c0b64 in __TID_21CSimpleFusionBindSink (0x49180b88, 0x00000000, 0x00000000, 0x00000000)
+#4  0x4d9be4db in __TID_21CSimpleFusionBindSink (0x00000001, 0x49180b5c, 0x49180b88, 0x00000000)
+#5  0x4d9be27a in __TID_21CSimpleFusionBindSink (0x00000001, 0x49180b5c, 0x49180b88, 0x00000000)
+#6  0x4d9bde81 in __TID_21CSimpleFusionBindSink (0x00000001, 0x49180b5c, 0x00000000, 0x00000000)
+#7  0x4d9bddee in __TID_21CSimpleFusionBindSink (0xbfbfb378, 0x08189abc, 0xbfbfb3c8, 0x00000000)
+#8  0x881dc30 in CallDescrWorker (0xbfbfb3c8, 0x00000000, 0xbfbfb398, 0x00000000)
+#9  0x8189abc in CallDescrWorkerWithHandler (0xbfbfb3c8, 0x00000000, 0xbfbfb398, 0x00000000)
+#10 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4da07330, 0x4da08850, 0xbfbfb624, 0x00000000)
+#11 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4da07330, 0x4da08850, 0xbfbfb624, 0x00000000)
+#12 0x8422d8c in MethodTable::RunClassInitWorker (0x4da073cc, 0x4da07330, 0xbfbfc0ac, 0xbfbfb7c4)
+#13 0x8422918 in MethodTable::RunClassInitEx (0x4da073cc, 0xbfbfc0ac, 0x000002cf, 0x49072010)
+#14 0x8421daf in MethodTable::DoRunClassInitThrowing (0x4da073cc, 0x09016c00, 0x4da07340, 0x4da07340)
+#15 0x842126d in MethodTable::CheckRunClassInitThrowing (0x4da073cc, 0x4da073cc, 0x4da07340, 0x00000000)
+#16 0x84d2e5e in MethodDesc::DoPrestub (0x4da07340, 0x00000000, 0x09016c00, 0xbfbfc798)
+#17 0x84d1346 in PreStubWorker (0xbfbfc798, 0xb5ea9760, 0x00000000, 0x00000000)
+#18 0x90099c6 in __TID_21CSimpleFusionBindSink (0xbfbfc8e0, 0x00000000, 0x00000000, 0xbfbfc7e4)
+#19 0x4d9bd866 in __TID_21CSimpleFusionBindSink (0x00000000, 0x4917fbec, 0x00000000, 0x00000000)
+#20 0x4d9bd289 in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#21 0x4d9bccf2 in __TID_21CSimpleFusionBindSink (0x491809a8, 0x00000000, 0x0000007f, 0x00000001)
+#22 0x4d9bc7c1 in __TID_21CSimpleFusionBindSink (0x00000000, 0x0000007f, 0x00000000, 0x00000000)
+#23 0x4d9bc3c8 in __TID_21CSimpleFusionBindSink (0xbfbfc9d8, 0x08189abc, 0xbfbfca28, 0x00000000)
+#24 0x881dc30 in CallDescrWorker (0xbfbfca28, 0x00000000, 0xbfbfc9f8, 0x00000000)
+#25 0x8189abc in CallDescrWorkerWithHandler (0xbfbfca28, 0x00000000, 0xbfbfc9f8, 0x00000000)
+#26 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d96bba0, 0x4d973cf0, 0xbfbfcc84, 0x00000000)
+#27 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d96bba0, 0x4d973cf0, 0xbfbfcc84, 0x00000000)
+#28 0x8422d8c in MethodTable::RunClassInitWorker (0x4d96be64, 0x4d96bba0, 0xbfbfd70c, 0xbfbfce24)
+#29 0x8422918 in MethodTable::RunClassInitEx (0x4d96be64, 0xbfbfd70c, 0x00000290, 0x49072010)
+0xbfbfb114 <__TID_21CSimpleFusionBindSink+-1221996456>:  0xbfbfb158  0x4d9c0d2b  0x49180290  0x49180b5c
+0xbfbfb124 <__TID_21CSimpleFusionBindSink+-1221996440>:  0xbfbfb13c  0xbfbfb174  0x00000000  0x00000000
+0xbfbfb134 <__TID_21CSimpleFusionBindSink+-1221996424>:  0x00000000  0x00000000  0x00000000  0x00000000
+0xbfbfb144 <__TID_21CSimpleFusionBindSink+-1221996408>:  0x00000000  0x49180b5c  0x49180290  0x00000000
+0xbfbfb154 <__TID_21CSimpleFusionBindSink+-1221996392>:  0x00000000  0xbfbfb18c  0x4d9c0c8d  0x00000000
+0xbfbfb164 <__TID_21CSimpleFusionBindSink+-1221996376>:  0xbfbfb174  0x49180b5c  0x49180290  0x00000000
+0xbfbfb174 <__TID_21CSimpleFusionBindSink+-1221996360>:  0x00000001  0x00000000  0x49180b5c  0x49180290
+0xbfbfb184 <__TID_21CSimpleFusionBindSink+-1221996344>:  0x00000000  0x00000000  0xbfbfb1bc  0x4d9c0b64
+0xbfbfb194 <__TID_21CSimpleFusionBindSink+-1221996328>:  0x00000000  0x00000000  0x00000000  0x00000000
+0xbfbfb1a4 <__TID_21CSimpleFusionBindSink+-1221996312>:  0x00000000  0x00000000  0x49180b5c  0x49180290
+0xbfbfb1b4 <__TID_21CSimpleFusionBindSink+-1221996296>:  0x00000000  0x00000000  0xbfbfb1e4  0x4d9be4db
+0xbfbfb1c4 <__TID_21CSimpleFusionBindSink+-1221996280>:  0x49180b88  0x00000000  0x00000000  0x00000000
+G108_END
+# 

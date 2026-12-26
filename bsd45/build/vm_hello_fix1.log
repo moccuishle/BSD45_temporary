@@ -1,0 +1,39 @@
+sh /mnt/edg30/relink_rt.sh
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Unhandled Exception: 
+user fault: pid 71 tid 71 sig 11 pc bfbfd0fe va 0 (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 6  live_cr3 1705000  ukpd 1705000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 82
+  tid 71 pid 71 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 8501283
+  tid 32 pid 32 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 68
+  tid 2136 pid 71 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 2137 pid 71 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 01705000 cr3 01705000 present-pde 10 pde[20] 01703027 pde[2ff] 00000 pde[eip 2fe] 0ccf027
+  fault dump pde-present: 20=01703027 21=012cb027 22=0d63027 24=09da027 124=0a09027 12c=014dd027 12d=01df5027 135=02332027 2c4=0149e027 2fe=0ccf027
+  fault dump va 00000: no page table
+  fault dump pc bfbfd0fe: PTE 01471067 frame 1471000 ref 1 rw
+  fault dump stack bfffff00: no page table
+SIGSEGV
+HOST_RUN_RC=139
+W102_DONE
+# 
