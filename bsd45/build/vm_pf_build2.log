@@ -1,0 +1,6 @@
+^C
+
+# 
+# rm -f /mnt/tmp/clr/vm/pefile.o; cd /mnt/edg30; TMPDIR=/mnt/tmp /bin/make -f makefile.clr /mnt/tmp/clr/vm/pefile.o > /mnt/tmp/pf.log 2>&1; N=X8; echo PF_$N; tail -20 /mnt/tmp/pf.log
+PF_X8
+# 

@@ -1,0 +1,209 @@
+^C
+
+# 
+# cd /mnt/edg30; sh /mnt/edg30/relink_rt.sh
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+CTOR1_ENTER pIAssembly=09002b40
+CTOR2_GETNAME hr=00000000
+CTOR3_ENSURE_IMAGE native=0 ilonly=1
+CTOR4_ENSURE_DONE
+SEC1_ENTER sys=1 dyn=0
+CTOR5_SEC_DONE
+CTOR6_OPEN_MD
+CTOR7_MD_DONE
+CTOR8_CHECK_DONE name=mscorlib
+CTOR9_DONE
+JITM 4d9fd070 000084 PermissionSet::.cctor
+JITM 4d9fd108 000044 PermissionSet::.ctor
+JITM 4d9fd160 0000df PermissionSet::.ctor
+JITM 4d9fd250 00001c Object::.ctor
+JITM 4d9fd280 000142 PermissionSet::Reset
+JITM 4d9fd3d8 000040 PermissionSet::SetUnrestricted
+JITM 4d9fd428 000209 AppDomain::SetupDomain
+JITM 4d9fd648 000050 AppDomainSetup::.ctor
+JITM 4d9fd6a8 0000af AppDomainSetup::set_DisallowBindingRedirects
+JITM 4d9fd768 0000db AppDomainSetup::get_Value
+JITM 4d9fd858 0004b2 AppDomain::SetupFusionStore
+JITM 4d9fdd20 0002d8 AppDomainSetup::SetupDefaultApplicationBase
+JITM 4d9fe008 0000e2 String::.cctor
+JITM 4d9fe100 000126 RuntimeHelpers::.cctor
+JITM 4d9fe238 0000a1 String::LastIndexOfAny
+JITM 4d9fe2f0 000049 String::Substring
+JITM 4d9fe350 00032e String::InternalSubStringWithChecks
+JITM 4d9fe690 000111 String::InternalSubString
+JITM 4d9fe7b8 000303 String::wstrcpy
+JITM 4d9fead0 00005c String::Substring
+JITM 4d9feb40 000041 StringBuilder::.ctor
+JITM 4d9feb98 000075 StringBuilder::.ctor
+JITM 4d9fec20 000588 StringBuilder::.ctor
+JITM 4d9ff1b8 0000bc Thread::.cctor
+JITM 4d9ff288 000133 String::GetStringForStringBuilder
+JITM 4d9ff3d0 000040 String::SetLength
+JITM 4d9ff420 00002d AppDomainSetup::get_ConfigurationExtension
+JITM 4d9ff460 00026e StringBuilder::Append
+JITM 4d9ff6e0 000088 IntPtr::op_Inequality
+JITM 4d9ff778 00006e StringBuilder::NeedsAllocation
+JITM 4d9ff7f8 000045 String::get_ArrayLength
+JITM 4d9ff850 0000f3 String::AppendInPlace
+JITM 4d9ff958 000063 StringBuilder::ReplaceString
+JITM 4d9ff9d0 0001b0 StringBuilder::ToString
+JITM 4d9ffb90 0000dd String::ClearPostNullChar
+JITM 4d9ffc80 00004a AppDomainSetup::set_ConfigurationFile
+JITM 4d9ffce0 000061 AppDomainSetup::set_ApplicationBase
+JITM 4d9ffd58 000d63 AppDomainSetup::NormalizePath
+JITM 4da00ad0 00057b URLString::PreProcessForExtendedPathRemoval
+JITM 4da01060 0008dc String::Compare
+JITM 4da01950 00005a String::op_Equality
+JITM 4da019c0 000102 String::Equals
+JITM 4da01ad8 000390 String::EqualsHelper
+JITM 4da01e78 000227 TextInfo::.cctor
+JITM 4da020b0 000411 Type::.cctor
+JITM 4da024d8 00007d Missing::.cctor
+JITM 4da02568 00002d Missing::.ctor
+JITM 4da025a8 0000aa RuntimeType::.cctor
+JITM 4da02668 000027 __Filters::.ctor
+JITM 4da026a0 000059 RuntimeType::get_Assembly
+JITM 4da02710 000045 RuntimeType::GetTypeHandleInternal
+JITM 4da02768 00005b RuntimeTypeHandle::.cctor
+JITM 4da027d8 00004f RuntimeTypeHandle::.ctor
+JITM 4da02838 00003d IntPtr::.ctor
+JITM 4da02888 00004c RuntimeTypeHandle::GetAssemblyHandle
+JITM 4da028e8 00004f AssemblyHandle::.ctor
+JITM 4da02948 0000e7 GlobalizationAssembly::.cctor
+JITM 4da02a40 000052 Hashtable::.ctor
+JITM 4da02aa8 0004d0 Hashtable::.ctor
+JITM 4da02f88 0000fc Assembly::GetAssembly
+JITM 4da03098 000059 RuntimeType::get_Module
+JITM 4da03108 00004c RuntimeTypeHandle::GetModuleHandle
+JITM 4da03168 00005b ModuleHandle::.cctor
+JITM 4da031d8 00004f ModuleHandle::.ctor
+JITM 4da03238 000188 Module::.cctor
+JITM 4da033d0 000027 __Filters::.ctor
+JITM 4da03408 000038 Module::get_Assembly
+JITM 4da03450 00018a GlobalizationAssembly::GetGlobalizationAssembly
+JITM 4da035f0 00053a Hashtable::get_Item
+JITM 4da03b40 0000ac Hashtable::InitHash
+JITM 4da03c00 0000b0 Hashtable::GetHash
+JITM 4da03cc0 000038 Object::GetHashCode
+JITM 4da03d08 0000da RuntimeHelpers::ExecuteCodeWithLock
+JITM 4da03df8 000092 ExecuteWithLockHelper::.ctor
+JITM 4da03ea0 0000b6 RuntimeHelpers::ExitMonitorOnBackout
+JITM 4da03f68 00005e RuntimeHelpers::ExecuteBackoutCodeHelper
+JITM 4da03fd8 0000e0 RuntimeHelpers::EnterMonitorAndTryCode
+JITM 4da040c8 000178 GlobalizationAssembly::CreateGlobalizationAssembly
+JITM 4da04250 000078 GlobalizationAssembly::.ctor
+JITM 4da042d8 000042 Hashtable::set_Item
+JITM 4da04330 000ffd Hashtable::Insert
+JITM 4da05340 000062 Hashtable::UpdateVersion
+JITM 4da053b8 00017f Hashtable::KeyEquals
+JITM 4da05548 00004a Object::ReferenceEquals
+JITM 4da055a8 000073 Object::Equals
+JITM 4da05630 0000fe GlobalizationAssembly::GetGlobalizationResourceBytePtr
+JITM 4da05740 000051 Assembly::GetManifestResourceStream
+JITM 4da057a8 0001c1 Assembly::GetManifestResourceStream
+JITM 4da05980 000069 UnmanagedMemoryStream::.ctor
+JITM 4da05a00 00007d Stream::.cctor
+JITM 4da05a90 00002d NullStream::.ctor
+JITM 4da05ad0 000056 Stream::.ctor
+JITM 4da05b38 000027 MarshalByRefObject::.ctor
+JITM 4da05b70 00059d UnmanagedMemoryStream::Initialize
+JITM 4da06120 000189 UnmanagedMemoryStream::get_PositionPointer
+JITM 4da062c0 0000a6 TextInfo::CompareOrdinalIgnoreCaseEx
+JITM 4da06378 0001bf TextInfo::get_InvariantNativeTextInfo
+JITM 4da06548 000134 TextInfo::get_InternalSyncObject
+JITM 4da06690 000485 TextInfo::GetNativeTextInfo
+JITM 4da06b28 00005b StringBuilder::get_Length
+JITM 4da06b98 00004a AppDomainSetup::set_ApplicationName
+JITM 4da06bf8 00002d AppDomainSetup::get_PrivateBinPathEnvironmentVariable
+JITM 4da06c38 00004a AppDomainSetup::set_PrivateBinPath
+JITM 4da06c98 000066 AppDomainSetup::get_DeveloperPath
+JITM 4da06d10 00014e AppDomainSetup::VerifyDirList
+JITM 4da06e70 00032e AppDomainSetup::set_DeveloperPath
+JITM 4da071b0 00093b AppDomainSetup::SetupFusionContext
+JITM 4da07b00 00002d AppDomainSetup::get_ApplicationBaseKey
+JITM 4da07b40 000077 AppDomainSetup::get_DisallowPublisherPolicy
+JITM 4da07bc8 000077 AppDomainSetup::get_DisallowCodeDownload
+JITM 4da07c50 000077 AppDomainSetup::get_DisallowBindingRedirects
+JITM 4da07cd8 00002d AppDomainSetup::get_DisallowBindingRedirectsKey
+JITM 4da07d18 000077 AppDomainSetup::get_DisallowApplicationBaseProbing
+JITM 4da07da0 00004b AppDomainSetup::get_ShadowCopyFiles
+JITM 4da07e00 00004b AppDomainSetup::get_PrivateBinPathProbe
+JITM 4da07e60 00002d AppDomainSetup::get_ConfigurationFileKey
+JITM 4da07ea0 00004b AppDomainSetup::get_ApplicationName
+JITM 4da07f00 00002d AppDomainSetup::get_ApplicationNameKey
+JITM 4da07f40 000034 StringBuilder::.ctor
+JITM 4da07f88 000066 StringBuilder::.ctor
+JITM 4da08000 00002d AppDomainSetup::get_RuntimeConfigurationFile
+JITM 4da08040 0002a8 StringBuilder::GetNewString
+JITM 4da082f8 000050 String::get_Capacity
+JITM 4da08358 00005d String::GetStringForStringBuilder
+JITM 4da083c8 00002d AppDomainSetup::get_MachineConfigKey
+JITM 4da08408 000045 AppDomainSetup::get_LoaderOptimization
+JITM 4da08460 00006b AppDomain::SetDefaultDomainManager
+JITM 4da084e0 00041f AppDomain::SetDomainManager
+JITM 4da08910 000044 AppDomain::get_FusionStore
+JITM 4da08968 000259 RemotingServices::.cctor
+JITM 4da08bd8 000034 CodeAccessPermission::AssertAllPossible
+JITM 4da08c20 0001ad SecurityRuntime::AssertAllPossible
+JITM 4da08de0 000056 FrameSecurityDescriptor::GetAssertAllPossible
+JITM 4da08e48 000049 FrameSecurityDescriptor::SetAssertAllPossible
+JITM 4da08ea8 000078 SecurityPermission::.ctor
+JITM 4da08f30 000027 CodeAccessPermission::.ctor
+JITM 4da08f68 000118 SecurityPermission::VerifyAccess
+JITM 4da09090 000079 SecurityPermission::SetUnrestricted
+JITM 4da09120 00004d AppDomain::TurnOnBindingRedirects
+EB_ENTER
+EB_EXIT stage=AddActivation hr=00000000
+DOPEN1_GETPATH
+DOPEN_PATH /mnt/tmp/hello.exe
+DOPEN2_OPENIMAGE
+DOPEN3_NEWPEASSEMBLY
+CTOR1_ENTER pIAssembly=09029a00
+CTOR2_GETNAME hr=00000000
+CTOR3_ENSURE_IMAGE native=0 ilonly=1
+CTOR4_ENSURE_DONE
+SEC1_ENTER sys=0 dyn=0
+SEC2_BASE_DONE
+SEC3_PFUSION=09029a00
+SEC4_LOC hr=00000000 loc=00000003
+SEC5_ENSURE_IMAGE
+SEC6_CHECK_ILFORMAT
+SEC7_ILFORMAT_OK
+SEC8_VERIFY_STRONGNAME
+
+user fault: pid 58 tid 58 sig 11 pc bfbfe298 va 4d976208 (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 7  live_cr3 2eab000  ukpd 2eab000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 92
+  tid 58 pid 58 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 4869446
+  tid 19 pid 19 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 68
+  tid 1928 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 1929 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 02eab000 cr3 02eab000 present-pde 11 pde[20] 02ea8027 pde[2ff] 00000 pde[eip 2fe] 02359027
+  fault dump pde-present: 20=02ea8027 21=02898027 22=024ad027 24=0a23027 124=09a7027 12c=02297027 12d=020bf027 12e=020b7027 136=017e0027 2c4=02393027 2fe=02359027
+  fault dump va 4d976208: PTE 017db025 frame 17db000 ref 1 ro
+  fault dump pc bfbfe298: PTE 02373067 frame 2373000 ref 1 rw
+  fault dump stack bfbfe214: PTE 02373067 frame 2373000 ref 1 rw
+  fault dump user esp bfbfe214: 085c5dca 4d976268 000280 00000 086a48e4 bfbfe238 bfbfe4cc 00000 bfbfe298 00000 bfbfe268 085c5e52 bfbfe4cc bfbfe264 bfbfe4cc 4d976000 000800 00001 088b85a3 00004 088aa773 bfbfe4a4 085c6099 bfbfe4cc
+SIGSEGV
+HOST_RUN_RC=139
+W102_DONE
+# 

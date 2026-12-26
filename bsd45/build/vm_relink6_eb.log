@@ -1,0 +1,807 @@
+^C
+
+# 
+# cd /mnt/edg30; sh /mnt/edg30/relink_rt.sh
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+JITM 4d9fd070 000084 PermissionSet::.cctor
+JITM 4d9fd108 000044 PermissionSet::.ctor
+JITM 4d9fd160 0000df PermissionSet::.ctor
+JITM 4d9fd250 00001c Object::.ctor
+JITM 4d9fd280 000142 PermissionSet::Reset
+JITM 4d9fd3d8 000040 PermissionSet::SetUnrestricted
+JITM 4d9fd428 000209 AppDomain::SetupDomain
+JITM 4d9fd648 000050 AppDomainSetup::.ctor
+JITM 4d9fd6a8 0000af AppDomainSetup::set_DisallowBindingRedirects
+JITM 4d9fd768 0000db AppDomainSetup::get_Value
+JITM 4d9fd858 0004b2 AppDomain::SetupFusionStore
+JITM 4d9fdd20 0002d8 AppDomainSetup::SetupDefaultApplicationBase
+JITM 4d9fe008 0000e2 String::.cctor
+JITM 4d9fe100 000126 RuntimeHelpers::.cctor
+JITM 4d9fe238 0000a1 String::LastIndexOfAny
+JITM 4d9fe2f0 000049 String::Substring
+JITM 4d9fe350 00032e String::InternalSubStringWithChecks
+JITM 4d9fe690 000111 String::InternalSubString
+JITM 4d9fe7b8 000303 String::wstrcpy
+JITM 4d9fead0 00005c String::Substring
+JITM 4d9feb40 000041 StringBuilder::.ctor
+JITM 4d9feb98 000075 StringBuilder::.ctor
+JITM 4d9fec20 000588 StringBuilder::.ctor
+JITM 4d9ff1b8 0000bc Thread::.cctor
+JITM 4d9ff288 000133 String::GetStringForStringBuilder
+JITM 4d9ff3d0 000040 String::SetLength
+JITM 4d9ff420 00002d AppDomainSetup::get_ConfigurationExtension
+JITM 4d9ff460 00026e StringBuilder::Append
+JITM 4d9ff6e0 000088 IntPtr::op_Inequality
+JITM 4d9ff778 00006e StringBuilder::NeedsAllocation
+JITM 4d9ff7f8 000045 String::get_ArrayLength
+JITM 4d9ff850 0000f3 String::AppendInPlace
+JITM 4d9ff958 000063 StringBuilder::ReplaceString
+JITM 4d9ff9d0 0001b0 StringBuilder::ToString
+JITM 4d9ffb90 0000dd String::ClearPostNullChar
+JITM 4d9ffc80 00004a AppDomainSetup::set_ConfigurationFile
+JITM 4d9ffce0 000061 AppDomainSetup::set_ApplicationBase
+JITM 4d9ffd58 000d63 AppDomainSetup::NormalizePath
+JITM 4da00ad0 00057b URLString::PreProcessForExtendedPathRemoval
+JITM 4da01060 0008dc String::Compare
+JITM 4da01950 00005a String::op_Equality
+JITM 4da019c0 000102 String::Equals
+JITM 4da01ad8 000390 String::EqualsHelper
+JITM 4da01e78 000227 TextInfo::.cctor
+JITM 4da020b0 000411 Type::.cctor
+JITM 4da024d8 00007d Missing::.cctor
+JITM 4da02568 00002d Missing::.ctor
+JITM 4da025a8 0000aa RuntimeType::.cctor
+JITM 4da02668 000027 __Filters::.ctor
+JITM 4da026a0 000059 RuntimeType::get_Assembly
+JITM 4da02710 000045 RuntimeType::GetTypeHandleInternal
+JITM 4da02768 00005b RuntimeTypeHandle::.cctor
+JITM 4da027d8 00004f RuntimeTypeHandle::.ctor
+JITM 4da02838 00003d IntPtr::.ctor
+JITM 4da02888 00004c RuntimeTypeHandle::GetAssemblyHandle
+JITM 4da028e8 00004f AssemblyHandle::.ctor
+JITM 4da02948 0000e7 GlobalizationAssembly::.cctor
+JITM 4da02a40 000052 Hashtable::.ctor
+JITM 4da02aa8 0004d0 Hashtable::.ctor
+JITM 4da02f88 0000fc Assembly::GetAssembly
+JITM 4da03098 000059 RuntimeType::get_Module
+JITM 4da03108 00004c RuntimeTypeHandle::GetModuleHandle
+JITM 4da03168 00005b ModuleHandle::.cctor
+JITM 4da031d8 00004f ModuleHandle::.ctor
+JITM 4da03238 000188 Module::.cctor
+JITM 4da033d0 000027 __Filters::.ctor
+JITM 4da03408 000038 Module::get_Assembly
+JITM 4da03450 00018a GlobalizationAssembly::GetGlobalizationAssembly
+JITM 4da035f0 00053a Hashtable::get_Item
+JITM 4da03b40 0000ac Hashtable::InitHash
+JITM 4da03c00 0000b0 Hashtable::GetHash
+JITM 4da03cc0 000038 Object::GetHashCode
+JITM 4da03d08 0000da RuntimeHelpers::ExecuteCodeWithLock
+JITM 4da03df8 000092 ExecuteWithLockHelper::.ctor
+JITM 4da03ea0 0000b6 RuntimeHelpers::ExitMonitorOnBackout
+JITM 4da03f68 00005e RuntimeHelpers::ExecuteBackoutCodeHelper
+JITM 4da03fd8 0000e0 RuntimeHelpers::EnterMonitorAndTryCode
+JITM 4da040c8 000178 GlobalizationAssembly::CreateGlobalizationAssembly
+JITM 4da04250 000078 GlobalizationAssembly::.ctor
+JITM 4da042d8 000042 Hashtable::set_Item
+JITM 4da04330 000ffd Hashtable::Insert
+JITM 4da05340 000062 Hashtable::UpdateVersion
+JITM 4da053b8 00017f Hashtable::KeyEquals
+JITM 4da05548 00004a Object::ReferenceEquals
+JITM 4da055a8 000073 Object::Equals
+JITM 4da05630 0000fe GlobalizationAssembly::GetGlobalizationResourceBytePtr
+JITM 4da05740 000051 Assembly::GetManifestResourceStream
+JITM 4da057a8 0001c1 Assembly::GetManifestResourceStream
+JITM 4da05980 000069 UnmanagedMemoryStream::.ctor
+JITM 4da05a00 00007d Stream::.cctor
+JITM 4da05a90 00002d NullStream::.ctor
+JITM 4da05ad0 000056 Stream::.ctor
+JITM 4da05b38 000027 MarshalByRefObject::.ctor
+JITM 4da05b70 00059d UnmanagedMemoryStream::Initialize
+JITM 4da06120 000189 UnmanagedMemoryStream::get_PositionPointer
+JITM 4da062c0 0000a6 TextInfo::CompareOrdinalIgnoreCaseEx
+JITM 4da06378 0001bf TextInfo::get_InvariantNativeTextInfo
+JITM 4da06548 000134 TextInfo::get_InternalSyncObject
+JITM 4da06690 000485 TextInfo::GetNativeTextInfo
+JITM 4da06b28 00005b StringBuilder::get_Length
+JITM 4da06b98 00004a AppDomainSetup::set_ApplicationName
+JITM 4da06bf8 00002d AppDomainSetup::get_PrivateBinPathEnvironmentVariable
+JITM 4da06c38 00004a AppDomainSetup::set_PrivateBinPath
+JITM 4da06c98 000066 AppDomainSetup::get_DeveloperPath
+JITM 4da06d10 00014e AppDomainSetup::VerifyDirList
+JITM 4da06e70 00032e AppDomainSetup::set_DeveloperPath
+JITM 4da071b0 00093b AppDomainSetup::SetupFusionContext
+JITM 4da07b00 00002d AppDomainSetup::get_ApplicationBaseKey
+JITM 4da07b40 000077 AppDomainSetup::get_DisallowPublisherPolicy
+JITM 4da07bc8 000077 AppDomainSetup::get_DisallowCodeDownload
+JITM 4da07c50 000077 AppDomainSetup::get_DisallowBindingRedirects
+JITM 4da07cd8 00002d AppDomainSetup::get_DisallowBindingRedirectsKey
+JITM 4da07d18 000077 AppDomainSetup::get_DisallowApplicationBaseProbing
+JITM 4da07da0 00004b AppDomainSetup::get_ShadowCopyFiles
+JITM 4da07e00 00004b AppDomainSetup::get_PrivateBinPathProbe
+JITM 4da07e60 00002d AppDomainSetup::get_ConfigurationFileKey
+JITM 4da07ea0 00004b AppDomainSetup::get_ApplicationName
+JITM 4da07f00 00002d AppDomainSetup::get_ApplicationNameKey
+JITM 4da07f40 000034 StringBuilder::.ctor
+JITM 4da07f88 000066 StringBuilder::.ctor
+JITM 4da08000 00002d AppDomainSetup::get_RuntimeConfigurationFile
+JITM 4da08040 0002a8 StringBuilder::GetNewString
+JITM 4da082f8 000050 String::get_Capacity
+JITM 4da08358 00005d String::GetStringForStringBuilder
+JITM 4da083c8 00002d AppDomainSetup::get_MachineConfigKey
+JITM 4da08408 000045 AppDomainSetup::get_LoaderOptimization
+JITM 4da08460 00006b AppDomain::SetDefaultDomainManager
+JITM 4da084e0 00041f AppDomain::SetDomainManager
+JITM 4da08910 000044 AppDomain::get_FusionStore
+JITM 4da08968 000259 RemotingServices::.cctor
+JITM 4da08bd8 000034 CodeAccessPermission::AssertAllPossible
+JITM 4da08c20 0001ad SecurityRuntime::AssertAllPossible
+JITM 4da08de0 000056 FrameSecurityDescriptor::GetAssertAllPossible
+JITM 4da08e48 000049 FrameSecurityDescriptor::SetAssertAllPossible
+JITM 4da08ea8 000078 SecurityPermission::.ctor
+JITM 4da08f30 000027 CodeAccessPermission::.ctor
+JITM 4da08f68 000118 SecurityPermission::VerifyAccess
+JITM 4da09090 000079 SecurityPermission::SetUnrestricted
+JITM 4da09120 00004d AppDomain::TurnOnBindingRedirects
+EB_ENTER
+EB_EXIT stage=AddActivation hr=00000000
+EEFLE_CREATE hr=80004005 kind=21 name=hello, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+JITM 4da09180 000099 FileLoadException::.ctor
+JITM 4da09230 000048 IOException::.ctor
+JITM 4da09288 000048 SystemException::.ctor
+JITM 4da092e0 0000f8 Exception::.ctor
+JITM 4da093e8 000040 Exception::set_HResult
+JITM 4da09438 00003d IntPtr::op_Explicit
+JITM 4da09488 00003d IntPtr::.ctor
+JITM 4da094d8 000030 Exception::SetErrorCode
+JITM 4da09518 0000c9 FileLoadException::SetMessageField
+JITM 4da095f8 000045 Exception::get_HResult
+JITM 4da09650 0000ce FileLoadException::FormatFileLoadExceptionMessage
+JITM 4da09730 000406 CultureInfo::.cctor
+JITM 4da09b48 0004b9 CultureInfo::.ctor
+JITM 4da0a018 000195 CultureTableRecord::.cctor
+JITM 4da0a1c0 00023f CultureTableRecord::GetCultureTableRecord
+JITM 4da0a410 0005a1 CultureTableRecord::GetCultureTableRecord
+JITM 4da0a9c8 000aeb CultureTableRecord::.ctor
+JITM 4da0b4c8 000094 CultureTable::.cctor
+JITM 4da0b570 000349 CultureTable::.ctor
+JITM 4da0b8d0 0000dc BaseInfoTable::.ctor
+JITM 4da0b9c0 00026c BaseInfoTable::InitializeBaseInfoTablePointers
+JITM 4da0bc40 000244 CultureTable::SetDataItemPointers
+JITM 4da6f070 0024e5 CultureTable::Validate
+JITM 4da71568 000056 BaseInfoTable::get_IsValid
+JITM 4da715d0 000051 Hashtable::.ctor
+JITM 4da71638 0000ed CultureTable::get_Default
+JITM 4da71738 0004ee CultureTable::GetDataItemFromCultureID
+JITM 4da71c38 00002b Int32::GetHashCode
+JITM 4da71c78 000027 CultureTableItem::.ctor
+JITM 4da71cb0 0000fc BaseInfoTable::GetStringPoolString
+JITM 4da71dc0 00006c CultureTableRecord::get_SNAME
+JITM 4da71e40 0000fe CultureTableRecord::GetString
+JITM 4da71f50 000076 CultureTableRecord::get_ILANGUAGE
+JITM 4da71fd8 0000cd CultureTableRecord::get_ActualName
+JITM 4da720b8 00015d CultureInfo::InitUserDefaultCulture
+JITM 4da72228 0001ce CultureInfo::GetCultureByLCIDOrName
+JITM 4da72408 000041 CultureInfo::.ctor
+JITM 4da72460 000311 String::CtorCharPtrStartLength
+JITM 4da72788 00002b RuntimeHelpers::get_OffsetToStringData
+JITM 4da727c8 000134 CultureTableRecord::get_InternalSyncObject
+JITM 4da72910 00049d CultureTableRecord::ValidateCulturePieceToLower
+JITM 4da72dc0 000217 StringBuilder::Append
+JITM 4da72fe8 0000ac String::AppendInPlace
+JITM 4da730a8 0001e1 String::GetHashCode
+JITM 4da732a0 00054f CultureTable::GetDataItemFromCultureName
+JITM 4da73800 0002f4 BaseInfoTable::CompareStringToStringPoolStringBinary
+JITM 4da73b08 00004b CultureInfo::GetSortID
+JITM 4da73b68 0001c2 CultureTableRecord::GetCustomCultureTable
+JITM 4da73d40 000028 CultureTableRecord::GetCustomCultureFile
+JITM 4da73d78 0001af CultureInfo::InitUserDefaultUICulture
+JITM 4da73f38 000127 CultureInfo::get_UserDefaultCulture
+JITM 4da74070 000045 CultureInfo::get_LCID
+JITM 4da740c8 000039 CultureInfo::get_CurrentCulture
+JITM 4da74118 00007b Thread::get_CurrentThread
+JITM 4da741a8 00001c Object::Finalize
+JITM 4da741d8 000061 CriticalFinalizerObject::Finalize
+JITM 4da74250 000076 Thread::Finalize
+JITM 4da742d8 00014f Thread::get_CurrentCulture
+JITM 4da74438 000161 String::Format
+JITM 4da745b0 001214 StringBuilder::AppendFormat
+JITM 4da757d8 0002bc String::ToCharArray
+JITM 4da75aa8 0000e1 CultureInfo::GetFormat
+JITM 4da75ba0 0000b2 String::InternalCopy
+JITM 4da75c68 000246 String::wstrcpyPtrAligned
+EECREATE kind=73 hr=80004005
+JITM 4da75ec0 000055 COMException::.ctor
+JITM 4da75f28 000038 Environment::GetResourceString
+JITM 4da75f70 0000ce Environment::GetResourceStringLocal
+JITM 4da76050 000134 Environment::get_InternalSyncObject
+JITM 4da76198 000250 Environment::InitResourceHelper
+JITM 4da763f8 000026 RuntimeHelpers::PrepareConstrainedRegions
+JITM 4da76430 000049 ResourceHelper::.ctor
+JITM 4da76490 0001c0 ResourceHelper::GetResourceString
+JITM 4da76660 000071 GetResourceStringUserData::.ctor
+JITM 4da766e8 00017f ResourceHelper::GetResourceStringBackoutCode
+JITM 4da76878 00060e ResourceHelper::GetResourceStringCode
+JITM 4da76e98 000194 Stack::.ctor
+JITM 4da77040 000045 RuntimeType::get_TypeHandle
+JITM 4da77098 00003a RuntimeHelpers::RunClassConstructor
+JITM 4da770e8 000042 RuntimeTypeHandle::get_Value
+JITM 4da77140 000217 ResourceManager::.cctor
+JITM 4da77368 00003e RuntimeType::get_FullName
+JITM 4da773b8 0003a6 RuntimeType::get_Cache
+JITM 4da77770 000062 IntPtr::IsNull
+JITM 4da777e8 00005e GCHandle::.cctor
+JITM 4da77858 000124 RuntimeTypeCache::.ctor
+JITM 4da77990 00004c ModuleHandle::GetModuleTypeHandle
+JITM 4da779f0 00008c RuntimeTypeHandle::Equals
+JITM 4da77a90 00007c IntPtr::op_Equality
+JITM 4da77b20 000069 TypeCacheQueue::.ctor
+JITM 4da77ba0 000116 RuntimeTypeCache::GetFullName
+JITM 4da77cc8 000067 RuntimeType::get_IsGenericTypeDefinition
+JITM 4da77d40 000076 RuntimeType::get_ContainsGenericParameters
+JITM 4da77dc8 000085 Type::GetRootElementType
+JITM 4da77e60 000056 Type::get_HasElementType
+JITM 4da77ec8 0000ad RuntimeType::HasElementTypeImpl
+JITM 4da77f88 000056 Type::get_IsArray
+JITM 4da77ff0 0000a6 RuntimeType::IsArrayImpl
+JITM 4da780a8 000056 Type::get_IsPointer
+JITM 4da78110 000080 RuntimeType::IsPointerImpl
+JITM 4da781a0 000056 Type::get_IsByRef
+JITM 4da78208 000080 RuntimeType::IsByRefImpl
+JITM 4da78298 0000f3 RuntimeTypeCache::ConstructName
+JITM 4da783a0 000045 RuntimeTypeCache::get_RuntimeTypeHandle
+JITM 4da783f8 00010b Assembly::get_FullName
+JITM 4da78518 000137 Assembly::get_Cache
+JITM 4da78660 000070 InternalCache::.ctor
+JITM 4da786e0 00007d GC::.cctor
+JITM 4da78770 000141 GC::add_ClearCache
+JITM 4da788c8 000152 Delegate::Combine
+JITM 4da78a30 000198 InternalCache::get_Item
+JITM 4da78bd8 00025d InternalCache::FindObjectPosition
+JITM 4da78e48 0008c7 BCLDebug::.cctor
+JITM 4da79720 000060 SwitchStructure::.ctor
+JITM 4da79790 000773 InternalCache::set_Item
+JITM 4da79f18 000247 Stack::Push
+JITM 4da7a170 000262 ResourceManager::.ctor
+JITM 4da7a3e8 0000c9 ResourceManager::CommonSatelliteAssemblyInit
+JITM 4da7a4c8 0000a2 StackBuilderSink::.cctor
+JITM 4da7a580 000360 ResourceManager::GetString
+JITM 4da7a8f0 000039 CultureInfo::get_CurrentUICulture
+JITM 4da7a940 000152 Thread::get_CurrentUICulture
+JITM 4da7aaa8 000127 CultureInfo::get_UserDefaultUICulture
+JITM 4da7abe0 001417 ResourceManager::InternalGetResourceSet
+JITM 4da7c008 00004c CultureInfo::GetHashCode
+JITM 4da7c068 0000ea CultureInfo::get_Name
+JITM 4da7c168 000045 CultureTableRecord::get_CultureName
+JITM 4da7c1c0 0001ab CultureInfo::get_CompareInfo
+JITM 4da7c380 000074 CultureInfo::get_IsNeutralCulture
+JITM 4da7c408 00005b CultureTableRecord::get_IsNeutralCulture
+JITM 4da7c478 000061 CultureTableRecord::get_IFLAGS
+JITM 4da7c4f0 00013d CultureInfo::get_CompareInfoId
+JITM 4da7c640 000061 CultureTableRecord::get_ICOMPAREINFO
+JITM 4da7c6b8 000339 CompareInfo::GetCompareInfo
+JITM 4da7ca08 0000a4 CultureTableRecord::IsCustomCultureId
+JITM 4da7cac0 0000ed GlobalizationAssembly::get_DefaultInstance
+JITM 4da7cbc0 000134 CompareInfo::get_InternalSyncObject
+JITM 4da7cd08 0001e7 CompareInfo::.ctor
+JITM 4da7cf00 0001ec CompareInfo::GetSortingLCID
+JITM 4da7d100 0001c7 CultureInfo::GetCultureInfo
+JITM 4da7d2d8 000bab CultureInfo::GetCultureInfoHelper
+JITM 4da7de98 00041f CultureInfo::Clone
+JITM 4da7e2c8 0000df CultureTableRecord::CloneWithUserOverride
+JITM 4da7e3b8 000198 CultureTableRecord::AnsiToLower
+JITM 4da7e560 0000ea CultureInfo::get_IetfLanguageTag
+JITM 4da7e660 00006f CultureTableRecord::get_SIETFTAG
+JITM 4da7e6e0 000061 CompareInfo::get_IsSynthetic
+JITM 4da7e758 000105 CompareInfo::get_CultureTableRecord
+JITM 4da7e870 0000c7 Int32::Equals
+JITM 4da7e948 000056 CultureTableRecord::get_IsSynthetic
+JITM 4da7e9b0 000141 CompareInfo::InitializeCompareInfo
+JITM 4da7eb08 00023d CultureInfo::get_SortName
+JITM 4da7ed58 00003d CompareInfo::SetName
+JITM 4da7eda8 000037 CompareInfo::GetHashCode
+JITM 4da7edf0 0000f5 CompareInfo::get_Name
+JITM 4dabf070 00014a ResourceManager::GetResourceFileName
+JITM 4dabf1d0 000050 CultureInfo::get_InvariantCulture
+JITM 4dabf230 00015c CultureInfo::Equals
+JITM 4dabf3a0 0000d0 String::Equals
+JITM 4dabf480 000294 CultureInfo::VerifyCultureName
+JITM 4dabf728 0005b5 ResourceManager::GetNeutralResourcesLanguage
+JITM 4dabfcf0 0000da CustomAttributeData::GetCustomAttributes
+JITM 4dabfde0 00009d Assembly::get_ManifestModule
+JITM 4dabfe90 000062 Assembly::get_AssemblyHandle
+JITM 4dabff08 000032 IntPtr::op_Explicit
+JITM 4dabff50 000042 IntPtr::ToPointer
+JITM 4dabffa8 00004c AssemblyHandle::GetManifestModule
+JITM 4dac0008 00005b ModuleHandle::IsNullHandle
+JITM 4dac0078 00017d CustomAttributeData::GetCustomAttributes
+JITM 4dac0208 0001ad CustomAttributeData::GetCustomAttributeRecords
+JITM 4dac03c8 000044 Module::get_MetadataImport
+JITM 4dac0420 000062 Module::get_ModuleHandle
+JITM 4dac0498 000055 ModuleHandle::GetMetadataImport
+JITM 4dac0500 00003d IntPtr::op_Explicit
+JITM 4dac0550 00035c MetadataImport::.cctor
+JITM 4dac08c0 00003d MetadataImport::.ctor
+JITM 4dac0910 00005c Guid::.cctor
+JITM 4dac0980 0001cd Guid::.ctor
+JITM 4dac0b60 000046 MetadataImport::EnumCustomAttributesCount
+JITM 4dac0bb8 0000c6 MetadataImport::EnumCount
+JITM 4dac0c90 00005c MetadataArgs::.cctor
+JITM 4dac0d00 000049 MetadataImport::EnumCustomAttributes
+JITM 4dac0d60 0000d9 MetadataImport::Enum
+JITM 4dac0e50 0000b5 MetadataImport::GetCustomAttributeProps
+JITM 4dac0f18 00088e CustomAttributeData::.ctor
+JITM 4dac17b8 000042 MetadataToken::op_Implicit
+JITM 4dac1810 000043 RuntimeType::GetMethodBase
+JITM 4dac1868 000062 Module::GetModuleHandle
+JITM 4dac18e0 000040 RuntimeType::GetMethodBase
+JITM 4dac1930 000046 ModuleHandle::ResolveMethodHandle
+JITM 4dac1988 00053b ModuleHandle::ResolveMethodHandle
+JITM 4dac1ed8 0000a7 ModuleHandle::ValidateModulePointer
+JITM 4dac1f90 0001a8 ModuleHandle::CopyRuntimeTypeHandles
+JITM 4dac2148 00005e RuntimeType::GetMethodBase
+JITM 4dac21b8 0009ef RuntimeType::GetMethodBase
+JITM 4dac2bb8 000096 RuntimeTypeHandle::GetRuntimeType
+JITM 4dac2c60 00005b RuntimeTypeHandle::IsNullHandle
+JITM 4dac2cd0 000738 Type::IsAssignableFrom
+JITM 4dac3418 000029 RuntimeType::get_UnderlyingSystemType
+JITM 4dac3458 000075 RuntimeType::CanCastTo
+JITM 4dac34e0 00007c RuntimeTypeHandle::CanCastTo
+JITM 4dac3570 000089 RuntimeTypeCache::GetConstructor
+JITM 4dac3610 000103 RuntimeTypeCache::GetMemberCache
+JITM 4dac3728 00004c MemberInfoCache`1::.cctor
+JITM 4dac3788 0000b3 CerHashtable`2::.ctor
+JITM 4dac3850 000034 CerHashtable`2::.ctor
+JITM 4dac3898 00009e HashHelpers::.cctor
+JITM 4dac3948 0000d9 Math::.cctor
+JITM 4dac3a38 000191 HashHelpers::IsPrime
+JITM 4dac3be0 00027b HashHelpers::GetPrime
+JITM 4dac3e70 0003c9 CerHashtable`2::Preallocate
+JITM 4dac4250 000045 CerArrayList`1::get_Count
+JITM 4dac42a8 0000dd CerArrayList`1::.ctor
+JITM 4dac4398 0002b0 CerArrayList`1::Preallocate
+JITM 4dac4658 00032a CerHashtable`2::get_Item
+JITM 4dac4998 00005c CerArrayList`1::get_Item
+JITM 4dac4a08 0000e5 CerArrayList`1::Replace
+JITM 4dac4b00 0000bd CerArrayList`1::Add
+JITM 4dac4bd0 000261 MemberInfoCache`1::MergeWithGlobalList
+JITM 4dac4e48 000311 CerHashtable`2::Insert
+JITM 4dac5170 00014c CerHashtable`2::set_Item
+JITM 4dac52d0 000728 MemberInfoCache`1::Insert
+JITM 4dac5a08 00006e MemberInfoCache`1::.ctor
+JITM 4dac5a88 000061 Interlocked::CompareExchange
+JITM 4dac5b00 000331 MemberInfoCache`1::AddMethod
+JITM 4dac5e48 000051 MemberInfoCache`1::get_ReflectedTypeHandle
+JITM 4dac5eb0 00014a RuntimeType::FilterPreCalculate
+JITM 4dac6010 000072 List`1::.cctor
+JITM 4dac6098 0000c6 List`1::.ctor
+JITM 4dac6170 000147 RuntimeConstructorInfo::.ctor
+JITM 4dac62c8 0000a2 ConstructorInfo::.cctor
+JITM 4dac6380 00002d ConstructorInfo::.ctor
+JITM 4dac63c0 00002d MethodBase::.ctor
+JITM 4dac6400 00002d MemberInfo::.ctor
+JITM 4dac6440 0001a8 List`1::Add
+JITM 4dac65f8 000155 CerArrayList`1::.ctor
+JITM 4dac6760 000045 List`1::get_Count
+JITM 4dac67b8 0000c1 List`1::get_Item
+JITM 4dac6890 0000e2 RuntimeConstructorInfo::GetParametersNoCopy
+JITM 4dac6988 000133 RuntimeConstructorInfo::get_Signature
+JITM 4dac6ad0 000101 Signature::.ctor
+JITM 4dac6be8 00004f RuntimeFieldHandle::.ctor
+JITM 4dac6c48 0000b6 Signature::GetSignature
+JITM 4dac6d10 000042 RuntimeFieldHandle::get_Value
+JITM 4dac6d68 000042 RuntimeMethodHandle::get_Value
+JITM 4dac6dc0 00010e ParameterInfo::.cctor
+JITM 4dac6ee0 00004d ParameterInfo::GetParameters
+JITM 4dac6f40 000656 ParameterInfo::GetParameters
+JITM 4dac75a8 000045 RuntimeConstructorInfo::GetMethodHandle
+JITM 4dac7600 00004e Signature::get_Arguments
+JITM 4dac7660 000052 MetadataToken::IsNullToken
+JITM 4dac76c8 000046 MetadataImport::EnumParamsCount
+JITM 4dac7720 000049 MetadataImport::EnumParams
+JITM 4dac7780 0000c0 MetadataImport::GetParamDefProps
+JITM 4dac7850 0001b5 ParameterInfo::.ctor
+JITM 4dac7a18 0001f8 ParameterInfo::get_ParameterType
+JITM 4dac7c20 000252 CustomAttributeData::InitCustomAttributeType
+JITM 4dac7e88 0006e4 CustomAttributeData::TypeToCustomAttributeEncoding
+JITM 4dac8580 000082 Type::get_IsEnum
+JITM 4dac8618 0001c8 RuntimeType::IsSubclassOf
+JITM 4dac87f0 000371 RuntimeType::get_BaseType
+JITM 4dac8b78 00005f Type::get_IsInterface
+JITM 4dac8be8 000044 RuntimeType::GetAttributeFlagsImpl
+JITM 4dac8c40 00004c RuntimeTypeHandle::GetBaseTypeHandle
+JITM 4dac8ca0 0000e8 CustomAttributeType::.ctor
+JITM 4dac8d98 0000b8 CustomAttributeCtorParameter::.ctor
+JITM 4dac8e60 000095 RuntimeConstructorInfo::get_DeclaringType
+JITM 4dac8f08 000056 RuntimeTypeCache::get_IsGlobal
+JITM 4dac8f70 000046 RuntimeType::GetFields
+JITM 4dac8fc8 000216 RuntimeType::GetFieldCandidates
+JITM 4dac91f0 000201 RuntimeType::FilterHelper
+JITM 4dac9408 000072 List`1::.cctor
+JITM 4dac9490 000075 List`1::.ctor
+JITM 4dac9518 00005c RuntimeTypeCache::GetFieldList
+JITM 4dac9588 000062 RuntimeTypeCache::GetMemberList
+JITM 4dac9600 000103 RuntimeTypeCache::GetMemberCache
+JITM 4dac9718 00004c MemberInfoCache`1::.cctor
+JITM 4dac9778 00006e MemberInfoCache`1::.ctor
+JITM 4dac97f8 000061 Interlocked::CompareExchange
+JITM 4dac9870 000324 MemberInfoCache`1::GetMemberList
+JITM 4dac9ba8 0008dc MemberInfoCache`1::Populate
+JITM 4daca498 0000a9 Filter::.ctor
+JITM 4daca558 000063 Utf8String::.ctor
+JITM 4daca5d0 0005ec MemberInfoCache`1::PopulateFields
+JITM 4dacabd0 000072 List`1::.cctor
+JITM 4dacac58 000075 List`1::.ctor
+JITM 4dacace0 000051 MemberInfoCache`1::get_ReflectedTypeHandle
+JITM 4dacad48 00029d MemberInfoCache`1::PopulateRtFields
+JITM 4dacaff8 000396 MemberInfoCache`1::PopulateRtFields
+JITM 4dacb3a0 0000d2 RuntimeFieldHandle::GetUtf8Name
+JITM 4dacb488 0000c7 Utf8String::.ctor
+JITM 4dacb560 0000a2 Utf8String::GetUtf8StringByteLength
+JITM 4dacb618 0001bc Filter::Match
+JITM 4dacb7e8 0000a8 RtFieldInfo::.ctor
+JITM 4dacb8a0 000095 RuntimeFieldInfo::.ctor
+JITM 4dacb948 00002d FieldInfo::.ctor
+JITM 4dacb988 0001a8 List`1::Add
+JITM 4dacbb40 00016e List`1::EnsureCapacity
+JITM 4dacbcc0 00028b List`1::set_Capacity
+JITM 4dacbf60 000442 MemberInfoCache`1::PopulateLiteralFields
+JITM 4dacc3b8 000046 MetadataImport::EnumFieldsCount
+JITM 4dacc410 000049 MetadataImport::EnumFields
+JITM 4dacc470 000158 MetadataImport::GetName
+JITM 4dacc5d8 0000bc MetadataImport::GetFieldDefProps
+JITM 4dacc6a8 000042 MemberInfoCache`1::get_ReflectedType
+JITM 4dacc700 000067 RuntimeType::get_IsGenericParameter
+JITM 4dacc778 000155 CerArrayList`1::.ctor
+JITM 4dacc8e0 000045 List`1::get_Count
+JITM 4dacc938 0000c1 List`1::get_Item
+JITM 4dacca10 00032a CerHashtable`2::get_Item
+JITM 4daccd50 000045 CerArrayList`1::get_Count
+JITM 4daccda8 00005c CerArrayList`1::get_Item
+JITM 4dacce18 0000e5 CerArrayList`1::Replace
+JITM 4daccf10 0000bd CerArrayList`1::Add
+JITM 4daccfe0 000261 MemberInfoCache`1::MergeWithGlobalList
+JITM 4dacd258 000311 CerHashtable`2::Insert
+JITM 4dacd580 00014c CerHashtable`2::set_Item
+JITM 4dacd6e0 000728 MemberInfoCache`1::Insert
+JITM 4dacde18 0000dd CerArrayList`1::.ctor
+JITM 4dacdf08 000045 RuntimeFieldInfo::get_BindingFlags
+JITM 4dacdf60 0001a8 List`1::Add
+JITM 4dace118 00016e List`1::EnsureCapacity
+JITM 4dace298 00028b List`1::set_Capacity
+JITM 4dace538 0000c5 List`1::ToArray
+JITM 4dace610 00009a Array::Copy
+JITM 4dace6c0 000049 RuntimeType::GetProperties
+JITM 4dace720 000269 RuntimeType::GetPropertyCandidates
+JITM 4dace9a0 000072 List`1::.cctor
+JITM 4dacea28 000075 List`1::.ctor
+JITM 4daceab0 00005c RuntimeTypeCache::GetPropertyList
+JITM 4daceb20 000062 RuntimeTypeCache::GetMemberList
+JITM 4daceb98 000103 RuntimeTypeCache::GetMemberCache
+JITM 4dacecb0 00004c MemberInfoCache`1::.cctor
+JITM 4daced10 00006e MemberInfoCache`1::.ctor
+JITM 4daced90 000061 Interlocked::CompareExchange
+JITM 4db3f070 000324 MemberInfoCache`1::GetMemberList
+JITM 4db3f3a8 0008dc MemberInfoCache`1::Populate
+JITM 4db3fc98 00029c MemberInfoCache`1::PopulateProperties
+JITM 4db3ff48 000051 MemberInfoCache`1::get_ReflectedTypeHandle
+JITM 4db3ffb0 000072 List`1::.cctor
+JITM 4db40038 000075 List`1::.ctor
+JITM 4db400c0 000172 MemberInfoCache`1::PopulateProperties
+JITM 4db40248 000046 MetadataImport::EnumPropertiesCount
+JITM 4db402a0 000049 MetadataImport::EnumProperties
+JITM 4db40300 00045f MemberInfoCache`1::PopulateProperties
+JITM 4db40770 00021e RuntimePropertyInfo::.ctor
+JITM 4db409a0 00002d PropertyInfo::.ctor
+JITM 4db409e0 0000ef MetadataImport::GetPropertyProps
+JITM 4db40ae0 000046 MetadataImport::GetAssociatesCount
+JITM 4db40b38 000178 MetadataImport::GetAssociates
+JITM 4db40cc0 0007cb Associates::AssignAssociates
+JITM 4db414a0 000072 ArrayList::.cctor
+JITM 4db41528 000075 ArrayList::.ctor
+JITM 4db415b0 0003bf Associates::AssignAssociates
+JITM 4db41980 000086 RuntimeTypeCache::GetMethod
+JITM 4db41a18 000103 RuntimeTypeCache::GetMemberCache
+JITM 4db41b30 00004c MemberInfoCache`1::.cctor
+JITM 4db41b90 00006e MemberInfoCache`1::.ctor
+JITM 4db41c10 000061 Interlocked::CompareExchange
+JITM 4db41c88 000331 MemberInfoCache`1::AddMethod
+JITM 4db41fd0 000051 MemberInfoCache`1::get_ReflectedTypeHandle
+JITM 4db42038 000072 List`1::.cctor
+JITM 4db420c0 0000c6 List`1::.ctor
+JITM 4db42198 000127 RuntimeMethodInfo::.ctor
+JITM 4db422d0 00002d MethodInfo::.ctor
+JITM 4db42310 0001a8 List`1::Add
+JITM 4db424c8 000155 CerArrayList`1::.ctor
+JITM 4db42630 000045 List`1::get_Count
+JITM 4db42688 0000c1 List`1::get_Item
+JITM 4db42760 00032a CerHashtable`2::get_Item
+JITM 4db42aa0 000045 CerArrayList`1::get_Count
+JITM 4db42af8 00005c CerArrayList`1::get_Item
+JITM 4db42b68 0000e5 CerArrayList`1::Replace
+JITM 4db42c60 0000bd CerArrayList`1::Add
+JITM 4db42d30 000261 MemberInfoCache`1::MergeWithGlobalList
+JITM 4db42fa8 000311 CerHashtable`2::Insert
+JITM 4db432d0 00014c CerHashtable`2::set_Item
+JITM 4db43430 000728 MemberInfoCache`1::Insert
+JITM 4db43b68 0000dd CerArrayList`1::.ctor
+JITM 4db43c58 000045 RuntimeMethodInfo::get_Attributes
+JITM 4db43cb0 00012f ArrayList::ToArray
+JITM 4db43df0 000258 Array::CreateInstance
+JITM 4db44058 000128 RuntimePropertyInfo::get_Name
+JITM 4db44190 000259 Utf8String::ToString
+JITM 4db44400 000072 Encoding::.cctor
+JITM 4db44488 00011d Encoding::get_UTF8
+JITM 4db445b8 000041 UTF8Encoding::.ctor
+JITM 4db44610 000115 UTF8Encoding::.ctor
+JITM 4db44738 0001a6 Encoding::.ctor
+JITM 4db448f0 00019a UTF8Encoding::SetDefaultFallbacks
+JITM 4db44aa0 00033d EncoderReplacementFallback::.ctor
+JITM 4db44df0 000049 EncoderFallback::.ctor
+JITM 4db44e50 00033d DecoderReplacementFallback::.ctor
+JITM 4db451a0 000049 DecoderFallback::.ctor
+JITM 4db45200 00016b UTF8Encoding::GetCharCount
+JITM 4db45380 001129 UTF8Encoding::GetCharCount
+JITM 4db464c0 000065 UTF8Encoding::PtrDiff
+JITM 4db46538 0001db UTF8Encoding::GetChars
+JITM 4db46728 001999 UTF8Encoding::GetChars
+JITM 4db480d8 00007e UTF8Encoding::PtrDiff
+JITM 4db48168 0001a8 List`1::Add
+JITM 4db48320 00016e List`1::EnsureCapacity
+JITM 4db484a0 00028b List`1::set_Capacity
+JITM 4db48740 000064 RuntimeTypeHandle::GetMethodAt
+JITM 4db487b8 00004f RuntimeMethodHandle::.ctor
+JITM 4db48818 0002b0 CerArrayList`1::Preallocate
+JITM 4db48ad8 0000eb RuntimeMethodInfo::CacheEquals
+JITM 4db48bd8 00008c RuntimeMethodHandle::Equals
+JITM 4db48c78 000155 CerArrayList`1::.ctor
+JITM 4db48de0 000045 List`1::get_Count
+JITM 4db48e38 0000c1 List`1::get_Item
+JITM 4db48f10 00032a CerHashtable`2::get_Item
+JITM 4db49250 000045 CerArrayList`1::get_Count
+JITM 4db492a8 00005c CerArrayList`1::get_Item
+JITM 4db49318 0000e5 CerArrayList`1::Replace
+JITM 4db49410 0000bd CerArrayList`1::Add
+JITM 4db494e0 000261 MemberInfoCache`1::MergeWithGlobalList
+JITM 4db49758 000311 CerHashtable`2::Insert
+JITM 4db49a80 00014c CerHashtable`2::set_Item
+JITM 4db49be0 000728 MemberInfoCache`1::Insert
+JITM 4db4a318 0000dd CerArrayList`1::.ctor
+JITM 4db4a408 000045 RuntimePropertyInfo::get_BindingFlags
+JITM 4db4a460 0001a8 List`1::Add
+JITM 4db4a618 00016e List`1::EnsureCapacity
+JITM 4db4a798 00028b List`1::set_Capacity
+JITM 4db4aa38 0000c5 List`1::ToArray
+JITM 4db4ab10 0000db RtFieldInfo::get_Name
+JITM 4db4ac00 00012f RtFieldInfo::get_FieldType
+JITM 4db4ad40 0000aa RuntimeFieldInfo::get_DeclaringTypeHandle
+JITM 4db4ae00 000095 RuntimeFieldInfo::get_DeclaringType
+JITM 4db4aea8 000101 Signature::.ctor
+JITM 4db4afc0 000051 Signature::get_FieldTypeHandle
+JITM 4db4b028 00019b CustomAttributeNamedParameter::.ctor
+JITM 4db4b1d8 00004e RuntimePropertyInfo::get_PropertyType
+JITM 4db4b238 0001d3 RuntimePropertyInfo::get_Signature
+JITM 4db4b420 00004f RuntimePropertyInfo::get_Module
+JITM 4db4b480 000045 ConstArray::get_Signature
+JITM 4db4b4d8 000042 ConstArray::get_Length
+JITM 4db4b530 000116 Signature::.ctor
+JITM 4db4b658 000051 Signature::get_ReturnTypeHandle
+JITM 4db4b6c0 000120 Array::CopyTo
+JITM 4db4b7f0 0001e7 CustomAttributeEncodedArgument::ParseAttributeArguments
+JITM 4db4b9e8 00003b AssemblyHandle::get_Value
+JITM 4db4ba38 0001aa Enum::.cctor
+JITM 4db4bbf8 0000c7 Hashtable::Synchronized
+JITM 4db4bcd0 000052 SyncHashtable::.ctor
+JITM 4db4bd38 00002d Hashtable::.ctor
+JITM 4db4bd78 000262 Enum::GetUnderlyingType
+JITM 4db4bff0 0000c9 Array::AsReadOnly
+JITM 4db4c0d0 00009f ReadOnlyCollection`1::.ctor
+JITM 4db4c180 00004f ReadOnlyCollection`1::get_Count
+JITM 4db4c1e0 000058 SZArrayHelper::get_Count
+JITM 4db4c248 000054 ReadOnlyCollection`1::System.Collections.Generic.IList<T>.get_Item
+JITM 4db4c2b0 0000b8 SZArrayHelper::get_Item
+JITM 4db4c378 000045 CustomAttributeData::get_Constructor
+JITM 4db4c3d0 0000ed RuntimeConstructorInfo::GetParameters
+JITM 4db4c4d0 0001dc Array::Copy
+JITM 4db4c6c0 00035e CustomAttributeData::get_ConstructorArguments
+JITM 4db4ca30 0000eb CustomAttributeCtorParameter::get_CustomAttributeEncodedArgument
+JITM 4db4cb30 0007fc CustomAttributeTypedArgument::.ctor
+JITM 4db4d340 0000e7 CustomAttributeEncodedArgument::get_CustomAttributeType
+JITM 4db4d438 000045 CustomAttributeType::get_EncodedType
+JITM 4db4d490 000045 CustomAttributeEncodedArgument::get_StringValue
+JITM 4db4d4e8 0000c9 Array::AsReadOnly
+JITM 4db4d5c8 00009f ReadOnlyCollection`1::.ctor
+JITM 4db4d678 0000ff ReadOnlyCollection`1::System.Collections.Generic.IList<T>.get_Item
+JITM 4db4d788 000178 SZArrayHelper::get_Item
+JITM 4db4d910 000042 CustomAttributeTypedArgument::get_Value
+JITM 4db4d968 0001ae CultureInfo::GetCultureInfo
+JITM 4db4db28 0000f2 String::Equals
+JITM 4db4dc30 000119 CompareInfo::Equals
+JITM 4db4dd60 000045 ResourceManager::get_FallbackLocation
+JITM 4db4ddb8 000234 Assembly::GetManifestResourceStream
+JITM 4db4e000 0001bd AppDomain::OnResourceResolveEvent
+JITM 4db4e1d0 0004b3 ResourceManager::CaseInsensitiveManifestResourceStreamLookup
+JITM 4db4e698 000038 Assembly::GetManifestResourceNames
+JITM 4db4e6e0 000429 CompareInfo::Compare
+JITM 4db4eb20 0002ec CultureInfo::get_Parent
+JITM 4db4ee20 000076 CultureTableRecord::get_IPARENT
+JITM 4db4eea8 000056 CultureTableRecord::get_UseUserOverride
+JITM 4dbdf070 000319 ResourceManager::TryLookingForSatellite
+JITM 4dbdf3a0 000b3e ResourceManager::GetSatelliteAssembliesFromConfig
+JITM 4dbdfef0 00002d AppDomain::get_CurrentDomain
+JITM 4dbdff30 000106 Thread::GetDomain
+JITM 4dbe0048 000068 AppDomainSetup::get_ConfigurationFileInternal
+JITM 4dbe00c0 00008e StringBuilder::get_Chars
+JITM 4dbe0160 0002a5 Path::.cctor
+JITM 4dbe0418 000192 ConfigTreeParser::.ctor
+JITM 4dbe05c0 00062e ConfigTreeParser::Parse
+JITM 4dbe0c00 000049 String::Split
+JITM 4dbe0c60 0003e7 String::Split
+JITM 4dbe1058 0003f0 String::MakeSeparatorList
+JITM 4dbe1458 0002f4 String::InternalSplitKeepEmptyEntries
+JITM 4dbe1760 000039 CodeAccessPermission::Assert
+JITM 4dbe17b0 0000f6 CodeAccessSecurityEngine::.cctor
+JITM 4dbe18b8 00012a PermissionToken::.cctor
+JITM 4dbe19f8 000088 TokenBasedSet::.ctor
+JITM 4dbe1a90 0000a5 TokenBasedSet::Reset
+JITM 4dbe1b48 000165 PermissionTokenFactory::.ctor
+JITM 4dbe1cc0 00016c PermissionToken::GetToken
+JITM 4dbe1e40 00002d SecurityPermission::System.Security.Permissions.IBuiltInPermission.GetTokenIndex
+JITM 4dbe1e80 00002b SecurityPermission::GetTokenIndex
+JITM 4dbe1ec0 000704 PermissionTokenFactory::BuiltInGetToken
+JITM 4dbe25d8 000098 PermissionToken::.ctor
+JITM 4dbe2680 000628 TokenBasedSet::SetItem
+JITM 4dbe2cb8 000230 CodeAccessSecurityEngine::Assert
+JITM 4dbe2ef8 000071 FrameSecurityDescriptor::HasImperativeAsserts
+JITM 4dbe2f80 000055 FrameSecurityDescriptor::SetAssert
+JITM 4dbe2fe8 000076 FrameSecurityDescriptor::CreateSingletonSet
+JITM 4dbe3070 0000e7 SecurityPermission::Copy
+JITM 4dbe3168 000068 SecurityPermission::IsUnrestricted
+JITM 4dbe31e0 00037f PermissionSet::AddPermission
+JITM 4dbe3570 0000f7 CodeAccessPermission::CanUnrestrictedOverride
+JITM 4dbe3678 000056 PermissionSet::IsUnrestricted
+JITM 4dbe36e0 0000b8 PermissionSet::CheckSet
+JITM 4dbe37a8 0001af PermissionSet::GetPermission
+JITM 4dbe3968 0001ae TokenBasedSet::GetItem
+EECREATE kind=22 hr=80070002
+JITM 4dbe3b28 000055 FileNotFoundException::.ctor
+JITM 4dbe3b90 000045 Stack::get_Count
+JITM 4dbe3be8 00023e Stack::Contains
+JITM 4dbe3e38 000206 ResourceManager::GetSatelliteAssembly
+JITM 4dbe4050 0002a1 ResourceManager::GetSatelliteContractVersion
+JITM 4dbe4308 000163 Assembly::GetCustomAttributes
+JITM 4dbe4480 00012b CustomAttribute::GetCustomAttributes
+JITM 4dbe45c0 000422 PseudoCustomAttribute::.cctor
+JITM 4dbe49f8 00004c RuntimeType::GetHashCode
+JITM 4dbe4a58 000042 IntPtr::op_Explicit
+JITM 4dbe4ab0 0003b5 PseudoCustomAttribute::GetCustomAttributes
+JITM 4dbe4e78 00009e PseudoCustomAttribute::IsSecurityAttribute
+JITM 4dbe4f28 000050 CustomAttribute::GetCustomAttributes
+JITM 4dbe4f88 000e5b CustomAttribute::GetCustomAttributes
+JITM 4dbe5df8 00005b Assembly::get_ReflectionOnly
+JITM 4dbe5e68 000056 Type::get_IsValueType
+JITM 4dbe5ed0 000139 Type::IsValueTypeImpl
+JITM 4dbe6020 00003d MetadataToken::op_Implicit
+JITM 4dbe6070 00003d MetadataToken::.ctor
+JITM 4dbe60c0 000923 CustomAttribute::FilterCustomAttributeRecord
+JITM 4dbe69f8 0000bc MetadataImport::GetParentToken
+JITM 4dbe6ac8 00063a Module::ResolveType
+JITM 4dbe7118 000065 MetadataToken::get_IsGlobalTypeDefToken
+JITM 4dbe7190 0000b5 MetadataImport::IsValidToken
+JITM 4dbe7258 000055 MetadataToken::get_IsTypeDef
+JITM 4dbe72c0 000082 MetadataToken::get_TokenType
+JITM 4dbe7358 000319 Module::ConvertToTypeHandleArray
+JITM 4dbe7688 00053b ModuleHandle::ResolveTypeHandle
+JITM 4dbe7bd8 00024c CustomAttribute::AttributeUsageCheck
+JITM 4dbe7e38 000076 Assembly::AptcaCheck
+JITM 4dbe7ec0 000085 AssemblyHandle::AptcaCheck
+JITM 4dbe7f58 000188 MetadataImport::GetMethodSignature
+JITM 4dbe80f0 000055 MetadataToken::get_IsMemberRef
+JITM 4dbe8158 000190 MetadataImport::GetSigOfMethodDef
+JITM 4dbe82f8 000107 ConstArray::get_Item
+JITM 4dbe8410 00005b RuntimeMethodHandle::IsNullHandle
+JITM 4dbe8480 00008e RuntimeMethodHandle::IsVisibleFromModule
+JITM 4dbe8520 00003b ModuleHandle::get_Value
+JITM 4dbe8570 00006a RuntimeMethodHandle::CheckLinktimeDemands
+JITM 4dbe85f0 00055c RuntimeConstructorInfo::CheckCanCreateInstance
+JITM 4dbe8b60 000068 Type::get_IsAbstract
+JITM 4dbe8bd8 000125 CustomAttribute::CreateCaObject
+JITM 4dbe8d10 0000c4 SatelliteContractVersionAttribute::.ctor
+JITM 4dbe8de8 00002d Attribute::.ctor
+JITM 4dbe8e28 00010b IntPtr::Equals
+JITM 4dbe8f48 000045 SatelliteContractVersionAttribute::get_Version
+JITM 4dbe8fa0 00069f Version::.ctor
+JITM 4dbe9650 00004f Int32::Parse
+JITM 4dbe96b0 000209 NumberFormatInfo::GetInstance
+JITM 4dbe98d0 000157 CultureInfo::get_NumberFormat
+JITM 4dbe9a38 00010a CultureInfo::CheckNeutral
+JITM 4dbe9b58 0008ad NumberFormatInfo::.ctor
+JITM 4dbea418 000725 CultureTableRecord::GetNFIOverrideValues
+JITM 4dbeab50 0001c9 CultureTableRecord::get_UseGetLocaleInfo
+JITM 4dbead30 000076 CultureTableRecord::get_IDIGITS
+JITM 4dbeadb8 000076 CultureTableRecord::get_INEGNUMBER
+JITM 4dbeae40 000076 CultureTableRecord::get_ICURRDIGITS
+JITM 4dbeaec8 000076 CultureTableRecord::get_ICURRENCY
+JITM 4dbeaf50 000076 CultureTableRecord::get_INEGCURR
+JITM 4dbeafd8 00006f CultureTableRecord::get_SNEGATIVESIGN
+JITM 4dbeb058 00006f CultureTableRecord::get_SDECIMAL
+JITM 4dbeb0d8 00006f CultureTableRecord::get_STHOUSAND
+JITM 4dbeb158 0000e9 CultureTableRecord::get_SPOSITIVESIGN
+JITM 4dbeb258 00006f CultureTableRecord::get_SMONDECIMALSEP
+JITM 4dbeb2d8 00006f CultureTableRecord::get_SCURRENCY
+JITM 4dbeb358 00006f CultureTableRecord::get_SMONTHOUSANDSEP
+JITM 4dbeb3d8 00006f CultureTableRecord::get_SNATIVEDIGITS
+JITM 4dbeb458 00018d CultureTableRecord::GetStringArray
+JITM 4dbeb5f8 000099 CultureTableRecord::get_IDIGITSUBSTITUTION
+JITM 4dbeb6a8 000043 CultureTableRecord::GetOverrideUSHORT
+JITM 4dbeb700 00007e CultureTableRecord::get_SGROUPING
+JITM 4dbeb790 000039 CultureTableRecord::GetOverrideGrouping
+JITM 4dbeb7e0 000180 CultureTableRecord::GetWordArray
+JITM 4dbeb970 00007e CultureTableRecord::get_SMONGROUPING
+JITM 4dbeba00 000076 CultureTableRecord::get_INEGATIVEPERCENT
+JITM 4dbeba88 000076 CultureTableRecord::get_IPOSITIVEPERCENT
+JITM 4dbebb10 00006f CultureTableRecord::get_SPERCENT
+JITM 4dbebb90 000076 CultureTableRecord::get_IDEFAULTANSICODEPAGE
+JITM 4dbebc18 00006f CultureTableRecord::get_SNEGINFINITY
+JITM 4dbebc98 00006f CultureTableRecord::get_SPOSINFINITY
+JITM 4dbebd18 00006f CultureTableRecord::get_SNAN
+JITM 4dbebd98 000213 Number::ParseInt32
+JITM 4dbebfc0 0000d1 NumberBuffer::.ctor
+JITM 4dbec0a8 000256 Number::StringToNumber
+JITM 4dbec310 001508 Number::ParseNumber
+JITM 4dbed828 000045 NumberFormatInfo::get_NumberDecimalSeparator
+JITM 4dbed880 000045 NumberFormatInfo::get_NumberGroupSeparator
+JITM 4dbed8d8 0000a9 Number::IsWhite
+JITM 4dbed998 000068 Number::MatchChars
+JITM 4dbeda10 000176 Number::MatchChars
+JITM 4dbedb98 00032e Number::NumberToInt32
+JITM 4dbeded8 00035f Assembly::InternalGetSatelliteAssembly
+JITM 4dbee248 000099 AssemblyName::.ctor
+JITM 4dbee2f8 000106 AssemblyName::SetPublicKey
+JITM 4dbee410 0000b0 AssemblyName::set_Flags
+JITM 4dbee4d0 0000d3 Version::op_Equality
+JITM 4dbee5b8 0001ea Version::Equals
+JITM 4dbee7b8 00003d AssemblyName::set_Version
+JITM 4dbee808 00003d AssemblyName::set_CultureInfo
+JITM 4dbee858 0001cf String::Concat
+JITM 4dbeea38 00007b String::IsNullOrEmpty
+JITM 4dbeeac8 00013e String::FillStringChecked
+JITM 4dbeec18 00003d AssemblyName::set_Name
+JITM 4dbeec68 000045 ResourceManager::get_BaseName
+JITM 4dbeecc0 000048 ExecutionEngineException::.ctor
+JITM 4dbeed18 0000eb RuntimeConstructorInfo::CacheEquals
+
+user fault: pid 71 tid 71 sig 11 pc bfbfd3ce va 9063ffc (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 0  live_cr3 1782000  ukpd 1782000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 113
+  tid 32 pid 32 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 68
+  tid 71 pid 71 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 19591631
+  tid 2136 pid 71 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 2137 pid 71 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 01782000 cr3 01782000 present-pde 11 pde[20] 01780027 pde[2ff] 00000 pde[eip 2fe] 01630027
+  fault dump pde-present: 20=01780027 21=01133027 22=014fe027 24=09bc027 124=0a04027 12c=016f9027 12d=01df6027 12e=01dfa027 136=026af027 2c4=0a20027 2fe=01630027
+  fault dump va 09063ffc: PTE 027dc067 frame 27dc000 ref 1 rw
+  fault dump pc bfbfd3ce: PTE 01633067 frame 1633000 ref 1 rw
+  fault dump stack bfffff00: no page table
+SIGSEGV
+HOST_RUN_RC=139
+W102_DONE
+# 

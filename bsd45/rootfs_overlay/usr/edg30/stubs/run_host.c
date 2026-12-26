@@ -296,13 +296,116 @@ int MessageBoxW(void *hwnd, const WCHAR *text, const WCHAR *caption,
 }
 
 
+/* BSD45: 单体运行时没有动态库；BCL 的 P/Invoke（如 Console 的
+ * GetStdHandle/WriteFile）会 LoadLibrary("librotor_pal.so")。这里提供
+ * 自己的 dlopen/dlsym：对一个占位的可执行文件 librotor_pal.so 返回
+ * 非空句柄，再按符号表直接解析到已静态链接进 runtime_wks 的 PAL 函数。 */
+extern void *GetStdHandle(unsigned int nStdHandle);
+extern int WriteFile(void *h, const void *buf, unsigned int n,
+                     unsigned int *written, void *ov);
+extern int ReadFile(void *h, void *buf, unsigned int n,
+                    unsigned int *read, void *ov);
+extern unsigned int GetConsoleOutputCP(void);
+extern unsigned int GetConsoleCP(void);
+extern unsigned int GetFileType(void *h);
+extern int SetConsoleCtrlHandler(void *handler, int add);
+
+static int host_streq(const char *a, const char *b)
+{
+    while (*a && *a == *b) {
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
+
+static int host_endswith(const char *s, const char *suffix)
+{
+    int n = 0, m = 0;
+    while (s[n])
+        n++;
+    while (suffix[m])
+        m++;
+    if (m > n)
+        return 0;
+    return host_streq(s + n - m, suffix);
+}
+
+struct host_sym {
+    const char *name;
+    void *addr;
+};
+
+static const struct host_sym host_syms[] = {
+    { "GetStdHandle", (void *)GetStdHandle },
+    { "WriteFile", (void *)WriteFile },
+    { "ReadFile", (void *)ReadFile },
+    { "GetConsoleOutputCP", (void *)GetConsoleOutputCP },
+    { "GetConsoleCP", (void *)GetConsoleCP },
+    { "GetFileType", (void *)GetFileType },
+    { "SetConsoleCtrlHandler", (void *)SetConsoleCtrlHandler },
+    { 0, 0 }
+};
+
+static char *dl_last_error = "dynamic loading is not supported on BSD45";
+
+void *dlopen(const char *file, int mode)
+{
+    (void)mode;
+    if (file == 0)
+        return (void *)1;
+    if (host_endswith(file, "librotor_pal.so") ||
+        host_endswith(file, "librotor_palrt.so") ||
+        host_endswith(file, "libsscoree.so"))
+        return (void *)1;
+    return 0;
+}
+
+int dlclose(void *handle)
+{
+    (void)handle;
+    return 0;
+}
+
+char *dlerror(void)
+{
+    return dl_last_error;
+}
+
+void *dlsym(void *handle, const char *name)
+{
+    const struct host_sym *p;
+    (void)handle;
+    if (name == 0)
+        return 0;
+    for (p = host_syms; p->name != 0; p++) {
+        if (host_streq(name, p->name))
+            return p->addr;
+    }
+    return 0;
+}
+
+extern int chmod(const char *path, int mode);
+
 int main(int argc, char **argv)
 {
     static WCHAR wimage[512];
     static WCHAR wcmd[2048];
-    int i, n;
+    int i, n, dummyfd;
     unsigned char *s;
 
+    dummyfd = open("/mnt/tmp/librotor_pal.so", 0x0601, 0755);
+    if (dummyfd >= 0)
+        close(dummyfd);
+    chmod("/mnt/tmp/librotor_pal.so", 0755);
+    dummyfd = open("/mnt/tmp/librotor_palrt.so", 0x0601, 0755);
+    if (dummyfd >= 0)
+        close(dummyfd);
+    chmod("/mnt/tmp/librotor_palrt.so", 0755);
+    dummyfd = open("/mnt/tmp/libsscoree.so", 0x0601, 0755);
+    if (dummyfd >= 0)
+        close(dummyfd);
+    chmod("/mnt/tmp/libsscoree.so", 0755);
     LOG("HOST: enter\n");
     /* S577: EDG static initializers of cee_partial.o (MIPList etc.); the
      * guest link has no munch step, so nothing else runs them. */

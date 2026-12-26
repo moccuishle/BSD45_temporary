@@ -1,0 +1,5 @@
+^C
+
+# 
+# rm -f /mnt/tmp/wave2/fusion/binder/bindhelpers.o; cd /mnt/edg30; TMPDIR=/mnt/tmp /bin/make -f makefile.wave2 /mnt/tmp/wave2/fusion/binder/bindhelpers.o > /mnt/tmp/bh.log 2>&1; echo BH_RC=True; echo BH_DONE
+

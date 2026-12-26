@@ -1,0 +1,8 @@
+cd /mnt/edg30
+cat: /mnt/tmp/clrcd: cannot open
+# grep EECREATE /mnt/sscli/clr/src/vm/clrex.cpp
+    fprintf(stderr, "EECREATE kind=%d hr=%08x\n", (int)m_kind,
+# rm -f /mnt/tmp/clr/vm/clrex.o
+# TMPDIR=/mnt/tmp /bin/make -f makefile.clr /mnt/tmp/clr/vm/clrex.o > /mnt/tmp/clrex.log 2>&1; echo CLREX_RC=$?
+CLREX_RC=0
+# cat /mnt/tmp/clr

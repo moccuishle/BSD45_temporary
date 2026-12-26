@@ -1,0 +1,7 @@
+^C
+
+# 
+# echo 'file /mnt/tmp/runtime_wks' > /mnt/tmp/sym.gdb; echo 'info symbol 0x4d976208' >> /mnt/tmp/sym.gdb; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/sym.gdb; N=GS; echo GDBSYM_$N
+(no debugging symbols found)...Undefined info command: "symbol 0x4d976208".  Try "help info".
+GDBSYM_GS
+# 

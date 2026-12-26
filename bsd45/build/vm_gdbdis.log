@@ -1,0 +1,26 @@
+^C
+
+# 
+# echo 'file /mnt/tmp/runtime_wks' > /mnt/tmp/d.gdb; echo 'disassemble 0x085c5d84,0x085c5e10' >> /mnt/tmp/d.gdb; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/d.gdb; N=DG; echo GDBD_$N
+(no debugging symbols found)...
+Dump of assembler code for function GetMetadataImport__FP11SN_LOAD_CTXPUi:
+to 0x85c5e38:
+0x85c5d84 <GetMetadataImport__FP11SN_LOAD_CTXPUi>:	pushl  %ebp
+0x85c5d85 <GetMetadataImport__FP11SN_LOAD_CTXPUi+1>:	movl   %esp,%ebp
+0x85c5d87 <GetMetadataImport__FP11SN_LOAD_CTXPUi+3>:	subl   $0x4,%esp
+0x85c5d8a <GetMetadataImport__FP11SN_LOAD_CTXPUi+6>:	pushl  %edi
+0x85c5d8b <GetMetadataImport__FP11SN_LOAD_CTXPUi+7>:	pushl  %esi
+0x85c5d8c <GetMetadataImport__FP11SN_LOAD_CTXPUi+8>:	pushl  %ebx
+0x85c5d8d <GetMetadataImport__FP11SN_LOAD_CTXPUi+9>:	movl   0x8(%ebp),%ebx
+0x85c5d90 <GetMetadataImport__FP11SN_LOAD_CTXPUi+12>:	movl   $0x0,0xfffffffc(%ebp)
+0x85c5d97 <GetMetadataImport__FP11SN_LOAD_CTXPUi+19>:	xorl   %esi,%esi
+0x85c5d99 <GetMetadataImport__FP11SN_LOAD_CTXPUi+21>:	pushl  0xc(%ebx)
+0x85c5d9c <GetMetadataImport__FP11SN_LOAD_CTXPUi+24>:	movl   0x14(%ebx),%eax
+0x85c5d9f <GetMetadataImport__FP11SN_LOAD_CTXPUi+27>:	pushl  0x8(%eax)
+0x85c5da2 <GetMetadataImport__FP11SN_LOAD_CTXPUi+30>:	pushl  0x8(%ebx)
+0x85c5da5 <GetMetadataImport__FP11SN_LOAD_CTXPUi+33>:	pushl  0x10(%ebx)
+0x85c5da8 <GetMetadataImport__FP11SN_LOAD_CTXPUi+36>:	call   0x805195c <Cor_RtlImageRvaToVa>
+0x85c5dad <GetMetadataImport__FP11SN_LOAD_CTXPUi+41>:	addl   $0x10,%esp
+0x85c5db0 <GetMetadataImport__FP11SN_LOAD_CTXPUi+44>:	movl   %eax,%edx
+0x85c5db2 <GetMetadataImport__FP11SN_LOAD_CTXPUi+46>:	testl  %edx,%edx
+0x85c5db4 <GetMetadataImport__FP11SN_LOAD_CTXPUi+48>:	je     0x85c5df8 <GetMet---Type <return> to continue---

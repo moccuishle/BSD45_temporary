@@ -1,0 +1,9 @@
+^C
+
+# 
+# ls /usr/bin/nm /usr/bin/objdump /mnt/edg30/gdb-4.7.LBL/gdb/gdb; N=SYM; echo DONE_$N
+ls: /usr/bin/nm: No such file or directory
+ls: /usr/bin/objdump: No such file or directory
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb
+DONE_SYM
+# 

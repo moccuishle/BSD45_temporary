@@ -1,0 +1,8 @@
+
+bsd45> shell
+exec /sbin/init: via vnode (10508 bytes)
+exec /sbin/init: entry 8048000 pd 91e000
+init: starting /bin/sh
+# echo SEC_OK
+SEC_OK
+# 

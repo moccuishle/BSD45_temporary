@@ -1,0 +1,9 @@
+^C
+
+# 
+# ls /mnt/tmp/librotor_pal.so /mnt/tmp/librotor_palrt.so /mnt/tmp/libsscoree.so; N=CH; echo LS_$N
+/mnt/tmp/librotor_pal.so
+/mnt/tmp/librotor_palrt.so
+/mnt/tmp/libsscoree.so
+LS_CH
+# 

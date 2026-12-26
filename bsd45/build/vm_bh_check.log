@@ -1,0 +1,7 @@
+^C
+
+# 
+# ls /mnt/tmp/wave2/fusion/binder/bindhelpers.o; tail -40 /mnt/tmp/bh.log; echo BH_OK_DONE
+/mnt/tmp/wave2/fusion/binder/bindhelpers.o
+BH_OK_DONE
+# 

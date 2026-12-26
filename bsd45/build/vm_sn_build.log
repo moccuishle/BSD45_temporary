@@ -1,0 +1,6 @@
+^C
+
+# 
+# rm -f /mnt/tmp/clr/vm/strongname.o; cd /mnt/edg30; TMPDIR=/mnt/tmp /bin/make -f makefile.clr /mnt/tmp/clr/vm/strongname.o > /mnt/tmp/sn.log 2>&1; N=S9; echo SN_$N; tail -20 /mnt/tmp/sn.log
+SN_S9
+# 

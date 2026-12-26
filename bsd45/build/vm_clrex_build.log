@@ -1,0 +1,9 @@
+cd /mnt/edg30
+# TMPDIR=/mnt/tmp /bin/make -f makefile.clr /mnt/tmp/clr/vm/clrex.o > /mnt/tmp/clrex.log 2>&1; echo CLREX_RC=$?
+CLREX_RC=0
+# tail -20 /mnt/tmp/clrex.log
+# ls -l /mnt/tmp/clr/vm/clrex.o; echo CLREX_DONE
+ls: -l: No such file or directory
+/mnt/tmp/clr/vm/clrex.o
+CLREX_DONE
+# 

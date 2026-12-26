@@ -1,0 +1,7 @@
+^C
+
+# 
+# tail -30 /mnt/tmp/pf.log; ls /mnt/tmp/clr/vm/pefile.o; N=X7; echo PF_$N
+/mnt/tmp/clr/vm/pefile.o
+PF_X7
+# 
