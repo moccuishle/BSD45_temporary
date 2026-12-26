@@ -1,0 +1,6 @@
+ps; echo PS_$(echo DONE)
+PID PPID PGRP STAT COMM
+1 0 1 BLOCK sh
+7 1 7 RUN ps
+PS_DONE
+# 

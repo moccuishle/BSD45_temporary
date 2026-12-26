@@ -1,0 +1,5 @@
+!wait 8
+!shell
+!wait 1
+echo ONE_$(echo OK)
+echo ONE_$(echo DONE)

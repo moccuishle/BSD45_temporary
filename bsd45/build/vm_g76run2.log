@@ -1,0 +1,4 @@
+cd /mnt/tmp; rm -rf /mnt/tmp/.rotor* /tmp/.rotor* 2>/dev/null; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g76.cmd; echo G76B_$(echo DONE)
+/mnt/edg30/gdb-4.7.LBL/gdb/gdb: I/O error
+G76B_DONE
+# 

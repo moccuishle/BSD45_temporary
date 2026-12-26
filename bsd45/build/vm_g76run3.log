@@ -1,0 +1,38 @@
+cd /mnt/tmp; ls g76.cmd; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g76.cmd; echo G76C_$(echo DONE)
+g76.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x836b6dc
+Breakpoint 2 at 0x81828dc
+Breakpoint 3 at 0x85da724
+Breakpoint 4 at 0x85d9764
+Breakpoint 5 at 0x867efb4
+Breakpoint 6 at 0x83bca68
+Breakpoint 7 at 0x85cebc8
+Breakpoint 8 at 0x81e8860
+Breakpoint 9 at 0x86a6088
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+HIT_InitFusion
+HIT_InitDebugStore
+HIT_InitThreadManager
+HIT_SetupThread
+HIT_InitJITHelpers1
+HIT_InitJITHelpers2
+HIT_SyncBlockCache_Start
+HIT_ExecutionManager_Init
+HIT_InitializeNLS
+MBW ra=0x0808d959 cap=[runtime_wks - ] text=[]
+BT 0x0808d177
+BT 0x0808dda2
+BT 0x0831d85e
+BT 0x08631ade
+BT 0x0818117a
+BT 0x088a8366
+BT 0x08048125
+
+Program exited with code 0377.
+G76_END
+G76C_DONE
+# 

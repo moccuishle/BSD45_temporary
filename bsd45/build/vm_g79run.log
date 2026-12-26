@@ -1,0 +1,12 @@
+cd /mnt/tmp; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g79.cmd; echo G79_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x88a7d92
+Breakpoint 2 at 0x88a8c74
+Breakpoint 3 at 0x88b7144
+Breakpoint 4 at 0x88a83d4
+Breakpoint 5 at 0x887daa3
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+

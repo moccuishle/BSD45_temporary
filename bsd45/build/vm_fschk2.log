@@ -1,0 +1,9 @@
+ls /; echo ---; ls /mnt; echo ---; dmesg | tail -25; echo FS2_$(echo DONE)
+ls: I/O error
+---
+ls: I/O error
+---
+dmesg: not found
+tail: I/O error
+FS2_DONE
+# 

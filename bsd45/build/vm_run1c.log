@@ -1,0 +1,2 @@
+cd /mnt/tmp; PAL_DISABLE_ASSERTS=1 /mnt/tmp/runtime_wks /mnt/tmp/hello.exe > /mnt/tmp/run1c.log 2>&1; echo RC=$?; tail -30 /mnt/tmp/run1c.log; echo ONE_$(echo DONE)
+

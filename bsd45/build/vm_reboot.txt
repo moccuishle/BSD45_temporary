@@ -1,0 +1,9 @@
+!wait 8
+smpon
+!wait 8
+smpuser 1
+!wait 2
+!shell
+!wait 1
+echo REBOOT_$(echo OK)
+echo REBOOT_$(echo DONE)

@@ -1,0 +1,18 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g74.cmd; echo G74_$(echo DONE)
+(no debugging symbols found)...All functions matching regular expression "EEStartup":
+
+Non-debugging symbols:
+	0817d84c  EEStartupHelper__F11tagCOINITEE
+	0817e270  EEStartup__F11tagCOINITEE
+All functions matching regular expression "InitializeGarbageCollector":
+All functions matching regular expression "InitializeFusion":
+
+Non-debugging symbols:
+	0836b6dc  InitializeFusion
+All functions matching regular expression "EnsureEEStarted":
+
+Non-debugging symbols:
+	0817d6b8  EnsureEEStarted__F11tagCOINITEE
+G74_END
+G74_DONE
+# 

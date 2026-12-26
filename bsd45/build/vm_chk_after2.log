@@ -1,0 +1,8 @@
+ls /mnt/tmp/runtime_wks /mnt/tmp/hello.exe /mnt/tmp/mscorlib.dll /mnt/tmp/csc_wks /mnt/tmp/g70.cmd; echo OK2_$(echo DONE)
+/mnt/tmp/runtime_wks
+/mnt/tmp/hello.exe
+/mnt/tmp/mscorlib.dll
+/mnt/tmp/csc_wks
+/mnt/tmp/g70.cmd
+OK2_DONE
+# 

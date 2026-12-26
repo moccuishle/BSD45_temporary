@@ -1,0 +1,26 @@
+ls -l /mnt/tmp/runtime_wks /mnt/tmp/hello.exe /mnt/tmp/csc_wks; ls /mnt/tmp | head -15; df -h /mnt/tmp; echo FSOK_$(echo DONE)
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+ls: /mnt/tmp/hello.exe: No such file or directory
+/mnt/tmp/csc_wks
+.
+..
+more
+clr
+wave2
+wave3
+fjit
+rb_edg.log
+cc000302.i
+cc000315.i
+cc000310.i
+cc000302.s
+rb_rt.log
+rb_pal.log
+rb_clr.log
+Filesystem  Mounted on  Size
+/ iso9660 lba=24 size=2048 ro
+/tmp tmpfs lba=0 size=0 rw
+/mnt jlfs rw
+FSOK_DONE
+# 

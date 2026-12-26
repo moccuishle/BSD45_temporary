@@ -1,0 +1,21 @@
+cd /mnt/tmp; rm -rf /tmp/.rotor-pal-*; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g69.cmd; echo G69_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x887daa3
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+MBW ra=0x0808d959 cap=[runtime_wks - ] text=[]
+BT 0x0808d177
+BT 0x0808dda2
+BT 0x0831d85e
+BT 0x08631ade
+BT 0x0818117a
+BT 0x088a8366
+BT 0x08048125
+
+Program exited with code 0377.
+STOPPED
+No stack.
+G69_DONE
+# 

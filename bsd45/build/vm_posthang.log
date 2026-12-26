@@ -1,0 +1,4 @@
+tail -20 /mnt/tmp/run_out.log; echo OKPOST_$(echo DONE)
+HOST: enter
+OKPOST_DONE
+# 

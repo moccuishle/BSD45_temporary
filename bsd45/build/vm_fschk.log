@@ -1,0 +1,8 @@
+df -h /mnt/tmp; ls /mnt/tmp | head -5; touch /mnt/tmp/testx; echo TOUCH=$?; ls -l /mnt/tmp/testx; echo FS_$(echo DONE)
+df: I/O error
+head: I/O error
+touch: not found
+TOUCH=1
+ls: I/O error
+FS_DONE
+# 

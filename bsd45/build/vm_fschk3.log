@@ -1,0 +1,8 @@
+ls /; echo ---; df -h /mnt/tmp; echo ---; ls -l /mnt/tmp/zz; echo FS3_$(echo DONE)
+ls: I/O error
+---
+df: I/O error
+---
+ls: I/O error
+FS3_DONE
+# 

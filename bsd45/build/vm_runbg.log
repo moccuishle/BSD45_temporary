@@ -1,0 +1,5 @@
+cd /mnt/tmp; (PAL_DISABLE_ASSERTS=1 /mnt/tmp/runtime_wks /mnt/tmp/hello.exe > /mnt/tmp/run_out.log 2>&1 &); sleep 5; wc -c /mnt/tmp/run_out.log; echo BG_$(echo DONE)
+spin: lock 0xfe1c2ff0 stuck, held by cpu 0, cpu 5 waiting
+wc: -c: cannot open
+BG_DONE
+# 

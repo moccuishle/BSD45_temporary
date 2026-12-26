@@ -1,0 +1,5 @@
+echo hi > /mnt/tmp/zz; echo WR=$?; : > /mnt/tmp/rb_w2.log; echo TR=$?; echo T_$(echo DONE)
+WR=0
+TR=0
+T_DONE
+# 

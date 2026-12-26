@@ -1,0 +1,7 @@
+cd /mnt/tmp; PAL_DISABLE_ASSERTS=1 /mnt/tmp/runtime_wks /mnt/tmp/hello.exe; echo RUN_RC=$?; echo RUN_$(echo DONE)
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+

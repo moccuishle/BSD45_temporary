@@ -1,0 +1,324 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g75.cmd; echo G75_$(echo DONE)
+(no debugging symbols found)...All functions matching regular expression "InitializeIPC":
+All functions matching regular expression "InitializeDebugStore":
+
+Non-debugging symbols:
+	081828dc  InitializeDebugStore__Fv
+All functions matching regular expression "InitThreadManager":
+
+Non-debugging symbols:
+	085da724  InitThreadManager__Fv
+All functions matching regular expression "SystemDomain.*Attach":
+All functions matching regular expression "InitializeDebugger":
+All functions matching regular expression "SetupThread":
+
+Non-debugging symbols:
+	084285bc  SetupThreadOrContextStatics__11MethodTableFP15AllocMemTrackerUsT2
+	085d9104  SetupThreadNoThrow__FPi
+	085d9764  SetupThread__Fi
+	085d9f8c  SetupThreadPoolThread__F20ThreadpoolThreadType
+	085d9ffc  SetupThreadPoolThreadNoThrow__F20ThreadpoolThreadTypePi
+	085e2400  SetupThreadForHost__6ThreadFv
+All functions matching regular expression "InitJITHelpers":
+
+Non-debugging symbols:
+	083bca68  InitJITHelpers2__Fv
+	0867efb4  InitJITHelpers1__Fv
+All functions matching regular expression "ECall.*Init":
+All functions matching regular expression "SyncBlockCache":
+
+Non-debugging symbols:
+	085ce840  GCWeakPtrScanElement__14SyncBlockCacheFiPFPP6ObjectPiiT3_vN21Ri
+	085ce8e8  GetSyncBlockCache__14SyncBlockCacheSFv
+	085ce904  __ct__14SyncBlockCacheFv
+	085ce9e8  __dt__14SyncBlockCacheFv
+	085ceac0  Attach__14SyncBlockCacheSFv
+	085ceac8  Detach__14SyncBlockCacheSFv
+	085ceadc  DoDetach__14SyncBlockCacheFv
+	085cebc8  Start__14SyncBlockCacheSFv
+	085cec64  Stop__14SyncBlockCacheSFv
+	085cecb4  GetNextFreeSyncBlock__14SyncBlockCacheFv
+	085ced34  GetNextCleanupSyncBlock__14SyncBlockCacheFv
+	085ced50  InsertCleanupSyncBlock__14SyncBlockCacheFP9SyncBlock
+	085ced84  NewSyncBlockSlot__14SyncBlockCacheFP6Object
+	085cf05c  DeleteSyncBlock__14SyncBlockCacheFP9SyncBlock
+	085cf218  DeleteSyncBlockMemory__14SyncBlockCacheFP9SyncBlock
+	085cf244  GCDeleteSyncBlock__14SyncBlockCacheFP9SyncBlock
+	085cf368  GCWeakPtrScan__14SyncBlockCacheFPFPP6ObjectPiiT3_viT2
+	085cf6e8  GCDone__14SyncBlockCacheFiT1
+	085cf86c  CleanupSyncBlocks__14SyncBlockCacheFv
+	085cfbfc  CleanupSyncBlocksInAppDomain__14SyncBlockCacheFP9AppDomain
+	085cfd3c  VerifySyncTableEntry__14SyncBlockCacheFv
+All functions matching regular expression "ExecutionManager":
+
+Non-debugging symbols:
+	081df620  NoNull__tm__20_P16ExecutionManager__FZ1ZT1_i
+	081e8774  FindJitManNonZeroWrapper__16ExecutionManagerSFPUc
+	081e881c  FindJitManNonZero__16ExecutionManagerSFPUcQ2_11IJitManager8ScanFlag
+	081e8860  Init__16ExecutionManagerSFv
+	081e8890  FindJitForType__16ExecutionManagerSFUi
+	081e88cc  ClearCaches__16ExecutionManagerSFv
+	081e890c  IsCacheCleanupRequired__16ExecutionManagerSFv
+	081e8960  GetJitName__16ExecutionManagerSFv
+	081e8998  GetJitForType__16ExecutionManagerSFUib
+	081e9398  Unload__16ExecutionManagerSFP9AppDomain
+	081e9760  PatchEntryPoint__16ExecutionManagerSFPUcUcT1P10MethodDesc
+	081e9768  AddJitManager__16ExecutionManagerSFP11IJitManager
+	081e979c  AddCodeRange__16ExecutionManagerSFUiT1P11IJitManagerN21P13_rangesectionP6Module
+	081e97e8  DeleteCodeRange__16ExecutionManagerSFUi
+	081e97fc  AddDataRange__16ExecutionManagerSFUiT1P6Module
+	081e983c  DeleteDataRange__16ExecutionManagerSFUi
+	081e9850  ReleaseReferenceToHeap__16ExecutionManagerSFP12EEJitManagerP8CodeHeapP10MethodDesc
+	081e9bdc  ReleaseHeap__16ExecutionManagerSFP12EEJitManagerP8CodeHeap
+	081e9f64  FindZapModule__16ExecutionManagerSFUi
+	081ea01c  FindZapModuleForNativeCode__16ExecutionManagerSFUi
+	081ea0d4  GetRangeSection__16ExecutionManagerSFP13_rangesectionUi
+	081ea158  __CPR79__GetRangeSectionAndPrev__16ExecutionManagerSFP13_rangesectionUiPPJ45J
+	081ea1a4  GetRangeSectionForAddress__16ExecutionManagerSFUi
+	081ea250  preallocatedJumpStubBlock__16ExecutionManagerSFPUcUiP10BaseDomain
+	081ea638  unlinkPreallocatedJumpStubBlock__16ExecutionManagerSFPUcUiP10BaseDomain
+	081ea9c8  deleteJumpStubBlock__16ExecutionManagerSFP9_HeapList
+	081ea9dc  deleteJumpStubBlockHelper__16ExecutionManagerSFUiT1
+	081eab0c  recoverJumpStubBlockHeader__16ExecutionManagerSFPUc
+	081eab14  jumpStub__16ExecutionManagerSFP10MethodDescPUcN22P10BaseDomain
+	081eaf98  IncrementReader__16ExecutionManagerSFP16ExecutionManager
+	081eafc8  DecrementReader__16ExecutionManagerSFP16ExecutionManager
+	081eafe0  TakeWriter__16ExecutionManagerSFP16ExecutionManager
+	081eb020  ReleaseWriter__16ExecutionManagerSFP16ExecutionManager
+	081eb038  __CPR98__AddRangeHelper__16ExecutionManagerSFPP13_rangesectionUiT2P11IJJitManagerN22PJ38JP6Module
+	081eb48c  DeleteRangeHelper__16ExecutionManagerSFPP13_rangesectionUi
+	081eb8a4  getNextJumpStub__16ExecutionManagerSFP10MethodDescP11IJitManagerPUcN23P10BaseDomain
+	081ef1b0  Add__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFRCQ2_Z1Z9element_t_v
+	081ef1e0  Remove__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFRQ2_16SHash__tm__4_Z1Z11KeyIterator_v
+	081ef204  Begin__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsCFv_Q2_16SHash__tm__4_Z1Z8Iterator
+	081ef264  End__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsCFv_Q2_16SHash__tm__4_Z1Z8Iterator
+	081ef298  Begin__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsCFQ2_Z1Z5key_t_Q2_16SHash__tm__4_Z1Z11KeyIterator
+	081ef2d8  End__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsCFQ2_Z1Z5key_t_Q2_16SHash__tm__4_Z1Z11KeyIterator
+	081ef30c  Grow__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFv_v
+	081ef354  Reallocate__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFQ2_Z1Z7count_t_v
+	081ef444  CheckGrowth__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFv_i
+	081ef468  Add__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsSFPQ2_Z1Z9element_tQ2_Z1Z7count_tRCQ2_Z1Z9element_t_i
+	081ef508  RemoveElement__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsFPQ2_Z1Z9element_tQ2_Z1Z7count_tT1_v
+	081ef530  IsPrime__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsSFUi_i
+	081ef68c  NextPrime__51SHash__tm__38_Q2_16ExecutionManager14JumpStubTraitsSFUi_Ui
+All functions matching regular expression "HostCodeHeap":
+
+Non-debugging symbols:
+	08305a5c  CompareDefault__tm__16_P12HostCodeHeap__FZ1ZT1_i
+	08309de0  CreateCodeHeap__12HostCodeHeapSFP19CodeHeapRequestInfoP12EEJitManager
+	08309f88  __ct__12HostCodeHeapFUiP12EEJitManagerP19CodeHeapRequestInfo
+	0830a1a8  InitCodeHeapPrivateData__12HostCodeHeapFUiN21
+	0830a220  AllocFromFreeList__12HostCodeHeapFUiT1
+	0830a2b4  __CPR65__AddToFreeList__12HostCodeHeapFPQ2_J15J15TrackAllocation
+	0830a340  __CPR67__GetPadding__12HostCodeHeapSFPQ2_J12J15TrackAllocationUiT2
+	0830a380  __dt__12HostCodeHeapFv
+	0830a794  AllocMemory__12HostCodeHeapFUiT1
+	0830a7c8  AllocMemory_NoThrow__12HostCodeHeapFUiT1
+	0830a884  GetHeapStartAddress__12HostCodeHeapFv
+	0830a890  GetTrackAllocation__12HostCodeHeapSFP10_hpCodeHdr
+	0830a89c  GetCodeHeap__12HostCodeHeapSFP10_hpCodeHdr
+	0830a8ac  Init__12HostCodeHeapSFv
+	0830a8c0  CleanupCodeHeaps__12HostCodeHeapSFv
+	0830ac78  ReleaseReferenceToHeap__12HostCodeHeapFP10MethodDesc
+	0830b318  DestroyHeap__12HostCodeHeapFv
+All functions matching regular expression "COMNlsInfo":
+
+Non-debugging symbols:
+	086a6088  InitializeNLS__10COMNlsInfoSFv
+	086a6094  IsValidLCID__10COMNlsInfoSFiT1
+	086a60b0  IsWin9xInstalledCulture__10COMNlsInfoSFP12StringObjecti
+	086a60cc  nativeGetUserDefaultLCID__10COMNlsInfoSFPii
+	086a6588  nativeGetUserDefaultUILanguage__10COMNlsInfoSFPi
+	086a6a58  nativeGetSystemDefaultUILanguage__10COMNlsInfoSFPi
+	086a6f2c  GetCaseInsHash__10COMNlsInfoSFPvT1
+	086a71d4  nativeGetEraName__10COMNlsInfoSFiT1
+	086a76cc  nativeInitUnicodeCatTable__10COMNlsInfoSFi
+	086a76dc  GetUnicodeCategory__10COMNlsInfoSFUs
+	086a7720  nativeIsWhiteSpace__10COMNlsInfoSFUs
+	086a7768  nativeSetThreadLocale__10COMNlsInfoSFi
+	086a77c0  nativeGetLocaleInfo__10COMNlsInfoSFiT1
+	086a7ca0  nativeGetDTFIUserValues__10COMNlsInfoSFiPv
+	086a7cc0  nativeGetNFIUserValues__10COMNlsInfoSFiP16NumberFormatInfo
+	086a7ce0  nativeGetCultureData__10COMNlsInfoSFiP11CultureData
+	086a7cf4  nativeEnumSystemLocales__10COMNlsInfoSFPP14Array__tm__2_i
+	086a7d08  nativeGetCultureName__10COMNlsInfoSFiUcT2
+	086a7d1c  Compare__10COMNlsInfoSFiN21P12StringObjectT4
+	086a82d8  CompareRegion__10COMNlsInfoSFiN41P12StringObjectN21T6
+	086a87d4  IndexOfChar__10COMNlsInfoSFiN41UsP12StringObject
+	086a8e2c  IndexOfString__10COMNlsInfoSFiN41P12StringObjectT6
+	086a9498  LastIndexOfChar__10COMNlsInfoSFiN41UsP12StringObject
+	086a9ac8  LastIndexOfString__10COMNlsInfoSFiN41P12StringObjectT6
+	086aa118  nativeIsPrefix__10COMNlsInfoSFiN21P12StringObjectT4
+	086aa7f0  nativeIsSuffix__10COMNlsInfoSFiN21P12StringObjectT4
+	086aaedc  IndexOfStringOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObjectN21T2
+	086ab4cc  LastIndexOfStringOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObjectN21T2
+	086abaa4  IndexOfCharOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObjectN21Us
+	086abff4  LastIndexOfCharOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObjectN21Us
+	086ac550  nativeCompareString__10COMNlsInfoSFiP12StringObjectN31T2N21
+	086ac564  nativeCreateSortKey__10COMNlsInfoSFiP12StringObjectN21
+	086acdcc  nativeGetGlobalizedHashCode__10COMNlsInfoSFiP12StringObjectN21
+	086ad410  nativeGetTwoDigitYearMax__10COMNlsInfoSFi
+	086ad8e4  nativeGetTimeZoneMinuteOffset__10COMNlsInfoSFv
+	086ad904  nativeGetStandardName__10COMNlsInfoSFv
+	086addc0  nativeGetDaylightName__10COMNlsInfoSFv
+	086ae27c  nativeGetDaylightChanges__10COMNlsInfoSFv
+	086ae7a8  nativeGetNumEncodingItems__10COMNlsInfoSFv
+	086ae7b4  nativeGetEncodingTableDataPointer__10COMNlsInfoSFv
+	086ae7c0  nativeGetCodePageTableDataPointer__10COMNlsInfoSFv
+	086ae7cc  nativeCreateGlobalizationAssembly__10COMNlsInfoSFP18AssemblyBaseObject
+	086aece4  nativeCreateOpenFileMapping__10COMNlsInfoSFP12StringObjectiPPv
+	086af630  InitializeNativeCompareInfo__10COMNlsInfoSFiT1
+	086afb00  nativeIsSortable__10COMNlsInfoSFiP12StringObject
+	086afb24  nativeChangeCaseChar__10COMNlsInfoSFiT1UcUs
+	086afb80  nativeChangeCaseSurrogate__10COMNlsInfoSFiUsUcPUsT4T2
+	086afba4  nativeGetTitleCaseChar__10COMNlsInfoSFiUs
+	086afbbc  CompareOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObjectT2
+	086b00a0  CompareOrdinalIgnoreCaseEx__10COMNlsInfoSFiP12StringObjectN21T2T1
+	086b059c  GetHashCodeOrdinalIgnoreCase__10COMNlsInfoSFiP12StringObject
+	086b05b0  nativeChangeCaseString__10COMNlsInfoSFiT1UcP12StringObject
+	086b0b40  nativeGetInvariantTextInfo__10COMNlsInfoSFv
+	086b0b58  AllocateDefaultCasingTable__10COMNlsInfoSFi
+	086b10f4  AllocateCasingTable__10COMNlsInfoSFiT1
+	086b15e4  nativeLoadNormalizationDLL__10COMNlsInfoSFv
+	086b1694  nativeNormalizationNormalizeString__10COMNlsInfoSFiRiT1P15Array__tm__3_UsT1P12StringObject
+	086b16f4  nativeNormalizationIsNormalizedString__10COMNlsInfoSFiRiT1P12StringObject
+	086b1748  nativeNormalizationInitNormalization__10COMNlsInfoSFiPUc
+	086b175c  nativeGetCurrentCalendar__10COMNlsInfoSFv
+	086b1770  nativeGetWindowsDirectory__10COMNlsInfoSFv
+	086b1784  nativeFileExists__10COMNlsInfoSFP12StringObject
+	086b1798  nativeGetStaticInt32DataTable__10COMNlsInfoSFiPi
+	086b1804  GetMultiStringValues__10COMNlsInfoSFPUs
+	086b1d04  CompareFast__10COMNlsInfoSFP12StringObjectT1Pi
+	086b1ec4  ConvertStringCaseFast__10COMNlsInfoSFPUsT1iT3
+	086b1f1c  FastIndexOfString__10COMNlsInfoSFPUsiT2T1T2
+	086b1fac  FastIndexOfStringInsensitive__10COMNlsInfoSFPUsiT2T1T2
+	086b2030  FastLastIndexOfString__10COMNlsInfoSFPUsiT2T1T2
+	086b2098  FastLastIndexOfStringInsensitive__10COMNlsInfoSFPUsiT2T1T2
+	086b2114  GetNativeDigitsFromWin32__10COMNlsInfoSFiPP8PtrArray
+	086b2538  CreateOSCasingTableMemorySection__10COMNlsInfoSFPUi
+	086b2540  IsUnicodeSystem__10COMNlsInfoSFv
+	086b67a8  m_nEverettRegionDataItemMappings__10COMNlsInfo
+	086b6bd8  m_nEverettRegionDataItemMappingsSize__10COMNlsInfo
+	086b6bdc  m_nEverettCultureDataItemMappings__10COMNlsInfo
+	086b7234  m_nEverettCultureDataItemMappingsSize__10COMNlsInfo
+	086b7238  m_nEverettDataItemToLCIDMappings__10COMNlsInfo
+	086b7564  m_nEverettDataItemToLCIDMappingsSize__10COMNlsInfo
+	086b7568  m_nEverettRegionInfoDataItemToLCIDMappings__10COMNlsInfo
+	086b7720  m_nEverettRegionInfoDataItemToLCIDMappingsSize__10COMNlsInfo
+	086b7724  ToUpperMapping__10COMNlsInfo
+	086b7824  ToLowerMapping__10COMNlsInfo
+	086b7924  ComparisonTable__10COMNlsInfo
+	086bb924  m_nEncodingDataTableItems__10COMNlsInfo
+	086bb928  EncodingDataTable__10COMNlsInfo
+	086bc5d0  m_nCodePageTableItems__10COMNlsInfo
+	086bc5d4  CodePageDataTable__10COMNlsInfo
+All functions matching regular expression "Security.*Start":
+All functions matching regular expression "LoadSystemAssemblies":
+
+Non-debugging symbols:
+	080a9a30  LoadSystemAssemblies__9AppDomainFv
+All functions matching regular expression "SetupSharedStatics":
+
+Non-debugging symbols:
+	080b3a34  SetupSharedStatics__9AppDomainFv
+All functions matching regular expression "SafeHandle":
+
+Non-debugging symbols:
+	0824f7c8  SetAppDomainStack__12ThreadNativeSFP16ThreadBaseObjectP10SafeHandle
+	08282bac  AcquireSafeHandleFromWaitHandle__FP14WaitHandleBase
+	08282cb0  ReleaseSafeHandleFromWaitHandle__FP14WaitHandleBase
+	082830f8  CorWaitOneNative__16WaitHandleNativeSFP10SafeHandleiUcT3
+	08343af8  UpdateNative__25FieldMarshaler_SafeHandleCFPP6ObjectPvP15CleanupWorkList
+	08343b3c  UpdateCLR__25FieldMarshaler_SafeHandleCFPCvPP6ObjectT2
+	0834db04  ScheduleSafeHandleRelease__15CleanupWorkListFPP10SafeHandle
+	0834db34  ScheduleRefSafeHandleBackPropagate__15CleanupWorkListFPP10SafeHandlePPvPv
+	0836d8fc  GetNextAssembly__10FusionWrapSFP10SafeHandleT1UiT1
+	0836dfdc  GetDisplayName__10FusionWrapSFP10SafeHandleUi
+	08394824  CaptureSecurityContext__27HostExecutionContextManagerSFP10SafeHandle
+	08394da4  CloneSecurityContext__27HostExecutionContextManagerSFP10SafeHandleT1
+	08395264  SetSecurityContext__27HostExecutionContextManagerSFP10SafeHandleUcT1
+	0843210c  CompareDefault__tm__15_PP10SafeHandle__FZ1ZT1_i
+	08434140  SafeHandleC2NHelper__FPP10SafeHandleP15CleanupWorkList
+	08436124  __CPR121__DoConversionStatic__23ML_REFSAFEHANDLE_C2N_SRSFPJ20JPP10SafeHandleP11MethodTableUcP15CleanupWorkList
+	0846f2ec  FCallGetDCSCount__18NewCompressedStackSFP10SafeHandle
+	0846f7a4  FCallIsImmediateCompletionCandidate__18NewCompressedStackSFP10SafeHandlePP6Object
+	0846fdc4  GetDomainCompressedStack__18NewCompressedStackSFP10SafeHandleUi
+	084702a0  DestroyDCSList__18NewCompressedStackSFP10SafeHandle
+	0853b794  AcquireSafeHandle__FPP10SafeHandle
+	0853b898  ReleaseSafeHandle__FPP10SafeHandle
+	0853b99c  RunReleaseMethod__10SafeHandleSFP10SafeHandle
+	0853bb48  Init__10SafeHandleSFv
+	0853bb78  AddRef__10SafeHandleFv
+	0853bbc8  Release__10SafeHandleFb
+	0853be34  Dispose__10SafeHandleFv
+	0853bf0c  SetHandle__10SafeHandleFPv
+	0853bf48  DisposeNative__10SafeHandleSFP10SafeHandle
+	0853c3e4  Finalize__10SafeHandleSFP10SafeHandle
+	0853c868  SetHandleAsInvalid__10SafeHandleSFP10SafeHandle
+	0853c8ac  DangerousAddRef__10SafeHandleSFP10SafeHandlePUc
+	0853cd58  DangerousRelease__10SafeHandleSFP10SafeHandle
+All functions matching regular expression "VirtualCallStub":
+
+Non-debugging symbols:
+	08094144  CompareDefault__tm__26_P22VirtualCallStubManager__FZ1ZT1_i
+	0809e5d4  InitVirtualCallStubManager__10BaseDomainFv
+	0864adc4  CompareDefault__tm__44_PQ2_22VirtualCallStubManager13counter_block__FZ1ZT1_i
+	0864c470  GetCallStub__22VirtualCallStubManagerF10TypeHandleP10MethodDesc
+	0864c5e4  GenerateStubIndirection__22VirtualCallStubManagerFPCUc
+	0864c770  InitStatic__22VirtualCallStubManagerSFv
+	0864c7f8  UninitStatic__22VirtualCallStubManagerSFv
+	0864c850  Init__22VirtualCallStubManagerFP10BaseDomain
+	0864d638  Uninit__22VirtualCallStubManagerFv
+	0864d64c  StartupLogging__22VirtualCallStubManagerSFv
+	0864e8b0  LoggingDump__22VirtualCallStubManagerSFv
+	0864f5ec  FinishLogging__22VirtualCallStubManagerSFv
+	0864f614  ResetCache__22VirtualCallStubManagerSFv
+	0864f6b0  ReclaimAll__22VirtualCallStubManagerSFv
+	0864f704  Reclaim__22VirtualCallStubManagerFv
+	0864f79c  __dt__22VirtualCallStubManagerFv
+	086501c4  predictStubKind__22VirtualCallStubManagerFUi
+	08650ef8  GenerateDispatchStub__22VirtualCallStubManagerFP12StubCallSitePCUcT2PvUi
+	08651020  GenerateResolveStub__22VirtualCallStubManagerFP12StubCallSitePCUcT2Ui
+	086511e4  GenerateLookupStub__22VirtualCallStubManagerFPCUcUiP10MethodDesc
+	08651300  GenerateResolveCacheElem__22VirtualCallStubManagerFPvT1Ui
+	08651424  GetResolveCacheElem__22VirtualCallStubManagerFPvUiT1
+	086514a0  Resolver__22VirtualCallStubManagerSFP11MethodTableUiPUi
+	08651934  TraceResolver__22VirtualCallStubManagerSFP6ObjectUiP16TraceDestination
+	08651abc  GetRepresentativeMethodDescFromToken__22VirtualCallStubManagerSFUiP11MethodTable
+	08651c18  GetInterfaceMethodDescFromToken__22VirtualCallStubManagerSFUi
+	08651d58  GetTypeFromToken__22VirtualCallStubManagerSF13DispatchToken
+	08651d74  GetTokenFromStub__22VirtualCallStubManagerSFUi
+	08651da4  __CPR112__GetTokenFromStubQuick__22VirtualCallStubManagerSFPJ23JUiQ2_J23J8StubKind
+	08651df0  GetTargetForTPWorkerQuick__22VirtualCallStubManagerSFUiP11MethodTable
+	08652158  GetTargetForTPWorker__22VirtualCallStubManagerSFUiP11MethodTableP9MachStateP17ArgumentRegisters
+	086526e8  CacheLookup__22VirtualCallStubManagerSFUiUsP11MethodTable
+	08652710  GetTarget__22VirtualCallStubManagerSFUiP11MethodTable
+	08652818  IsInterfaceToken__22VirtualCallStubManagerSFUi
+	086528a0  IsClassToken__22VirtualCallStubManagerSFUi
+	08652930  PromoteChainEntry__22VirtualCallStubManagerSFP16ResolveCacheElem
+	0865294c  ResolveWorkerStatic__22VirtualCallStubManagerSFPCUcPPPCUcP6ObjectUiP9MachStateP17ArgumentRegisters
+	0865309c  BackPatchWorkerStatic__22VirtualCallStubManagerSFPCUcPPPCUc
+	08653154  __CPR101__ResolveWorker__22VirtualCallStubManagerFP12StubCallSiteP6ObjectUiQ2_J15J8StubKind
+	08654e78  BackPatchWorker__22VirtualCallStubManagerFP12StubCallSite
+	08654eec  BackPatchSite__22VirtualCallStubManagerFP12StubCallSiteUi
+	08654fa4  CheckIsStub_Internal__22VirtualCallStubManagerFUi
+	08655050  TraceManager__22VirtualCallStubManagerFP6ThreadP16TraceDestinationP8_CONTEXTPPUc
+	0865508c  DoTraceStub__22VirtualCallStubManagerFPCUcP16TraceDestination
+	086550ac  Entry2MethodDesc__22VirtualCallStubManagerFPCUcP11MethodTable
+	08655d80  __CPR82__FindStubManager__22VirtualCallStubManagerSFUiPQ2_J17J8StubKind
+	08655f28  LogStats__22VirtualCallStubManagerFv
+	08656578  TraceManager__29VirtualCallStubManagerManagerFP6ThreadP16TraceDestinationP8_CONTEXTPPUc
+	086565bc  CheckIsStub_Internal__29VirtualCallStubManagerManagerFUi
+	086565d8  DoTraceStub__29VirtualCallStubManagerManagerFPCUcP16TraceDestination
+	0865660c  Entry2MethodDesc__29VirtualCallStubManagerManagerFPCUcP11MethodTable
+	08656648  __ct__29VirtualCallStubManagerManagerFv
+	086567f8  FindVirtualCallStubManager__29VirtualCallStubManagerManagerFUi
+	08656900  AddStubManager__29VirtualCallStubManagerManagerFP22VirtualCallStubManager
+	08656ca0  RemoveStubManager__29VirtualCallStubManagerManagerFP22VirtualCallStubManager
+	0865706c  InitStatic__29VirtualCallStubManagerManagerSFv
+	086570b8  IterateVirtualCallStubManagers__29VirtualCallStubManagerManagerFv
+	08657170  Next__30VirtualCallStubManagerIteratorFv
+	086571a4  Current__30VirtualCallStubManagerIteratorFv
+G75_END
+G75_DONE
+# 

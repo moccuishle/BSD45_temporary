@@ -1,0 +1,55 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g72.cmd; echo G72_$(echo DONE)
+(no debugging symbols found)...0x8181120 <_CorExeMain2+60>:  (bad)  
+0x8181121 <_CorExeMain2+61>:  incl   %edi
+0x8181123 <_CorExeMain2+63>:  testl  %edx,%esp
+0x8181125 <_CorExeMain2+65>:  (bad)  
+0x8181126 <_CorExeMain2+66>:  (bad)  
+0x8181127 <_CorExeMain2+67>:  incl   (%eax)
+0x8181129 <_CorExeMain2+69>:  addb   %al,(%eax)
+0x818112b <_CorExeMain2+71>:  addb   %dl,0xffffffe8(%ebx)
+0x818112e <_CorExeMain2+74>:  decl   %esi
+0x8181130 <_CorExeMain2+76>:  addl   $0x4c48300,%eax
+0x8181135 <_CorExeMain2+81>:  movl   %eax,%esi
+0x8181137 <_CorExeMain2+83>:  pushl  $0x0
+0x8181139 <_CorExeMain2+85>:  call   0x81d5fa0 <GetArgvW__14CorCommandLineSFPUi>
+0x818113e <_CorExeMain2+90>:  addl   $0x4,%esp
+0x8181141 <_CorExeMain2+93>:  pushl  %eax
+0x8181142 <_CorExeMain2+94>:  pushl  %ebx
+0x8181143 <_CorExeMain2+95>:  call   0x8180f94 <CorDllMainForThunk__FPvT1+676>
+0x8181148 <_CorExeMain2+100>:  addl   $0x8,%esp
+0x818114b <_CorExeMain2+103>:  testl  %eax,%eax
+0x818114d <_CorExeMain2+105>:  jne    0x8181160 <_CorExeMain2+124>
+0x818114f <_CorExeMain2+107>:  movl   $0xffffffff,0xfffffed4(%ebp)
+0x8181159 <_CorExeMain2+117>:  jmp    0x81813b8 <_CorExeMain2+724>
+0x818115e <_CorExeMain2+122>:  nop    
+0x818115f <_CorExeMain2+123>:  nop    
+0x8631ac0 <VMPostError__Fie+588>:  pushl  $0x17af
+0x8631ac5 <VMPostError__Fie+593>:  pushl  $0x1aa2
+0x8631aca <VMPostError__Fie+598>:  jmp    0x8631ad9 <VMPostError__Fie+613>
+0x8631acc <VMPostError__Fie+600>:  pushl  0x8(%ebp)
+0x8631acf <VMPostError__Fie+603>:  pushl  $0x17af
+0x8631ad4 <VMPostError__Fie+608>:  pushl  $0x17ae
+0x8631ad9 <VMPostError__Fie+613>:  call   0x831d848 <EEMessageBoxCatastrophic__FUiT1e>
+0x8631ade <VMPostError__Fie+618>:  addl   $0xc,%esp
+0x8631ae1 <VMPostError__Fie+621>:  call   0x88803b4 <__edg_eh_state>
+0x8631ae6 <VMPostError__Fie+626>:  movw   $0x0,(%eax)
+0x8631aeb <VMPostError__Fie+631>:  pushl  $0x2
+0x8631aed <VMPostError__Fie+633>:  leal   0xffffffa0(%ebp),%eax
+0x8631af0 <VMPostError__Fie+636>:  pushl  %eax
+0x8631af1 <VMPostError__Fie+637>:  call   0x8634530 <FlushStoreBuffers__21CpuStoreBufferControlSFv+6184>
+0x8631af6 <VMPostError__Fie+642>:  addl   $0x8,%esp
+0x8631af9 <VMPostError__Fie+645>:  call   0x88803b4 <__edg_eh_state>
+0x831d840 <__CPR104__ConstructKeyFromData__16EEClassHashTableFP16EEClassHashEntryPQ2_J22J20ConstructKeyCallback+2644>:  addl   0x0(%esi),%edx
+0x831d843 <__CPR104__ConstructKeyFromData__16EEClassHashTableFP16EEClassHashEntryPQ2_J22J20ConstructKeyCallback+2647>:  movl   0xfffffffc(%ebp),%ebx
+0x831d846 <__CPR104__ConstructKeyFromData__16EEClassHashTableFP16EEClassHashEntryPQ2_J22J20ConstructKeyCallback+2650>:  leave  
+0x831d847 <__CPR104__ConstructKeyFromData__16EEClassHashTableFP16EEClassHashEntryPQ2_J22J20ConstructKeyCallback+2651>:  ret    
+0x831d848 <EEMessageBoxCatastrophic__FUiT1e>:  pushl  %ebp
+0x831d849 <EEMessageBoxCatastrophic__FUiT1e+1>:  movl   %esp,%ebp
+0x831d84b <EEMessageBoxCatastrophic__FUiT1e+3>:  leal   0x10(%ebp),%eax
+0x831d84e <EEMessageBoxCatastrophic__FUiT1e+6>:  pushl  %eax
+0x831d84f <EEMessageBoxCatastrophic__FUiT1e+7>:  pushl  $0x1
+0x831d851 <EEMessageBoxCatastrophic__FUiT1e+9>:  pushl  $0x10
+0x831d853 <EEMessageBoxCatastrophic__FUiT1e+11>:  pushl  0xc(%ebp)
+0x831d856 <EEMessageBoxCatastrophic__FUiT1e+14>:  pushl  0x8(%ebp)
+G72_DONE
+# 

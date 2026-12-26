@@ -1,0 +1,23 @@
+smpon
+acpi: MADT 7feeea29 cpus 6 ioapic 1 iso 1
+acpi: iso irq 0 -> gsi 2 flags 5
+smp: MP table absent, CPUID logical 6 cores 6 smt 1 htt 1
+smp: enabling, 6 CPU(s) detected, lapic mapped
+smp: lapic timer calibrated (period 41247)
+clock: BSP now on the LAPIC timer (period 41247), PIT retired
+smp: AP page dir 916000 (low PT 917000), tramp win feb00000
+smp: AP trampoline 792 bytes at 7000, pd 916000
+smp: starting 5 AP(s) via INIT/SIPI
+smpon: 6 CPU(s) online
+bsd45> smpuser 1
+smpuser: AP user dispatch on
+bsd45> 
+bsd45> shell
+exec /sbin/init: via vnode (10508 bytes)
+exec /sbin/init: entry 8048000 pd 920000
+init: starting /bin/sh
+# echo REBOOT_$(echo OK)
+REBOOT_OK
+# echo REBOOT_$(echo DONE)
+REBOOT_DONE
+# 

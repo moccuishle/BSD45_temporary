@@ -1,0 +1,6 @@
+ls /mnt/tmp | tail -20; echo ---; ls /mnt/tmp/hello.exe; echo A_$(echo DONE)
+usage: tail [-N] file
+---
+ls: /mnt/tmp/hello.exe: No such file or directory
+A_DONE
+# 

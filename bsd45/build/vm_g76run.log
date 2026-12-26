@@ -1,0 +1,17 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g76.cmd; echo G76_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x836b6dc
+Breakpoint 2 at 0x81828dc
+Breakpoint 3 at 0x85da724
+Breakpoint 4 at 0x85d9764
+Breakpoint 5 at 0x867efb4
+Breakpoint 6 at 0x83bca68
+Breakpoint 7 at 0x85cebc8
+Breakpoint 8 at 0x81e8860
+Breakpoint 9 at 0x86a6088
+HOST: enter
+
+Program received signal 11, SIGSEGV
+0x8898b6e in SHMSetInfo (0x00030020, 0x00000210, 0x0000007c, 0x00000003)
+G76_END
+G76_DONE
+# 

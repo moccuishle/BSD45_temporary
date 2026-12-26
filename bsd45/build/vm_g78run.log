@@ -1,0 +1,29 @@
+cd /mnt/tmp; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g78.cmd; echo G78_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x80c2d68
+Breakpoint 2 at 0x8632d00
+Breakpoint 3 at 0x8497054
+Breakpoint 4 at 0x80a9a30
+Breakpoint 5 at 0x80b3a34
+Breakpoint 6 at 0x853bb48
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+HIT_CreateADUnloadStartEvent
+HIT_CpuStoreBuffer_Init
+s434: cpu0 queued tid 1257 not runnable (state 1 used 1 oncpu 0 pstate 4)
+HIT_InitPinHandleTable
+MBW ra=0x0808d959 cap=[runtime_wks - ] text=[]
+BT 0x0808d177
+BT 0x0808dda2
+BT 0x0831d85e
+BT 0x08631ade
+BT 0x0818117a
+BT 0x088a8366
+BT 0x08048125
+
+Program exited with code 0377.
+G78_END
+G78_DONE
+# 

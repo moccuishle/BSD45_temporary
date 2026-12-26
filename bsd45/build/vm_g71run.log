@@ -1,0 +1,4 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g71.cmd; echo G71_$(echo DONE)
+(no debugging symbols found)...Undefined info command: "symbol 0x818117a".  Try "help info".
+G71_DONE
+# 

@@ -1,0 +1,38 @@
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g73.cmd; echo G73_$(echo DONE)
+(no debugging symbols found)...0x8181150 <_CorExeMain2+108>:  testl  %edx,%esp
+0x8181152 <_CorExeMain2+110>:  (bad)  
+0x8181153 <_CorExeMain2+111>:  (bad)  
+0x8181154 <_CorExeMain2+112>:  (bad)  
+0x8181155 <_CorExeMain2+113>:  (bad)  
+0x8181156 <_CorExeMain2+114>:  (bad)  
+0x8181157 <_CorExeMain2+115>:  (bad)  
+0x8181158 <_CorExeMain2+116>:  ljmp   *%ecx
+0x818115a <_CorExeMain2+118>:  popl   %edx
+0x818115b <_CorExeMain2+119>:  addb   (%eax),%al
+0x818115d <_CorExeMain2+121>:  addb   %dl,0x7cf68590(%eax)
+0x8181163 <_CorExeMain2+127>:  adcb   %ch,0x2(%edx)
+0x8181166 <_CorExeMain2+130>:  call   0x8180ac4 <CoInitializeEE>
+0x818116b <_CorExeMain2+135>:  addl   $0x4,%esp
+0x818116e <_CorExeMain2+138>:  movl   %eax,%esi
+0x8181170 <_CorExeMain2+140>:  testl  %esi,%esi
+0x8181172 <_CorExeMain2+142>:  jnl    0x818118c <_CorExeMain2+168>
+0x8181174 <_CorExeMain2+144>:  pushl  %esi
+0x8181175 <_CorExeMain2+145>:  call   0x863197c <VMPostError__Fie+264>
+0x818117a <_CorExeMain2+150>:  addl   $0x4,%esp
+0x818117d <_CorExeMain2+153>:  movl   $0xffffffff,0x88dce50
+0x8181187 <_CorExeMain2+163>:  jmp    0x81813b8 <_CorExeMain2+724>
+0x818118c <_CorExeMain2+168>:  movl   $0x0,0xfffffecc(%ebp)
+0x8181196 <_CorExeMain2+178>:  movb   $0x0,0xfffffec4(%ebp)
+0x818119d <_CorExeMain2+185>:  movl   0x8921ea0,%eax
+0x81811a2 <_CorExeMain2+190>:  call   *%eax
+0x81811a4 <_CorExeMain2+192>:  movl   0xc(%eax),%eax
+0x81811a7 <_CorExeMain2+195>:  movl   %eax,0xfffffec8(%ebp)
+0x81811ad <_CorExeMain2+201>:  movl   $0x1,0xfffffed0(%ebp)
+0x81811b7 <_CorExeMain2+211>:  movl   $0x0,0xfffffed8(%ebp)
+0x81811c1 <_CorExeMain2+221>:  movl   $0x0,0xfffffee4(%ebp)
+0x81811cb <_CorExeMain2+231>:  movl   $0x0,0xfffffee8(%ebp)
+0x8181160 <_CorExeMain2+124>:  0x107cf685  0x59e8026a  0x83fffff9  0xc68904c4
+0x8181170 <_CorExeMain2+140>:  0x187df685  0x0802e856  0xc483004b  0x5005c704
+Cannot access memory at address 0x0.
+G73_DONE
+# 

@@ -1,0 +1,12 @@
+echo GLOB /mnt/tmp/.rotor* /mnt/tmp/.*; ls /mnt/tmp/.rotor-pal-0--1--1; ls /mnt/tmp/.rotor-0--1--1; echo PD_$(echo DONE)
+GLOB /mnt/tmp/.rotor-0--1--1 /mnt/tmp/.rotor-pal-0--1--1 /mnt/tmp/. /mnt/tmp/.. /mnt/tmp/.rotor-0--1--1 /mnt/tmp/.rotor-pal-0--1--1
+.
+..
+.rotor_pal_shmlockfile
+.file_mapping_PALbacked.0000000008
+.rotor_pal_shm_segment_1
+.file_mapping_PALbacked.0000000002
+.
+..
+PD_DONE
+# 

@@ -1,0 +1,5 @@
+tail -40 /mnt/tmp/run1c2.log; echo CAT_$(echo DONE)
+HOST: enter
+HOST: PAL_Initialize failed rc=-1
+CAT_DONE
+# 

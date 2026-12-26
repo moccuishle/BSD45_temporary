@@ -1,0 +1,28 @@
+cd /mnt/tmp; rm -rf /tmp/.rotor-pal-* /mnt/tmp/.rotor-pal-* /mnt/tmp/.rotor-*; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g70.cmd; echo G70_$(echo DONE)
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+(no debugging symbols found)...Breakpoint 1 at 0x88a7d92
+Breakpoint 2 at 0x88a8c74
+Breakpoint 3 at 0x88b7144
+Breakpoint 4 at 0x88a83d4
+Breakpoint 5 at 0x887daa3
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x88a7d92 in MessageBoxW (0x00000000, 0xbfbff614, 0xbfbff404, 0x00001010)
+G70_STOP
+#0  0x88a7d92 in MessageBoxW (0x00000000, 0xbfbff614, 0xbfbff404, 0x00001010)
+#1  0x808d959 in UtilMessageBoxNonLocalizedVA__FPvPCUsT2UiiPc (0x00000000, 0x09020800, 0x09020c00, 0x00001010)
+#2  0x808d177 in UtilMessageBoxVA__FPvUiN22iPc (0x00000000, 0x000017ae, 0x000017af, 0x00001010)
+#3  0x808dda2 in UtilMessageBoxCatastrophicVA__FUiN21iPc (0x000017ae, 0x000017af, 0x00000010, 0x00000001)
+#4  0x831d85e in EEMessageBoxCatastrophic__FUiT1e (0x000017ae, 0x000017af, 0x80004005, 0x08955350)
+#5  0x8631ade in VMPostError (0x80004005, 0x08078028, 0x00000012, 0xbfbffde4)
+#6  0x818117a in _CorExeMain2 (0x00000000, 0x00000000, 0x08954f50, 0x00000000)
+#7  0x88a8366 in main (0x00000002, 0xbfbfffb4, 0xbfbfffc0, 0x00000002)
+#8  0x8048125 in start (0x088b71d7, 0x00000004, 0xbfbfff9c, 0x088a8366)
+#9  0x8078028 in PeekSDArrayElementProps__9SigParserCFP9SigParserPUi (0x0875ff50, 0x6fe8006a, 0x83ffffd1, 0xe85004c4)
+#10 0xc458de5 in __TID_21CSimpleFusionBindSink (Cannot access memory at address 0x8955c3d1.
+G70_DONE
+# 

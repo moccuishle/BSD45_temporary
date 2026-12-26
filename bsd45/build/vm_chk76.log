@@ -1,0 +1,6 @@
+ls -l /mnt/tmp/g76.cmd; wc -c /mnt/tmp/g76.cmd; cat /mnt/tmp/g76.cmd | head -3; echo CHK_$(echo DONE)
+ls: I/O error
+wc: I/O error
+cat: I/O error
+CHK_DONE
+# 
