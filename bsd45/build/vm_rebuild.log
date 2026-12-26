@@ -1,0 +1,80 @@
+S2: protected mode, ELF staged
+S2: ELF loaded, jumping to kernel
+bios 640K+64512K e801 15360K. maxmem 7fedf000, physmem 7fedf000
+ps 100000 pe 7fedf000 mem: detected 2046 MB (phys base 0 limit 7fddf000)
+mem: plan total 2048 MB: kheap 768 MB, uheap 1024 MB, mmap 256 MB
+mem: threads 512 x (kstack 16 KB + ustack 2048 KB), policy 512
+usermode: COW refcount 523999 pages (1024 KB, 16-bit) at fec00000
+usermode: free bitmap 523999 pages (64 KB, 1 bit/page) at fd400000
+
+4.5BSD-Lite2 ELF kernel
+Kernel: KERNBASE fe000000, first free page 21b000
+Memory: maxmem 7fee0000, physmem 7fedf000, avail 100000-7fede000
+pmap: kernel_pmap 0xfe155010 pdir 0xfe214000 IdlePTD 214000
+VM: virtual_avail fe288000 virtual_end ff7ff000
+Console: VGA 80x25, COM1 present
+jlfs: mounted bsize 4096 fsize 512 frag 8 ipg 16384
+ata: ATA disk 3145728 sectors, JLFS mounted (rw)
+atapi: NECVMWar VMware IDE CDR10
+atapi: capacity 70213 sectors
+root: ISO9660 on ATAPI CD, lba 24, 2048 bytes
+zcomp: 128 slots x 2048 bytes (256 KB pool)
+kstr: strings ASCII
+kthread: 512 thread slots at fc000000 (16 KB stacks)
+usermode: user VA heap 9000000-49000000 (1024 MB), mmap 49000000-aff00000 (1647 MB)
+usermode: 1024 proc slots at fb000000 (3640 KB)
+usermode: fd slot locks at fd000000 (512 KB)
+kthread: spawn softirq tid 1073741824
+kthread: spawn aio tid 1073741825
+aio: 8 submission slots at fe500000
+smp: per-CPU ready, 1 CPU (SMP disabled)
+clock: 100 Hz, IRQ0 enabled, quantum 2 ticks
+
+BSD/386 monitor - type 'help' for commands
+bsd45> smpon
+acpi: MADT 7feeea29 cpus 6 ioapic 1 iso 1
+acpi: iso irq 0 -> gsi 2 flags 5
+smp: MP table absent, CPUID logical 6 cores 6 smt 1 htt 1
+smp: enabling, 6 CPU(s) detected, lapic mapped
+smp: lapic timer calibrated (period 41228)
+clock: BSP now on the LAPIC timer (period 41228), PIT retired
+smp: AP page dir 916000 (low PT 917000), tramp win feb00000
+smp: AP trampoline 792 bytes at 7000, pd 916000
+smp: starting 5 AP(s) via INIT/SIPI
+smpon: 6 CPU(s) online
+bsd45> smpuser 1
+smpuser: AP user dispatch on
+bsd45> 
+bsd45> shell
+exec /sbin/init: via vnode (10508 bytes)
+exec /sbin/init: entry 8048000 pd 920000
+init: starting /bin/sh
+# echo FRESH_BOOT_$(echo OK)
+FRESH_BOOT_OK
+# sh /mnt/edg30/run_w99.sh
+RB_START
+RB_EDG
+EDG_RC=0
+RB_RT
+RT_RC=0
+RB_PAL
+PAL_RC=0
+RB_CLR
+CLR_RC=0
+RB_MORE
+MORE_RC=0
+RB_I386
+I386_RC=0
+RB_W2
+W2_RC=0
+RB_FJIT
+FJIT_RC=0
+RB_HOST
+HOST_CC_RC=0
+RB_LINK
+LINK_CEE_RC=1
+RB_LINK2
+LINK_RUNTIME_RC=1
+ls: /mnt/tmp/runtime_wks: No such file or directory
+RB_ALLDONE
+# echo FRESH_W99_$

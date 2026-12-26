@@ -1,0 +1,4 @@
+tail -25 /mnt/tmp/rb_link_cee.log; echo L1_$(echo DONE)
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+L1_DONE
+# 

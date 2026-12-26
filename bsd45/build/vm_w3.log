@@ -1,0 +1,3 @@
+sh /mnt/edg30/build_wave3.sh; echo W3_MARK_DONE
+W3_START
+

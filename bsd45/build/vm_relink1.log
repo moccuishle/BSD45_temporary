@@ -1,0 +1,31 @@
+sh /mnt/edg30/relink_rt.sh; echo RL_$(echo DONE)
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+spin: lock 0xfe1c2ff0 stuck, held by cpu 3, cpu 5 waiting
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+MBW ra=0x0808d959 cap=[runtime_wks - ] text=[]
+BT 0x0808d177
+BT 0x0808dda2
+BT 0x0831d85e
+BT 0x08631ade
+BT 0x0818117a
+BT 0x088a8366
+BT 0x08048125
+HOST_RUN_RC=255
+W102_DONE
+RL_DONE
+# 

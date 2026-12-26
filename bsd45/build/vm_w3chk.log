@@ -1,0 +1,3 @@
+echo W3M_$(echo DONE)
+W3M_DONE
+# 

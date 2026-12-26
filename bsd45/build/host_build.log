@@ -1,0 +1,102 @@
+﻿== parallel build degree: 8 (logical CPUs: 16)
+building userland ELF32
+  hello.elf
+  init.elf
+  sh.elf
+done -> C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland
+== preparing libc header view
+== startup objects
+== port glue
+== 4.5BSD libc subset
+== generating sh sources
+== generating nodes/syntax/init
+signed 8 bit chars
+== yacc/lex
+  BSD yacc/flex missing - falling back to bison/flex
+== compiling sh
+== linking
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\sh.elf (223,716 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\echo.elf (112,464 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\ls.elf (112,504 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\cat.elf (112,500 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\mkdir.elf (112,556 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\rmdir.elf (112,504 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\kill.elf (112,964 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\sleep.elf (112,488 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\rm.elf (112,588 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\cp.elf (112,528 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\mv.elf (112,516 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\wc.elf (112,516 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\grep.elf (112,516 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\head.elf (112,560 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\tail.elf (112,532 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\df.elf (112,572 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\mount.elf (112,576 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\ps.elf (112,520 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\uname.elf (112,596 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\kdebug.elf (112,560 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\true.elf (112,444 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\false.elf (112,448 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\date.elf (112,764 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\vmstat.elf (112,512 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\mmaptest.elf (116,988 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\vmlife.elf (123,580 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\pglife.elf (123,228 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\subtest.elf (112,588 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\pthread.elf (112,784 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\schedtest.elf (112,744 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\pthpreempt.elf (112,836 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\pthmain.elf (112,608 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\aiotest.elf (112,716 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\rdstress.elf (116,888 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\uring.elf (112,652 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\spin.elf (112,540 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\cowtest.elf (112,656 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\crash.elf (112,488 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\badptr.elf (112,548 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\ipctest.elf (116,824 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\proctest.elf (117,500 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\fdbench.elf (117,008 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\cpubench.elf (112,676 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\mkfs.jlfs.elf (121,428 bytes)
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\test.elf (117,296 bytes)
+== startup objects
+== port glue
+== 4.5BSD libc subset
+== compiling libc test program
+== linking
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\out\userland\test.elf (117,296 bytes)
+compiling 79 C and 5 asm objects, 8 at a time
+pe_bss_fix: 48 object(s), 304 section(s) moved to .bss
+sections end fe213014, _end fe214000, _edata fe155000, _etext fe133af0
+C:\Users\Administrator\Desktop\work_temporary\bsd45\build\bsd45.elf: 1476 syms, 35771 bytes, patched at fe134520 file 34520
+C:\Users\Administrator\Desktop\work_temporary\bsd45\out\BSD45.ELF: 1476 syms, 35771 bytes, patched at fe134520 file 34520
+built C:\Users\Administrator\Desktop\work_temporary\bsd45\build\bsd45.elf
+
+C:\Users\Administrator\Desktop\work_temporary\bsd45\build\bsd45.elf:     file format elf32-i386
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00032af0  fe101000  fe101000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00018a2c  fe134000  fe134000  00034000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .rdata        0000705c  fe14d000  fe14d000  0004d000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .bss          000bd9a8  fe155000  fe155000  0005405c  2**2
+stage1 512 bytes, stage2 388 bytes
+JLFS image: C:\Users\Administrator\Desktop\work_temporary\bsd45\hdd\BSD45.ROOTFS.JLFS (67108864 bytes)
+  superblock @8192  magic=0x011954  bsize=4096 fsize=512
+  inodes: 2490/4096  inode_table@frag64  data@frag1088
+rootfs: C:\Users\Administrator\Desktop\work_temporary\bsd45\hdd\BSD45.ROOTFS.JLFS (67,108,864 bytes, 2383 entries, payload 62,009,344 bytes)
+  layer2 userland: 49 programs -> /bin, /sbin/init, /sbin/bsd45.elf, /hello
+  layer1 overlay : C:\Users\Administrator\Desktop\work_temporary\bsd45\rootfs_overlay -> /
+  boot extent    : C:\Users\Administrator\Desktop\work_temporary\bsd45\hdd\BSD45.ROOTFS.KBT (KBT1 113104 435720)
+BSD45.JLFS (rootfs): 67,108,864 bytes
+BSD45.KBT: KBT1 113104 435720
+guest headers: 192 files -> C:\Users\Administrator\Desktop\work_temporary\bsd45\build\isodir\usr\include
+skipped (ISO9660 level 1 names): a.out.h bitstring.h bpf_compat.h disklabel.h ioctl_compat.h remote-sl.h resourcevar.h signalvar.h slcompress.h socketvar.h specialreg.h syscall_arch.h syscallargs.h syslimits.h ttydefaults.h
+ISO: C:\Users\Administrator\Desktop\work_temporary\bsd45\out\BSD45-ELF-x86.iso (143,796,224 bytes), kernel at LBA 70000
+
+Artifacts:
+

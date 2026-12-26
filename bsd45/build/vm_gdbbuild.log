@@ -1,0 +1,77 @@
+sh /mnt/edg30/run_gdb_build.sh; echo GDBB_$(echo DONE)
+GDBBUILD_START
+STEP_libiberty_prep
+/usr/bin/gcc -c -g -I. -I./../include   ./dummy.c
+echo "# !Automatically generated from ./functions.def"\
+	  "- DO NOT EDIT!" >needed.awk
+grep '^DEF(' < ./functions.def \
+	    | sed -e '/DEF/s|DEF.\([^,]*\).*|/\1/ { printf "\1.o " }|' \
+	    >>needed.awk
+(/usr/bin/gcc -o dummy  dummy.o  ) >errors 2>&1 || true
+awk -f needed.awk <errors >lneeded-list
+echo  >>lneeded-list
+cp lneeded-list needed-list
+echo "# !Automatically generated from ./functions.def"\
+	  "- DO NOT EDIT!" >needed2.awk
+grep '^DEFVAR(' < ./functions.def \
+	 | sed -e '/DEFVAR/s|DEFVAR.\([^,]*\).*|/\1/ { printf "#ifndef NEED_\1\\n#define NEED_\1\\n#endif\\n" }|' \
+	 >>needed2.awk
+grep '^DEFFUNC(' < ./functions.def \
+	 | sed -e '/DEFFUNC/s|DEFFUNC.\([^,]*\).*|/\1/ { printf "#ifndef NEED_\1\\n#define NEED_\1\\n#endif\\n" }|' \
+	 >>needed2.awk
+echo "/* !Automatically generated from ./functions.def"\
+	  "- DO NOT EDIT! */" >lconfig.h
+awk -f needed2.awk <errors >>lconfig.h
+cp lconfig.h config.h
+RC_libiberty_prep=0
+insque.o random.o vprintf.o 
+STEP_libiberty
+RC_libiberty=0
+q - getopt1.o
+q - obstack.o
+q - spaces.o
+q - strerror.o
+q - strsignal.o
+q - insque.o
+q - random.o
+q - vprintf.o
+STEP_bfd
+RC_bfd=0
+make: Nothing to be done for `all'.
+.a libbfd.o opncls.o bfd.o archive.o targets.o cache.o  	archures.o core.o section.o format.o syms.o reloc.o init.o ctor.o seclet.o aout32.o stab-syms.o sunos.o cpu-i386.o  i386bsd.o elf.o
+/usr/bin/ranlib libbfd.a
+STEP_opcodes
+RC_opcodes=0
+rm -f libopcodes.a
+/usr/bin/ar qc libopcodes.a z8k-dis.o sparc-opc.o
+/usr/bin/ranlib libopcodes.a
+STEP_readline
+RC_readline=0
+sh: creating archive libreadline.a
+libreadline.a readline.o history.o funmap.o keymaps.o tilde.o vi_mode.o
+/usr/bin/ranlib libreadline.a
+ - funmap.o
+q - keymaps.o
+q - tilde.o
+q - vi_mode.o
+STEP_glob
+RC_glob=0
+Glob doesn't make yet, but readline uses a piece of its src
+STEP_mmalloc
+RC_mmalloc=0
+q - mmtrace.o
+q - mrealloc.o
+q - mvalloc.o
+q - mmap-sup.o
+q - attach.o
+q - detach.o
+q - keys.o
+q - sbrk-sup.o
+STEP_gdb
+RC_gdb=0
+make subdir_do DO=all "DODIRS=doc" "against="  	"AR=/usr/bin/ar"  	"AR_FLAGS=qv"  	"CC=/usr/bin/gcc"  	"CFLAGS=-g -O -I. -I./../include -I./../bfd -I./../readline -I./../mmalloc -I./../libiberty "  	"RANLIB=/usr/bin/ranlib"  	"MAKEINFO=makeinfo"  	"INSTALL=install -c"  	"INSTALL_PROGRAM=install -c"  	"INSTALL_DATA=install -c"  	"BISON=yacc"
+make: Nothing to be done for `all'.
+.o i386-tdep.o i386bsd-tdep.o i386-pinsn.o  exec.o fork-child.o infptrace.o inftarg.o corelow.o i386b-nat.o mem-break.o target.o      ieee-float.o putenv.o parse.o language.o c-exp.tab.o m2-exp.tab.o      buildsym.o objfiles.o minsyms.o maint.o demangle.o      dbxread.c stabsread.c elfread.c dwarfread.c core.o      kcore.c remote-sl.c remote-fp.c kernel.c cmdparse.c inflow.o regex.o      ./../bfd/libbfd.a ./../readline/libreadline.a  ./../opcodes/libopcodes.a ./../mmalloc/libmmalloc.a ./../libiberty/libiberty.a  	   
+GDBBUILD_DONE
+GDBB_DONE
+# 

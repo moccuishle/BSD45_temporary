@@ -1,0 +1,4 @@
+tail -25 /mnt/tmp/rb_link2.log; echo L2_$(echo DONE)
+/mnt/tmp/run_host.o: Undefined symbol _rt_run_static_ctors referenced from text segment
+L2_DONE
+# 

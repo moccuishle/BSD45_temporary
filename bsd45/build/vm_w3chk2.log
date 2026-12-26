@@ -1,0 +1,8 @@
+tail -8 /mnt/tmp/wave3_make.out; ls /mnt/tmp/csc_wks; tail -6 /mnt/tmp/link_csc.log; echo C1_$(echo DONE)
+WAVE3 objects: 58
+/mnt/tmp/csc_wks
+LINK_CSC_1
+LINK_CSC_2
+LINK_CSC_OK
+C1_DONE
+# 
