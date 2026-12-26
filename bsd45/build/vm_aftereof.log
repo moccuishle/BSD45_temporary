@@ -1,0 +1,3 @@
+echo AE_$(echo DONE)
+AE_DONE
+# 

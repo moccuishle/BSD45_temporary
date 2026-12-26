@@ -1,0 +1,31 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe4 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+Breakpoint 2 at 0x84d2d8a
+Breakpoint 3 at 0x4d647430
+Breakpoint 4 at 0x83b1c8c
+Breakpoint 5 at 0x8820cf8
+Breakpoint 6 at 0x8820f18
+Breakpoint 7 at 0x8689435
+Breakpoint 8 at 0x4d6474db
+Breakpoint 9 at 0x4d63f0ef
+Breakpoint 10 at 0x88a7d92
+K_ChkCast
+K_DBP_RET
+K_JIT430
+K_ChkCast
+K_LDFLD_I1
+K_LDFLD_REF
+K_MonExit
+

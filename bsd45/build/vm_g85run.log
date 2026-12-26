@@ -1,0 +1,12 @@
+mkdir /mnt/tmp/run85; cd /mnt/tmp/run85; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd; echo G85_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: PAL_Initialize failed rc=-1
+
+Program exited with code 01.
+AT25
+Breakpoint 2 at 0x4d5f2fac
+The program is not being run.
+G85_DONE
+# 

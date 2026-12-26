@@ -1,0 +1,2 @@
+ls /mnt/tmp/g81.cmd; tail -4 /mnt/tmp/g81.cmd; echo X_$(echo DONE)
+> 

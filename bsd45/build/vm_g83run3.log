@@ -1,0 +1,72 @@
+mkdir /mnt/tmp/run83b; cd /mnt/tmp/run83b; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd; echo G83C_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe4 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+0xbfbf9234 <__TID_21CSimpleFusionBindSink+-1222004332>:  0x08189abc  0xbfbf9398  0x00000001  0xbfbf9364
+0xbfbf9244 <__TID_21CSimpleFusionBindSink+-1222004316>:  0x00000000  0x4d63f0a0
+TGTPRINT
+0x4d63f0a0 <__TID_21CSimpleFusionBindSink+1154355200>:  0x56ec8b55
+Breakpoint 2 at 0x8189abc
+Breakpoint 3 at 0x83b1c8c
+Breakpoint 4 at 0x88a7d92
+
+Breakpoint 3, 0x83b1c8c in JIT_ChkCastClass_Portable (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+STOP_AFTER25
+#0  0x83b1c8c in JIT_ChkCastClass_Portable (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+#1  0x881dc14 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+#2  0x8189abc in CallDescrWorkerWithHandler (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+#3  0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d5eef50, 0x4d63f0a0, 0xbfbf9838, 0xbfbf95bc)
+#4  0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d5eef50, 0x4d63f0a0, 0xbfbf9838, 0xbfbf95bc)
+#5  0x84ef7b0 in ExecuteCodeWithGuaranteedCleanupBackout (0xbfbf9bac, 0xbfbf9830, 0x00000001, 0xbfbf9b4c)
+#6  0x84efcdc in ExecuteCodeWithGuaranteedCleanupHelper (0xbfbf9bac, 0x00000000, 0x00000000, 0xbfbf9c9c)
+#7  0x84fa5ae in ExecuteCodeWithGuaranteedCleanup__20ReflectionInvocationSFP6ObjectN21 (0x4917fb08, 0x4917fb28, 0x49180de4, 0x49180de4)
+#8  0x4d647363 in __TID_21CSimpleFusionBindSink (0x49180290, 0x49180db0, 0x49180dd0, 0x00000000)
+#9  0x4d646b0f in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#10 0x4d6465b7 in __TID_21CSimpleFusionBindSink (0xbfbf9d94, 0x08189abc, 0xbfbf9de4, 0x00000000)
+#11 0x881dc14 in CallDescrWorker (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+#12 0x8189abc in CallDescrWorkerWithHandler (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+#13 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d690cf8, 0x4d690db8, 0xbfbfa040, 0x00000000)
+#14 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d690cf8, 0x4d690db8, 0xbfbfa040, 0x00000000)
+#15 0x8422d8c in MethodTable::RunClassInitWorker (0x4d690d24, 0x4d690cf8, 0xbfbfaac8, 0xbfbfa1e0)
+#16 0x8422918 in MethodTable::RunClassInitEx (0x4d690d24, 0xbfbfaac8, 0x000002b1, 0x49072010)
+#17 0x8421daf in MethodTable::DoRunClassInitThrowing (0x4d690d24, 0x09016c00, 0x4d690cf0, 0x4d690cf0)
+#18 0x842126d in MethodTable::CheckRunClassInitThrowing (0x4d690d24, 0x4d690d24, 0x4d690cf0, 0x00000000)
+#19 0x84d2e5e in MethodDesc::DoPrestub (0x4d690cf0, 0x00000000, 0x09016c00, 0xbfbfb1b4)
+eax            0x083b1c8c	138091660
+ecx            0x4d5f0c64	1298074724
+edx            0x4917fb28	1226308392
+ebx            0x00000001	1
+esp            0xbfbf9204	0xbfbf9204
+ebp            0xbfbf9224	0xbfbf9224
+esi            0x00000000	0
+edi            0xbfbf924c	-1077964212
+eip            0x083b1c8c	0x83b1c8c
+ps             0x00000246	582
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0x83b1c8c <JIT_ChkCastClass_Portable>:  pushl  %ebp
+0x83b1c8d <JIT_ChkCastClass_Portable+1>:  movl   %esp,%ebp
+0x83b1c8f <JIT_ChkCastClass_Portable+3>:  pushl  %esi
+0x83b1c90 <JIT_ChkCastClass_Portable+4>:  pushl  %ebx
+0x83b1c91 <JIT_ChkCastClass_Portable+5>:  movl   0x8(%ebp),%esi
+0x83b1c94 <JIT_ChkCastClass_Portable+8>:  movl   0xc(%ebp),%ebx
+0x83b1c97 <JIT_ChkCastClass_Portable+11>:  testl  %ebx,%ebx
+0x83b1c99 <JIT_ChkCastClass_Portable+13>:  jne    0x83b1ca0 <JIT_ChkCastClass_Portable+20>
+0x83b1c9b <JIT_ChkCastClass_Portable+15>:  xorl   %eax,%eax
+0x83b1c9d <JIT_ChkCastClass_Portable+17>:  jmp    0x83b1cc2 <JIT_ChkCastClass_Portable+54>
+0x83b1c9f <JIT_ChkCastClass_Portable+19>:  nop    
+0x83b1ca0 <JIT_ChkCastClass_Portable+20>:  movl   (%ebx),%eax
+G83_END
+G83C_DONE
+# 

@@ -1,0 +1,4 @@
+cd /mnt/tmp; rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shmlockfile /mnt/tmp/.rotor-pal-0--1--1/.file_mapping_PALbacked.0000000008 /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shm_segment_1 /mnt/tmp/.rotor-0--1--1/.file_mapping_PALbacked.0000000002; rmdir /mnt/tmp/.rotor-pal-0--1--1 /mnt/tmp/.rotor-0--1--1; echo CLEAN=$?; PAL_DISABLE_ASSERTS=1 /mnt/tmp/runtime_wks /mnt/tmp/hello.exe > /mnt/tmp/run1c3.log 2>&1; echo RC=$?; tail -40 /mnt/tmp/run1c3.log; echo C3_$(echo DONE)
+rmdir: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+CLEAN=1
+

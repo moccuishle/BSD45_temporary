@@ -1,0 +1,23 @@
+mkdir /mnt/tmp/run84; cd /mnt/tmp/run84; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd; echo G84_$(echo DONE)
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe4 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+Breakpoint 2 at 0x4d63f0ce
+Breakpoint 3 at 0x4d63f0ed
+Breakpoint 4 at 0x4d5f2fac
+Breakpoint 5 at 0x4d63f0ef
+Breakpoint 6 at 0x4d63f0fb
+Breakpoint 7 at 0x8189abc
+Breakpoint 8 at 0x88a7d92
+Breakpoint 9 at 0x88a8c74
+HIT_AFTER_CHKCAST
+HIT_PRE_CALL2
+HIT_CALL2_TARGET
+

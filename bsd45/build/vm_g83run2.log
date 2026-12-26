@@ -1,0 +1,4 @@
+mkdir /mnt/tmp/run83; cd /mnt/tmp/run83; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd /mnt/tmp/runtime_wks; echo G83B_$(echo DONE)
+(no debugging symbols found)...(no debugging symbols found)...Can't find a default source file
+G83B_DONE
+# 

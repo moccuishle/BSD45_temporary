@@ -1,0 +1,131 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe4 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+Breakpoint 2 at 0x84d2d8a
+
+Breakpoint 2, 0x84d2d8a in MethodDesc::DoBackpatch (0x4d5eef68, 0x4d5eefc8, 0x00000000, 0x4d5eefc8)
+AT_DBP_RET
+PT_ADDR
+0x4d647430 <__TID_21CSimpleFusionBindSink+1154388880>:  0x56ec8b55
+PT_CODE
+0x4d647430 <__TID_21CSimpleFusionBindSink+1154388880>:  pushl  %ebp
+0x4d647431 <__TID_21CSimpleFusionBindSink+1154388881>:  movl   %esp,%ebp
+0x4d647433 <__TID_21CSimpleFusionBindSink+1154388883>:  pushl  %esi
+0x4d647434 <__TID_21CSimpleFusionBindSink+1154388884>:  xorl   %esi,%esi
+0x4d647436 <__TID_21CSimpleFusionBindSink+1154388886>:  pushl  %esi
+0x4d647437 <__TID_21CSimpleFusionBindSink+1154388887>:  pushl  %ecx
+0x4d647438 <__TID_21CSimpleFusionBindSink+1154388888>:  pushl  %edx
+0x4d647439 <__TID_21CSimpleFusionBindSink+1154388889>:  movl   $0x3,%ecx
+0x4d64743e <__TID_21CSimpleFusionBindSink+1154388894>:  pushl  $0x0
+0x4d647440 <__TID_21CSimpleFusionBindSink+1154388896>:  loop   0x4d64743e <__TID_21CSimpleFusionBindSink+1154388894>
+0x4d647442 <__TID_21CSimpleFusionBindSink+1154388898>:  nop    
+0x4d647443 <__TID_21CSimpleFusionBindSink+1154388899>:  cld    
+0x4d647444 <__TID_21CSimpleFusionBindSink+1154388900>:  nop    
+0x4d647445 <__TID_21CSimpleFusionBindSink+1154388901>:  movl   0xfffffff4(%ebp),%eax
+0x4d647448 <__TID_21CSimpleFusionBindSink+1154388904>:  pushl  %eax
+0x4d647449 <__TID_21CSimpleFusionBindSink+1154388905>:  movl   $0x4d691fdc,%eax
+0x4d64744e <__TID_21CSimpleFusionBindSink+1154388910>:  pushl  %eax
+0x4d64744f <__TID_21CSimpleFusionBindSink+1154388911>:  movl   0x0(%esp,1),%ecx
+0x4d647453 <__TID_21CSimpleFusionBindSink+1154388915>:  movl   0x4(%esp,1),%edx
+0x4d647457 <__TID_21CSimpleFusionBindSink+1154388919>:  movl   $0x83b1c8c,%eax
+0x4d64745c <__TID_21CSimpleFusionBindSink+1154388924>:  call   *%eax
+0x4d64745e <__TID_21CSimpleFusionBindSink+1154388926>:  addl   $0x8,%esp
+0x4d647461 <__TID_21CSimpleFusionBindSink+1154388929>:  movl   %eax,0xffffffe8(%ebp)
+0x4d647464 <__TID_21CSimpleFusionBindSink+1154388932>:  nop    
+0x4d647465 <__TID_21CSimpleFusionBindSink+1154388933>:  movl   0xffffffe8(%ebp),%eax
+0x4d647468 <__TID_21CSimpleFusionBindSink+1154388936>:  pushl  %eax
+0x4d647469 <__TID_21CSimpleFusionBindSink+1154388937>:  movl   $0x10,%eax
+0x4d64746e <__TID_21CSimpleFusionBindSink+1154388942>:  pushl  %eax
+0x4d64746f <__TID_21CSimpleFusionBindSink+1154388943>:  movl   0x0(%esp,1),%ecx
+0x4d647473 <__TID_21CSimpleFusionBindSink+1154388947>:  movl   0x4(%esp,1),%edx
+0x4d647477 <__TID_21CSimpleFusionBindSink+1154388951>:  movl   $0x8820cf8,%eax
+0x4d64747c <__TID_21CSimpleFusionBindSink+1154388956>:  call   *%eax
+0x4d64747e <__TID_21CSimpleFusionBindSink+1154388958>:  addl   $0x8,%esp
+0x4d647481 <__TID_21CSimpleFusionBindSink+1154388961>:  pushl  %eax
+0x4d647482 <__TID_21CSimpleFusionBindSink+1154388962>:  xorl   %eax,%eax
+0x4d647484 <__TID_21CSimpleFusionBindSink+1154388964>:  popl   %ecx
+0x4d647485 <__TID_21CSimpleFusionBindSink+1154388965>:  cmpl   %ecx,%eax
+0x4d647487 <__TID_21CSimpleFusionBindSink+1154388967>:  sete   %al
+0x4d64748a <__TID_21CSimpleFusionBindSink+1154388970>:  movzbl %al,%eax
+0x4d64748d <__TID_21CSimpleFusionBindSink+1154388973>:  pushl  %eax
+0x4d64748e <__TID_21CSimpleFusionBindSink+1154388974>:  leal   0xffffffe4(%ebp),%eax
+0x4d647491 <__TID_21CSimpleFusionBindSink+1154388977>:  popl   %ecx
+0x4d647492 <__TID_21CSimpleFusionBindSink+1154388978>:  movb   %cl,(%eax)
+0x4d647494 <__TID_21CSimpleFusionBindSink+1154388980>:  nop    
+0x4d647495 <__TID_21CSimpleFusionBindSink+1154388981>:  leal   0xffffffe4(%ebp),%eax
+0x4d647498 <__TID_21CSimpleFusionBindSink+1154388984>:  movsbl (%eax),%eax
+0x4d64749b <__TID_21CSimpleFusionBindSink+1154388987>:  testl  %eax,%eax
+0x4d64749d <__TID_21CSimpleFusionBindSink+1154388989>:  je     0x4d6474a9 <__TID_21CSimpleFusionBindSink+1154389001>
+0x4d6474a3 <__TID_21CSimpleFusionBindSink+1154388995>:  nop    
+0x4d6474a4 <__TID_21CSimpleFusionBindSink+1154388996>:  jmp    0x4d6474db <__TID_21CSimpleFusionBindSink+1154389051>
+0x4d6474a9 <__TID_21CSimpleFusionBindSink+1154389001>:  nop    
+0x4d6474aa <__TID_21CSimpleFusionBindSink+1154389002>:  movl   0xffffffe8(%ebp),%eax
+0x4d6474ad <__TID_21CSimpleFusionBindSink+1154389005>:  pushl  %eax
+0x4d6474ae <__TID_21CSimpleFusionBindSink+1154389006>:  movl   $0x4,%eax
+0x4d6474b3 <__TID_21CSimpleFusionBindSink+1154389011>:  pushl  %eax
+0x4d6474b4 <__TID_21CSimpleFusionBindSink+1154389012>:  xorl   %eax,%eax
+0x4d6474b6 <__TID_21CSimpleFusionBindSink+1154389014>:  pushl  %eax
+0x4d6474b7 <__TID_21CSimpleFusionBindSink+1154389015>:  movl   0x0(%esp,1),%ecx
+0x4d6474bb <__TID_21CSimpleFusionBindSink+1154389019>:  movl   0x4(%esp,1),%edx
+0x4d6474bf <__TID_21CSimpleFusionBindSink+1154389023>:  movl   $0x8820f18,%eax
+0x4d6474c4 <__TID_21CSimpleFusionBindSink+1154389028>:  call   *%eax
+0x4d6474c6 <__TID_21CSimpleFusionBindSink+1154389030>:  addl   $0xc,%esp
+0x4d6474c9 <__TID_21CSimpleFusionBindSink+1154389033>:  pushl  %eax
+0x4d6474ca <__TID_21CSimpleFusionBindSink+1154389034>:  movl   $0x8689435,%eax
+0x4d6474cf <__TID_21CSimpleFusionBindSink+1154389039>:  call   *%eax
+0x4d6474d1 <__TID_21CSimpleFusionBindSink+1154389041>:  addl   $0x4,%esp
+0x4d6474d4 <__TID_21CSimpleFusionBindSink+1154389044>:  nop    
+0x4d6474d5 <__TID_21CSimpleFusionBindSink+1154389045>:  cld    
+0x4d6474d6 <__TID_21CSimpleFusionBindSink+1154389046>:  jmp    0x4d6474a3 <__TID_21CSimpleFusionBindSink+1154388995>
+0x4d6474db <__TID_21CSimpleFusionBindSink+1154389051>:  movl   0xfffffffc(%ebp),%esi
+Breakpoint 3 at 0x4d647430
+
+Breakpoint 3, 0x4d647430 in __TID_21CSimpleFusionBindSink (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+AT_STABLE_CODE
+eax            0x4d5eef68	1298067304
+ecx            0x49180de4	1226313188
+edx            0x00000001	1
+ebx            0x00000001	1
+esp            0xbfbf9204	0xbfbf9204
+ebp            0xbfbf9224	0xbfbf9224
+esi            0x00000000	0
+edi            0xbfbf924c	-1077964212
+eip            0x4d647430	0x4d647430
+ps             0x00000296	662
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0xbfbf9204 <__TID_21CSimpleFusionBindSink+-1222004380>:  0x4d63f0ef  0x49180de4  0x4917fb28  0x00000000
+0xbfbf9214 <__TID_21CSimpleFusionBindSink+-1222004364>:  0x49180de4  0x4917fb28  0x00000000  0x00000003
+0xbfbf9224 <__TID_21CSimpleFusionBindSink+-1222004348>:  0xbfbf9230  0x0881dc14  0x00000001  0xbfbf9344
+0xbfbf9234 <__TID_21CSimpleFusionBindSink+-1222004332>:  0x08189abc  0xbfbf9398  0x00000001  0xbfbf9364
+#0  0x4d647430 in __TID_21CSimpleFusionBindSink (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+#1  0x4d63f0ef in __TID_21CSimpleFusionBindSink (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+#2  0x881dc14 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+#3  0x8189abc in CallDescrWorkerWithHandler (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+#4  0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d5eef50, 0x4d63f0a0, 0xbfbf9838, 0xbfbf95bc)
+#5  0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d5eef50, 0x4d63f0a0, 0xbfbf9838, 0xbfbf95bc)
+#6  0x84ef7b0 in ExecuteCodeWithGuaranteedCleanupBackout (0xbfbf9bac, 0xbfbf9830, 0x00000001, 0xbfbf9b4c)
+#7  0x84efcdc in ExecuteCodeWithGuaranteedCleanupHelper (0xbfbf9bac, 0x00000000, 0x00000000, 0xbfbf9c9c)
+#8  0x84fa5ae in ExecuteCodeWithGuaranteedCleanup__20ReflectionInvocationSFP6ObjectN21 (0x4917fb08, 0x4917fb28, 0x49180de4, 0x49180de4)
+#9  0x4d647363 in __TID_21CSimpleFusionBindSink (0x49180290, 0x49180db0, 0x49180dd0, 0x00000000)
+#10 0x4d646b0f in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#11 0x4d6465b7 in __TID_21CSimpleFusionBindSink (0xbfbf9d94, 0x08189abc, 0xbfbf9de4, 0x00000000)
+#12 0x881dc14 in CallDescrWorker (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+#13 0x8189abc in CallDescrWorkerWithHandler (0xbfbf9de4, 0x00000000, 0xbfbf9db4, 0x00000000)
+G95_END
+# 

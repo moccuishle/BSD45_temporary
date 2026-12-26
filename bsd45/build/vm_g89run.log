@@ -1,0 +1,59 @@
+/bin/rm -rf /mnt/tmp/.rotor-pal-0--1--1; cd /mnt/tmp; PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd; echo G89_$(echo DONE)
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+(no debugging symbols found)...Breakpoint 1 at 0x881dbe4
+
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Breakpoint 1, 0x881dbe4 in CallDescrWorker (0xbfbf9398, 0x00000001, 0xbfbf9364, 0x00000000)
+AT25
+Breakpoint 2 at 0x900998c
+
+Breakpoint 2, 0x900998c in __TID_21CSimpleFusionBindSink (0x00000001, 0xbfbf9344, 0x08189abc, 0xbfbf9398)
+AT_900998C
+eax            0x4d5eef68	1298067304
+ecx            0x49180de4	1226313188
+edx            0x00000001	1
+ebx            0x00000001	1
+esp            0xbfbf9204	0xbfbf9204
+ebp            0xbfbf9224	0xbfbf9224
+esi            0x00000000	0
+edi            0xbfbf924c	-1077964212
+eip            0x0900998c	0x900998c
+ps             0x00000202	514
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+0x900998c <__TID_21CSimpleFusionBindSink+6994156>:  pushl  %eax
+0x900998d <__TID_21CSimpleFusionBindSink+6994157>:  pushl  %edx
+0x900998e <__TID_21CSimpleFusionBindSink+6994158>:  pushl  $0x88f5614
+0x9009993 <__TID_21CSimpleFusionBindSink+6994163>:  pushl  %ebp
+0x9009994 <__TID_21CSimpleFusionBindSink+6994164>:  pushl  %ebx
+0x9009995 <__TID_21CSimpleFusionBindSink+6994165>:  pushl  %esi
+0x9009996 <__TID_21CSimpleFusionBindSink+6994166>:  pushl  %edi
+0x9009997 <__TID_21CSimpleFusionBindSink+6994167>:  leal   0x10(%esp,1),%esi
+0x900999b <__TID_21CSimpleFusionBindSink+6994171>:  pushl  0xc(%esi)
+0x900999e <__TID_21CSimpleFusionBindSink+6994174>:  pushl  %ebp
+0x900999f <__TID_21CSimpleFusionBindSink+6994175>:  movl   %esp,%ebp
+0x90099a1 <__TID_21CSimpleFusionBindSink+6994177>:  pushl  %ecx
+0x90099a2 <__TID_21CSimpleFusionBindSink+6994178>:  pushl  %edx
+0x90099a3 <__TID_21CSimpleFusionBindSink+6994179>:  pushl  $0x0
+0x90099a8 <__TID_21CSimpleFusionBindSink+6994184>:  call   0x88a188c <TlsGetValue>
+0x90099ad <__TID_21CSimpleFusionBindSink+6994189>:  addl   $0x4,%esp
+0x4d5eef68 <__TID_21CSimpleFusionBindSink+1154027208>:  0x090c2efc  0x20200018  0x090d2efd  0x00200019
+0x4d5eef78 <__TID_21CSimpleFusionBindSink+1154027224>:  0x4d5eefc8  0x4d5eeef8  0x4d5ef060  0x00210108
+0x4d5eef88 <__TID_21CSimpleFusionBindSink+1154027240>:  0x09002ee8  0x00210004  0x08012ee9  0x00210005
+0x4d5eef98 <__TID_21CSimpleFusionBindSink+1154027256>:  0x09022eea  0x00210006  0x08032eec  0x00210008
+0x49180de4 <__TID_21CSimpleFusionBindSink+1082273092>:  0x4d691fdc  0x49180dd0  0x49180db0  0x49180290
+0x49180df4 <__TID_21CSimpleFusionBindSink+1082273108>:  0x00000001  0x00000000  0x4d690d24  0x49180e0c
+0x49180e04 <__TID_21CSimpleFusionBindSink+1082273124>:  0x00000000  0x00000000  0x4d5fadb4  0x49180e44
+0x49180e14 <__TID_21CSimpleFusionBindSink+1082273140>:  0x00000000  0x00000000  0x00000000  0x00000000
+0x1:  Cannot access memory at address 0x1.
+G89_DONE
+# 
