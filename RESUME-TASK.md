@@ -1,6 +1,6 @@
 # BSD45 任务恢复文本（全项目唯一恢复入口）
 
-> ## ★ 唯一恢复入口（2026-12-17 整理，2026-12-24 暂停更新）
+> ## ★ 唯一恢复入口（2026-12-17 整理，2026-12-26 暂停更新）
 >
 > 新机器只读本文件即可恢复。**当前未完成的任务只有文末 `### ★ S577` 一处入口**
 > （在 BSD45 客机内运行 `hello.exe`（托管运行时）；验收：客机内打印
@@ -11,12 +11,16 @@
 > （`bsd45/kernel/kdb/` + `kernel/arch/i386/kdb_machdep.c` + `tools/gen_kdb_syms.py`，
 > 内嵌 1475 符号，QEMU 串口实测 `kdb` 进入/断点命中/寄存器/栈回溯/表达式/符号解析全通过，
 > 提交 `0170dce3` 已推 `origin main`），现在内核态故障可直接用 `kdb` 定位，CLR 仍用客机 gdb-4.7 调试。
+> 2026-12-26 已完成 [S579](TASKDETAILS.md#s579)：S577 续做一批修复——`bsd45_dbg_verbose`
+> 统一关闭串口刷屏、S577-9 `ptrace` 读错误哨兵并重编 `libc.a`、GC `gmallocHeap` sbrk 桩、
+> FJIT/CLR cdecl ABI 批修与 EH/Frame vtable 适配、80 个已补丁 SSCLI 源文件入库、客机 gdb
+> `g1..g68` 调试脚本入库。
 >
-> 任务 2026-12-24 暂停在 S577-19（调试定位正文见 [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)）：
-> EH 每线程化后 `___throw+0x571` 已消失；6 核 SMP 下新崩溃 `pc 08422003 va 8` =
-> `MethodTable::IsClassInited(NULL)`，客机 gdb 确认 `JIT_InitClass(NULL)` 来自 JIT 代码中
-> `CEEInfo::findClass` 返回 NULL；内核 kdb 在 `mmap_fault+244`（no-vma 分支）下断点命中，
-> fault dump 出现 `no vma va=0` 与 `no vma va=bf8cd000`（栈 VMA 丢失待查）。下一步见文末 ★ S577。
+> 任务 2026-12-26 07:00 暂停在 S577 续做现场（正文见 [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)
+> 与 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)）：12-24 定位的 `MethodTable::IsClassInited(NULL)`
+> 之后，12-26 这一轮已落地 S579 的一批修复并用客机 gdb 继续追踪，最后一份调试脚本是 `g68.cmd`
+> （在 `CallDescrWorker` 三个入口下断点看寄存器/栈）；`hello.exe` 仍未打印 `Hello from BSD45 C#`。
+> 下一步见文末 ★ S577。
 >
 > **本文件只保留未完成任务（★ S577）的正文全文与细节**；§六 是全部**已完成任务**的
 > 索引，一行一个（`- [Sxxx](TASKDETAILS.md#sxxx) — 摘要（日期）`，格式同 `S572` 行），
@@ -61,14 +65,20 @@
    （1.5 GiB）；启动/停止：`vmrun -T ws start <vmx> nogui` / `vmrun -T ws stop <vmx> hard`；
    起 VM 前删 `build\*.lck`、`build\vmware\bsd45\*.lck`。
 
-4. **从哪继续（唯一未完成任务 ★ S577）**：其余均已完成（含 S576-23/24），一行一个见 §六；
-   已封板项见 §五，不要重做。S577 已完成正文（S577-1..18）见 [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)，
-   当前现场与未完成清单见文末 `★ S577`。新机器从零重建盘/ISO/客机环境：按
-   `TASKDETAILS.md#s576` 的 I.3 节（放外部源码树→补丁→`build_kernel.ps1`/`build_iso.ps1`→
-   `tools\mk_ksrc_jlfs.ps1` 打 1.5 GiB `build/boot.jlfs`），再注入 gdb 树
-   （`MSYS2_ARG_CONV_EXCL='*' python tools/jlfs_addtree.py build/boot.jlfs /edg30/gdb-4.7.LBL rootfs_overlay/usr/gdb-4.7.LBL`）；
+4. **从哪继续（唯一未完成任务 ★ S577）**：其余均已完成（含 S576-23/24 与 2026-12-26 的 S579），
+   一行一个见 §六；已封板项见 §五，不要重做。S577 已完成正文（S577-1..19）见
+   [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)，12-26 续做正文见
+   [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)，当前现场与未完成清单见文末 `★ S577`。
+   新机器从零重建盘/ISO/客机环境：按 `TASKDETAILS.md#s576` 的 I.3 节（放外部源码树→补丁→
+   `build_kernel.ps1`/`build_iso.ps1`→`tools\mk_ksrc_jlfs.ps1` 打 1.5 GiB `build/boot.jlfs`），
+   再注入 gdb 树（`MSYS2_ARG_CONV_EXCL='*' python tools/jlfs_addtree.py build/boot.jlfs /edg30/gdb-4.7.LBL rootfs_overlay/usr/gdb-4.7.LBL`）。
+   **注意**：仓库已跟踪 `rootfs_overlay/usr/shared-source-cli-2.0-master/` 下 80 个已补丁 SSCLI 文件
+   （其中 14 个 12-26 手改只在文件里、未并回补丁脚本）；解压桌面 `shared-source-cli-2.0-master.zip`
+   时不要覆盖这些已有文件（或解压后 `git checkout -- bsd45/rootfs_overlay/usr/shared-source-cli-2.0-master` 还原），
+   再按需跑幂等脚本 `patch_sscli_hdrs.py`→`patch_vm_asm.py`→`strip_asm_comments.py`→`prep_guest_asm.py`。
    客机内 `sh /mnt/edg30/run_w99.sh` 全量重建 `/mnt/tmp/runtime_wks`（`csc_wks`/`hello.exe` 另按
-   `build_wave3.sh`/`link_csc.sh`/`test_csc.sh`），之后每次改 stub/CLR 用 `sh /mnt/edg30/relink_rt.sh`。
+   `build_wave3.sh`/`link_csc.sh`/`test_csc.sh`），之后每次改 stub/CLR 用 `sh /mnt/edg30/relink_rt.sh`
+   （改了 `jitinterface`/`vm/i386`/`stublinkerx86`/FJIT/more 时用 `bsd45/build/rebuild_abi_new.sh` 重建 ABI 相关对象）。
 
 5. **提交约定（必须）**：每阶段同时推 `origin main` 与 `alloc main`；本机推送可用
    `GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new -p 443 -o HostName=ssh.github.com" git push ...`；
@@ -78,12 +88,13 @@
 > `*.iso`、`*.img`、`rootfs_overlay\usr\shared-source-cli-2.0-master`（175 MB）
 > 均不入库，克隆后由脚本/素材重建；不要提交它们。
 
-### 一、当前状态（2026-12-24 暂停点）
+### 一、当前状态（2026-12-26 07:00 暂停点）
 
-- **今日已完成（2026-12-24）**：[S578](TASKDETAILS.md#s578) — 4.3-Reno `kdb` 移植为 BSD45 i386 内核调试器（唯一命名 `kdb`），符号表内嵌 1475 符号，QEMU 串口全功能验收通过，已重编内核/ISO 并上库（`0170dce3`）；配套把 scratch/zcomp 窗口挪到 `0xFE400000`/`0xFE470000` 避开镜像末尾。S577 今日已完成调试定位 S577-19，正文见 `TASKDETAILS.md#s577`。
-- **唯一未完成任务：★ S577（进行中，正文见文末）**：在 BSD45 客机内运行 `hello.exe`（托管运行时），最新现场为 2026-12-24 暂停点（见文末 ★ S577 A/B）。
+- **2026-12-26 已完成（最新）**：[S579](TASKDETAILS.md#s579) — S577 续做一批修复：内核/libc 串口诊断统一归 `bsd45_dbg_verbose`（默认 0）；S577-9 `ptrace` 读错误改 `0x7FF00xxx` 哨兵并重编 `libc.a`（219,672→217,328 B）；新增 GC `gmallocHeap::wsbrk/gcleanup`（32 MiB mmap 模拟 sbrk）；SSCLI 80 个已补丁源文件入库（含 14 个新改动：FJIT/CLR cdecl ABI、快速分配器/字符串分配、`excep.cpp`/`frames.cpp` 适配）；新增 `rebuild_abi_new.sh` 等重链脚本与客机 gdb `g1..g68` 调试脚本。
+- **2026-12-24 已完成**：[S578](TASKDETAILS.md#s578) — 4.3-Reno `kdb` 移植为 BSD45 i386 内核调试器（符号表内嵌 1475 符号，QEMU 串口验收，提交 `0170dce3`）；S577 已完成调试定位 S577-19（正文见 `TASKDETAILS.md#s577`）。
+- **唯一未完成任务：★ S577（进行中，正文见文末）**：在 BSD45 客机内运行 `hello.exe`（托管运行时），验收为客机打印 `Hello from BSD45 C#` 并退出 0。最新现场为 **2026-12-26 07:00 备份点**（`BSD45_temporary` 提交 `4a242281`）：修复后仍在客机用 gdb 追新崩溃，最后一份脚本 `g68.cmd` 对 `CallDescrWorker` 三个入口下断点；**尚无成功运行记录**，具体现场与下一步见文末 ★ S577 A/B。
 - **已完成任务**（正文全文均在 [`TASKDETAILS.md`](TASKDETAILS.md)，一行一个链接见 §六）：
-  S578 内核 `kdb` 移植（`#s578`）、S577 已完成 S577-1..19（`#s577`）、S576 客机内 CLR 全量链接与 C# 编译器链路（`#s576`）、S575 客机内 SSCLI PAL 构建链（`#s575`）。
+  S579 S577 续做（12-26 修复批与 gdb 调试脚本，`#s579`）、S578 内核 `kdb` 移植（`#s578`）、S577 已完成 S577-1..19（`#s577`）、S576 客机内 CLR 全量链接与 C# 编译器链路（`#s576`）、S575 客机内 SSCLI PAL 构建链（`#s575`）。
 - 范围口径：客户机内编译内核、`mkfs.jlfs` 都已做；ISO 打包只在宿主侧做（`build_iso.ps1`；
   VMware 用数据盘 `build\boot.jlfs`，由 `build\boot.vmdk` 指向）。
   **硬约束：所有客机编译必须在 BSD45 客机内完成**（宿主只负责构建内核/ISO/打包 JLFS 盘与驱动 VM）。
@@ -92,10 +103,12 @@
 
 只做文末 `### ★ S577` 列出的未完成项。内核调试用 [S578](TASKDETAILS.md#s578) 的 `kdb`
 （monitor 输入 `kdb`，或 panic/断点自动进入；`:b`/`:d`/`:c`/`:s`/`$r`/`$c`/`?`；地址需 `0x` 前缀），
-CLR 调试必须用客机 gdb-4.7，编译必须 host/guest 双端 `make -j6`。当前按 ★ S577 B.1：先用客机 gdb
-查 `CEEInfo::findClass` 为何对 `hello.exe` 的类 token 返回 NULL，再用 kdb 查 `mmap_fault` no-vma
-（`bf8cd000` 栈地址）的内核 VMA 丢失根因，修复后继续推进 CLR EE 启动（FJIT、`_CorExeMain2`），
-直到在 BSD45 客机内打印 `Hello from BSD45 C#` 并退出 0；随后回归、清理诊断打印、备份盘并按 §四 推送。
+CLR 调试必须用客机 gdb-4.7，编译必须 host/guest 双端 `make -j6`。当前按 ★ S577 B.1：从
+2026-12-26 07:00 的 `g68` 现场继续（`bsd45/build/g1..g68.cmd` 为客机 gdb 批处理脚本），先复跑
+`/mnt/tmp/runtime_wks /mnt/tmp/hello.exe` 确认最新崩溃点，再按需用 `rebuild_abi_new.sh` 重建并重链；
+继续修补剩余 cdecl/ABI 或运行时问题、核实 `findClass` 返回 NULL 与内核 `mmap_fault` no-vma 是否复现，
+推进 CLR EE 启动（FJIT、`_CorExeMain2`），直到在 BSD45 客机内打印 `Hello from BSD45 C#` 并退出 0；
+随后回归、清理诊断分支、把 14 个手工 SSCLI 改动并回补丁脚本、备份盘并按 §四 推送。
 ### 三、构建与验证（判据）
 
 ```bash
@@ -123,6 +136,7 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 - 主仓：`git@github.com:moccuishle/BSD45_multi_core_process.git`
 - 镜像：`git@github.com:moccuishle/BSD45_multiprocess_allocation.git`（远端名 `alloc`）
 - 每阶段：`git push origin main` 后 `git push alloc main`；身份 `deepseekv4flash`。
+- **本工作副本（2026-12-26 小时备份仓库）**：`origin` = `git@github.com:moccuishle/BSD45_temporary.git`，无 `alloc` 远端；在本副本内只推 `origin main`（用户 2026-12-26 明确“只上传到 BSD45_temporary.git”），正式合入主仓时再按上面双远端推送。
 
 ### 五、已封板（不要重做）
 
@@ -138,10 +152,11 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 
 ### 六、已完成任务索引（一行一个，格式同 S572 行；点链接看 TASKDETAILS.md 正文全文）
 
-**近期（2026-12-15 ~ 2026-12-24）**
+**近期（2026-12-15 ~ 2026-12-26）**
 
+- [S579](TASKDETAILS.md#s579) — S577 续做（2026-12-26 备份点）：内核/libc 串口诊断统一 `bsd45_dbg_verbose`（默认 0）、S577-9 `ptrace` 读错误 `0x7FF00xxx` 哨兵并重编 `libc.a`、GC `gmallocHeap` sbrk 桩、FJIT/CLR cdecl ABI 批修与 `excep.cpp`/`frames.cpp` 适配、80 个已补丁 SSCLI 源文件与客机 gdb `g1..g68` 调试脚本入库；`hello.exe` 仍未打印目标输出（2026-12-26）
 - [S578](TASKDETAILS.md#s578) — 4.3-Reno `kdb` 移植为 BSD45 i386 内核调试器（`kernel/kdb/` 9 文件 + `arch/i386/kdb_machdep.c` + `tools/gen_kdb_syms.py` 内嵌 1475 符号；scratch/zcomp 窗口挪到 `0xFE400000`/`0xFE470000`；QEMU 串口实测进入/断点命中/寄存器/栈回溯/表达式/符号解析全通过；2026-12-24）
-- [S577](TASKDETAILS.md#s577) — S577 已完成 S577-1..19（2026-12-20 ~ 2026-12-24；任务本身进行中，已完成正文见 `TASKDETAILS.md#s577`，唯一未完成现场见文末 ★ S577）：gdb-4.7/lex 源码入库、内核 `ptrace(2)`、GAS helper cdecl 修正、内核 poll/select 按 TCB 唤醒修复、PAL 只读 `MapViewOfFile` 改 `MAP_PRIVATE`、EDG 静态构造 `rt_ctors.c`、`#pragma pack` 工具链修复、247/247 CLR 对象重建与重链、libc pthread TLS 每线程修复、EDG EH 状态每线程化（`eh_tls.*`/`eh_fix.awk` v3/`fix_eh_intc.sh` + 5 个 makefile 钩子，`e92e6c56`）、客机 gdb 与内核 kdb 定位 `JIT_InitClass(NULL)`/`findClass` 返回 NULL 与 `mmap_fault` no-vma（S577-19）
+- [S577](TASKDETAILS.md#s577) — S577 已完成 S577-1..19（2026-12-20 ~ 2026-12-24；12-26 续做见 [S579](#s579)；任务本身进行中，已完成正文见 `TASKDETAILS.md#s577`，唯一未完成现场见文末 ★ S577）：gdb-4.7/lex 源码入库、内核 `ptrace(2)`、GAS helper cdecl 修正、内核 poll/select 按 TCB 唤醒修复、PAL 只读 `MapViewOfFile` 改 `MAP_PRIVATE`、EDG 静态构造 `rt_ctors.c`、`#pragma pack` 工具链修复、247/247 CLR 对象重建与重链、libc pthread TLS 每线程修复、EDG EH 状态每线程化（`eh_tls.*`/`eh_fix.awk` v3/`fix_eh_intc.sh` + 5 个 makefile 钩子，`e92e6c56`）、客机 gdb 与内核 kdb 定位 `JIT_InitClass(NULL)`/`findClass` 返回 NULL 与 `mmap_fault` no-vma（S577-19）
 - [S576](TASKDETAILS.md#s576) — 客机内 CLR 全量链接与 C# 编译器链路（S576-1..24：SMP 修复、247/247 对象、`cee_wks`、`csc_wks`、`hello.exe` 2048 B PE32；2026-12-17 ~ 2026-12-20）
 - [S575](TASKDETAILS.md#s575) — 客机内 SSCLI PAL 构建链（A 可写 JLFS 盘 + 源码进客机 / B 44 个 PAL C 对象 → `librotor_pal.a` / C EDG 3.0 编出 `cfe` + `hello.cpp` 闭环；2026-12-15 ~ 2026-12-16）
 - [S574](TASKDETAILS.md#s574) — VM 生命周期与 OOM 剩余加固（A–E 五件套封板，2026-12-15）
@@ -178,7 +193,7 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 ---
 
 
-### ★ S577（进行中 —— 唯一恢复任务，2026-12-20 新立，2026-12-24 暂停更新）：在 BSD45 客机内运行 `hello.exe`（托管运行时）
+### ★ S577（进行中 —— 唯一恢复任务，2026-12-20 新立，2026-12-26 暂停更新）：在 BSD45 客机内运行 `hello.exe`（托管运行时）
 
 **目标（验收判据）**：在 BSD45 客机（VMware，6 vCPU）里执行 `/mnt/tmp/hello.exe`
 （或经 host 如 `/mnt/tmp/clix /mnt/tmp/hello.exe`），stdout 打印 `Hello from BSD45 C#`，
@@ -191,84 +206,115 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 > 外部源码仓库（`shared-source-cli-2.0-master`、`4.4BSD-Lite2.tar.gz`、`reno-src-main.zip` 等）
 > 由用户下次提供，不入库；我方的编译脚本、补丁、内核/libc/gdb/lex 源码与配置产物均入库。
 
-#### A. 当前现场（2026-12-24 暂停点；唯一未完成任务 ★ S577 的现场细节）
+#### A. 当前现场（2026-12-26 07:00 暂停点；唯一未完成任务 ★ S577 的现场细节）
 
 > S577-1..19 的**已完成任务正文**一律见 [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)；
-> [S578](TASKDETAILS.md#s578) 的 `kdb` 内核调试器已上线（monitor `kdb` 或 panic/断点自动进入），
+> 2026-12-26 续做（S577 的修复批 + 调试脚本）正文见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)；
+> [S578](TASKDETAILS.md#s578) 的 `kdb` 内核调试器已上线（monitor `kdb` 或 panic/断点自动进入）。
 > 本文件只保留下面这些**尚未完成问题的现场与续做信息**。
 
-- **崩溃现场（6 核 SMP，2026-12-24）**：客机内续编 CLR/FJIT/more/wave2 并重链 `/mnt/tmp/runtime_wks` 后，
-  `___throw+0x571` 已消失；稳定复现 `user fault: pid 2 tid 1032 sig 11 pc 08422003 va 8`、
-  `AFTER_RUN_RC=139`（`build/shm_smp.log`、`build/shm_repro4.log`）。宿主 `nm` 解析
-  `pc 0x8422003 = _IsClassInited__11MethodTableFP9AppDomain+7`（`this=NULL`）。
-- **客机 gdb 定位**：`Program received signal 11, SIGSEGV` at `0x8422003 in MethodTable::IsClassInited (0,0,0,0)`
-  （`build/gdb_cls_cat3.log`），栈返回 `0x083b0265`（`_JIT_InitClass`）；条件断点
-  `break *0x83b0244 if *(int*)($esp+4) == 0` 确认 `JIT_InitClass(NULL)`（`build/gdb_jitcode5.log`）。
-  JIT 生成代码 `0x4b63e0f0..0x4b63e109`：`movl $0x4b5ef8b4,%eax; call *(%eax)` 调 `CEEInfo::findClass`
-  助手返回 `%eax=0`，随后 `pushl %eax; popl %eax` 把 0 当 `CORINFO_CLASS_STRUCT` 传入 `JIT_InitClass`。
-  gdb 在 `findClassInternal`（`0x83e9104`）追踪到 token `0x2000033`/`0x200009b`/`0x200009c`
-  （`build/fc3.out`）；宿主解析 `hello.exe`/`mscorlib.dll` 元数据副本 `build/hello.exe.ext`、
-  `build/mscorlib.dll.ext` 核对 TypeRef/MemberRef/TypeDef。
-- **内核 kdb 定位**：`kdb` 断点 `0xfe11cad0`（`mmap_fault+244`，no-vma 分支）稳定命中
-  （`build/kdb_novma2.log`：`kdb: breakpoint` / `stopped at mmap_fault+244: <178080a1>`）。
-  fault dump 出现 `mmap_fault: no vma va=0` 与 `mmap_fault: no vma va=bf8cd000`
-  （用户栈地址无 VMA；`build/gdb_findcls4.log`、`build/gdb_fc_crash.log`）：`va=0` 与
-  `JIT_InitClass(NULL)` 一致，`bf8cd000` 栈 VMA 丢失原因待查。kdb 表达式须带 `0x` 前缀
-  （`0xfe11cad0:b`，写成 `fe11cad0:b` 报 symbol not found）。
-- **gdb 现状**：客机 gdb-4.7（`/mnt/edg30/gdb-4.7.LBL/gdb/gdb`）可用 `file`/断点/`bt`/符号解析
-  （gdb 4.7 无 `set pagination off`，用 `set height 0`）；宿主用 `/c/msys64/mingw32/bin/nm.exe -n`
-  对提取的 `runtime_wks` 生成符号表解析地址（副本 `build/runtime_wks_now.bin/.nm2`）。
-- **工作盘/日志**：`build/boot.jlfs`（1.5 GiB，含已重编的 CLR/FJIT/more/wave2 对象与
-  `/mnt/tmp/runtime_wks`；备份 `build/boot_before_ehtls.jlfs`、`build/boot_before_tlsfix.jlfs`、
-  `build/boot_before_packfix.jlfs`）；今日日志 `build/shm_smp.log`、`build/gdb_cls_cat3.log`、
-  `build/gdb_jitcode5.log`、`build/fc3.out`、`build/kdb_novma2.log`、`build/gdb_findcls4.log`、
-  `build/gdb_fc_crash.log`；ISO `out/BSD45-ELF-x86.iso` 已含 kdb；`build/` 不入库，新机器按 §〇.4 重建。
+- **当前状态（2026-12-26 07:00 备份点，`BSD45_temporary` 提交 `4a242281`）**：12-24 定位的
+  `MethodTable::IsClassInited(NULL)`/`findClass` 返回 NULL 之后，12-26 这一轮已落地
+  [S579](TASKDETAILS.md#s579) 的一批修复（`dbg_verbose` 降噪、`ptrace` 读错误哨兵 + 重编 `libc.a`、
+  GC `gmallocHeap` sbrk、FJIT/CLR cdecl ABI、快速分配器/字符串分配、EH/Frame vtable 适配）
+  并用客机 gdb 继续追踪；**没有留下 `hello.exe` 打印 `Hello from BSD45 C#` 的记录**，任务仍未验收。
+  12-24 的详细现场（`pc 08422003 va 8`、`0x4b63e0f0..0x4b63e109` JIT 代码、kdb `0xfe11cad0`
+  `mmap_fault+244` no-vma 等）已归档在 `TASKDETAILS.md#s577` S577-19，本次未复现/未确认是否彻底消除。
+- **客机 gdb 调试现场**：`bsd45/build/g1.cmd`..`g68.cmd` 是本轮 68 组 gdb 批处理脚本（编号无 g43/g56；
+  gdb 的 `.out` 日志与 `build/boot.jlfs` 未随仓库入库，`vm_up*.txt`/`vm_run_g*.txt` 只记录到 g29 之前）：
+  g1-g4 追 `findClass`/`findClassInternal` 返回 NULL；g5-g24 `__abort_execution`/崩溃回溯；
+  g25-g28 跟踪 `M_SYSDOM→M_CDW`（`trace_g25.txt` 停在 `CallDescrWorker` 第 17 次调用）；
+  g29-g32 全链路断点（`SYSDOM_MAIN/INITDOM/RUNMAIN/EXECEXE/CRCI/DRCI/JIT`）；g33-g37
+  `MonitorEnter`/`AwareLock`；g38-g42 重链后地址漂移复测、`SafeGetGSCookiePtr` 与 hash 插入；
+  g44 地址复测；g45-g55 `RaiseException`/EH unwind 记录；g57-g68 JIT 代码/对象/MethodTable/堆单元转储。
+  **最后一份脚本是 `g68.cmd`**：在 `CallDescrWorker` 三个入口 `0x0881df5e`/`0x0881df91`/`0x0881dfac`
+  下断点，观察 STOP1..STOP4 的寄存器与栈（与 g29/g38/g44 的 `CDW` 断点同族；地址随重链漂移）。
+  下一步第一件事是复跑 `g65..g68` 或从 g68 继续，确认当前崩溃点。
+- **客机重建/重链脚本（在 `bsd45/build/` 与 `bsd45/rootfs_overlay/usr/edg30/`）**：
+  常规重链 `sh /mnt/edg30/relink_rt.sh`；12-26 新增 `bsd45/build/rebuild_abi_new.sh`
+  （删并重编 `jitinterface.o`/`vm/i386` 汇编与 stub、FJIT、more，同步 `wave2/asm/asmhelpers.o`，
+  调 `link_cee.sh` 重建 `cee_partial.o`，重编 `extra_stubs.o`/`run_host.o`/`rt_ctors.o`，最终链
+  `/mnt/tmp/runtime_wks`；同内容副本 `guest_link_cee.sh`/`abi_dir/rebuild_abi.sh`/`rebuild_guest_check.sh`）。
+  跑 gdb 用 `chk_run_gdb.sh <cmd文件>`/`run_gdb_console_check.sh`（日志 `/mnt/tmp/<cmd>.out`），
+  或 `tools/vm_cmd.py ... --marker ...` 下发。
+- **SSCLI 源码树现状**：`rootfs_overlay/usr/shared-source-cli-2.0-master/` 下 80 个已补丁源文件
+  已随 S579 入库（其余外部树文件仍不入库）；其中 14 个文件含 12-26 手工改动（cdecl ABI 批修等），
+  尚未并回 `tools/patch_sscli_hdrs.py` 等脚本。新机器解压桌面 `shared-source-cli-2.0-master.zip`
+  到此目录时**不要覆盖**已有 80 个文件（或解压后
+  `git checkout -- bsd45/rootfs_overlay/usr/shared-source-cli-2.0-master` 还原仓库版本），
+  再按需跑幂等脚本 `tools/patch_sscli_hdrs.py`→`tools/patch_vm_asm.py`→
+  `tools/strip_asm_comments.py`→`tools/prep_guest_asm.py`。
+- **工作盘/日志（不入库）**：`build/boot.jlfs`、`out/BSD45-ELF-x86.iso`、`build/rt_out` 等按 §〇.4 重建；
+  本轮 `build/` 里入库的是调试脚本/少量转储（`fc_disasm.txt`、`trace_g25/26.txt`、`check_gmheap.txt`），
+  完整 gdb `.out` 日志不在仓库内；进入客机后按 C 处命令使用。
 
 #### B. 唯一未完成清单（按顺序做）
 
-1. **P0（进行中，S577-19）：定位并修复 `JIT_InitClass(NULL)` / `CEEInfo::findClass` 返回 NULL，以及内核 `mmap_fault` no-vma**
-   - 已完成定位（正文见 `TASKDETAILS.md#s577` S577-19，现场见 A）：EH 每线程化后 `___throw+0x571`
-     已消失；6 核下 `pc 08422003 va 8`（`MethodTable::IsClassInited(NULL)`）由客机 gdb 确认来自
-     JIT 代码 `0x4b63e0f0` 调 `CEEInfo::findClass` 得 `%eax=0` 后传给 `JIT_InitClass`；
-     `findClassInternal` 追踪到 token `0x2000033`/`0x200009b`/`0x200009c`。kdb 在 `mmap_fault+244`
-     no-vma 分支命中，fault dump 出现 `no vma va=0` 与 `no vma va=bf8cd000`（栈 VMA 丢失）。
+1. **P0（进行中）：接着 2026-12-26 07:00 的 g68 现场继续定位，直到 `hello.exe` 打印 `Hello from BSD45 C#` 并退出 0**
+   - 已完成（12-26，正文见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)）：`bsd45_dbg_verbose`
+     串口降噪、S577-9 `ptrace` 返回值修复、GC `gmallocHeap` sbrk 桩、FJIT/CLR cdecl ABI 批修
+     （`CORINFO_FLG_BSD45_CDECL`/`ForceCdeclCall`/helper 参数镜像/`PreStubWorker`/
+     `JIT_InternalThrowFromHelper`/`jithelp.s`/`ResolveWorkerAsmStub`/`BackPatchWorkerAsmStub`/
+     `fast*Allocator`）、`excep.cpp`/`frames.cpp` 适配；客机 gdb `g1..g68` 已走到 `CallDescrWorker`
+     入口断点（`g68.cmd`）。
    - **接下来按顺序做（客机 gdb 调 CLR、kdb 调内核；命令用 `build/vm_cmd.py ... --marker ...` 或
      `tools/vm_pipe_run.py` 下发，日志带显式 marker）**：
-     1) 客机 gdb 在 `CEEInfo::findClass` 返回点（`0x83d1bf0`）记录每次 token 与返回 `MethodTable*`，
-        并结合 `findClassInternal`（`0x83e9104`）与 `hello.exe`/`mscorlib.dll` 元数据
-        （`build/hello.exe.ext`、`build/mscorlib.dll.ext`），查清为何对 `0x2000033`/`0x200009b`/
-        `0x200009c` 返回 NULL（mscorlib 加载/系统程序集绑定/强名校验/元数据解析或内核缺页）。
-     2) 内核 kdb 在 `mmap_fault+244`（`0xfe11cad0`，no-vma 分支）和 VMA 分配/删除路径下断，
-        查 `bf8cd000` 用户栈 VMA 为何丢失（对照 `kernel/vm/vm_mmap.c`、`kernel/vm/vm_fault.c`），
-        并确认 `va=0` 是否仅由 `JIT_InitClass(NULL)` 引起；注意 kdb 地址表达式必须带 `0x` 前缀。
-     3) 按定位结果修 CLR/PAL 或内核 VMA，客机内 `TMPDIR=/mnt/tmp /bin/make -j6 -k` 重编受影响对象，
-        `sh /mnt/edg30/relink_rt.sh` 重链并运行 `/mnt/tmp/runtime_wks /mnt/tmp/hello.exe`；
-        主机侧改内核时 `$env:BSD45_JOBS='8'` 跑 `build_kernel.ps1`/`build_iso.ps1`，停 VM 后重打 ISO。
-     4) 验证后再推进 CLR EE 启动：`mscorlib.dll` 加载 → `BindToSystem` → FJIT → `_CorExeMain2` →
-        运行期 PAL/GC 路径（见 P1 与 `#s577`）；改盘前先备份 `build/boot.jlfs`。
+     1) 先在 6 核 SMP 客机复跑 `/mnt/tmp/runtime_wks /mnt/tmp/hello.exe`，确认 12-26 修复后的最新故障点
+        （是 g57-g68 的 JIT 代码/对象堆现场，还是已推进到新的位置）；对照 `TASKDETAILS.md#s579` §C
+        的 g57-g68 地址（`0x4d6b21d0`/`0x4d6b2698`/`0x4d6b27c0`、`0x491857f0`/`0x4d69c148` 等随重链会漂移，
+        需按最新 `runtime_wks` 的 `nm` 重算）与 `g68.cmd` 的 `CallDescrWorker` 三个断点。
+     2) 重点核对 12-26 的 cdecl 批修是否还有遗漏：FJIT helper 调用镜像 ECX/EDX、FCALL 的 `this`/
+        浮点参数回退路径、`JIT_TailCall` 仍禁用、其余 asm stub（`jithelp.s`/`asmhelpers.s`/
+        `stublinkerx86.cpp`）里仍按 fastcall/stdcall 读 ECX/EDX 或 `ret $N` 的 helper；有遗漏按同样方式
+        改成 cdecl 并在客机重编受影响对象。
+     3) 仍要确认 12-24 的两个根因是否彻底消失：`CEEInfo::findClass` 对 `hello.exe`/`mscorlib` token 是否仍返回 NULL
+        （`JIT_InitClass(NULL)`）；内核 `mmap_fault` no-vma（`bf8cd000` 栈 VMA 丢失）用 `kdb` 在
+        `mmap_fault+244`（`0xfe11cad0`，注意 `0x` 前缀）复查是否还复现。
+     4) 修完客机内重编：`sh /mnt/edg30/rebuild_abi_new.sh`（或 `TMPDIR=/mnt/tmp /bin/make -j6 -k -f makefile.clr ...`
+        重编受影响对象后 `sh /mnt/edg30/relink_rt.sh`），再跑 `/mnt/tmp/runtime_wks /mnt/tmp/hello.exe`；
+        改内核时宿主 `$env:BSD45_JOBS='8'` 跑 `build_kernel.ps1`/`build_iso.ps1`，停 VM 后重打 ISO；
+        改盘前备份 `build/boot.jlfs`。
+     5) 验收后继续推进 CLR EE 启动收尾（`mscorlib.dll` 加载 → `BindToSystem` → FJIT → `_CorExeMain2` →
+        运行期 PAL/GC 路径，见 P1），直到 stdout 打印 `Hello from BSD45 C#`、退出码 0。
 2. **P1：剩余缺项（仍未完成）**
    - EE 启动 + 运行期 PAL 缺口：线程/事件/管道（`select`+`fd_poll` 已支撑）、GC 堆
-     （`VirtualAlloc`/`VirtualProtect` → `mmap`/`mprotect`）、`PAL_RegisterLibrary`、文件映射
-     （只读视图已改 `MAP_PRIVATE`，写视图/可执行视图待实测）、信号/异常链路；
-     `port_pal_bsd45.ps1` (13) 旁路 PAL 信号处理只保留内核 fault dump，先让无异常
-     `Console.WriteLine` 跑通。
+     （`VirtualAlloc`/`VirtualProtect` → `mmap`/`mprotect`；`gmallocHeap` 的 `sbrk` 桩已补）、
+     `PAL_RegisterLibrary`、文件映射（只读视图已改 `MAP_PRIVATE`，写视图/可执行视图待实测）、
+     信号/异常链路；`port_pal_bsd45.ps1` (13) 旁路 PAL 信号处理只保留内核 fault dump，
+     先让无异常 `Console.WriteLine` 跑通。
    - `mscorlib.dll`：CLR 已在打开/映射 `mscorlib`（继续确认其来源与版本）；正路用 `csc_wks`
      编 `clr/src/bcl`（811 个 `.cs`，`clr/src/bcl/mscorlib.txt`，引用
      `prebuilt/asmmeta/mscorlib.asmmeta`），可能需跳过/实现强名校验与 `clr/src/ilasm`。
      确认 stdout 在串口日志可见。
    - FJIT 路径验证（`fjit/*.o` 已进 `runtime_wks` 最终链接）；`CLRLoadSystemLibrary`/`GetProcAddress`
      内建 `mscorejt` → `getJit`；host 入口 `run_host.c` 已进最终链接，若需 `clix` 完整路线再补桩。
-3. **回归与收尾**：`test_csc.sh` 不得退化（`H_RC=0`/`O_RC=0`）；把 §六 的 S577 行收成最终验收结论、
-   正文细节进 `TASKDETAILS.md#s577`，`RESUME-TASK.md` 只保留唯一入口 `★ S577`（不再并存
-   “进行中/已完成”两处入口）；清理 DBG/诊断打印（`kern_syscall.c` `DBG PIPEOPEN`/`DBG PIPEWR`、
-   `vfs_pipe.c` `DBG POLLBLK`/`DBG POLLWAKE`、`thread_life.c` `DBG KBLK`、`vm_mmap.c`/`vm_fault.c`、
-   `run_host.c` 等）、同步 `patch_sscli_hdrs.py`（幂等）、备份可用盘、推送 `origin main` + `alloc main`。
-4. **（可选）修 ptrace 返回值歧义**（`#s577` S577-9）：内核读请求失败用 `-(4096+errno)` 编码 +
-   `libc/src/libc_sys.c` 的 `ptrace()` 相应识别 + 重编 `libc.a` 并重链接 gdb。当前 gdb `bt` 可用，
-   此项仅作清理，不阻塞主线。
+3. **P2：把 12-26 手工改的 14 个 SSCLI 源修改并回补丁脚本（幂等）**
+   - 目前 `fjit.cpp`/`fjit.h`/`fjitdef.h`/`fjitcompiler.cpp`/`corinfo.h`/`jitinterface.cpp`/
+     `cgenx86.cpp`/`stublinkerx86.cpp`/`jitinterfacex86.cpp`/`jithelp.s`/`asmhelpers.s`/
+     `virtualcallstubcpu.hpp`/`excep.cpp`/`frames.cpp` 的改动只存在于仓库已跟踪的 SSCLI 文件中，
+     `tools/patch_sscli_hdrs.py`/`prep_guest_asm.py` 等尚未同步；新机器重跑脚本/覆盖解压会丢失，
+     收尾前把改动写进对应脚本。
+4. **回归与收尾**：`test_csc.sh` 不得退化（`H_RC=0`/`O_RC=0`）；`bsd45_dbg_verbose` 默认 0 已关闭主要刷屏，
+   收尾时按需移除残余诊断分支（`vm_mmap.c`/`vm_fault.c`/`kern_*.c` 等处的 `if (bsd45_dbg_verbose)` 块，
+   以及 `run_host.c` 内调试打印）；把 §六 的 S577/S579 行收成最终验收结论、正文细节进
+   `TASKDETAILS.md#s577`，`RESUME-TASK.md` 只保留唯一入口 `★ S577`（不再并存“进行中/已完成”两处入口）；
+   备份可用盘；在本仓库推 `origin main`（`BSD45_temporary.git`；正式主仓再推 `origin` + `alloc`）。
 
 #### C. 关键坑与约束（恢复必读）
 
+- **2026-12-26 新增开关/约定**（详见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)）：
+  - 串口诊断打印由 `bsd45_dbg_verbose`（`kernel/vm/vm_mmap.c`，默认 0）统一控制；调试需看
+    `DBG PIPE*`/`PTSTOP*`/`WAIT4REAP`/`mmap:`/`mmap_fault` 时改成 1 重编内核。
+  - `ptrace(PT_READ_I/D)` 读错误改用 `0x7FF00000|errno` 哨兵（内核 `sys_process.c` + libc `ptrace()`），
+    重编 `libc.a` 后 gdb 可读含 `0xffffffff` 的栈字；改了 libc 仍需重打 ISO/重启 VM（见下条）。
+  - `rootfs_overlay/usr/shared-source-cli-2.0-master/` 80 个已补丁 SSCLI 文件已入库（14 个为 12-26
+    手改，未进补丁脚本）；新机解压 zip 不要覆盖它们（否则
+    `git checkout -- bsd45/rootfs_overlay/usr/shared-source-cli-2.0-master`），再按
+    `patch_sscli_hdrs.py`→`patch_vm_asm.py`→`strip_asm_comments.py`→`prep_guest_asm.py` 幂等重建其余补丁。
+  - 客机重链：常规 `sh /mnt/edg30/relink_rt.sh`；改了 `jitinterface.o`/`vm/i386` 汇编/`stublinkerx86`/
+    FJIT/more 后用 `sh /mnt/edg30/rebuild_abi_new.sh`（脚本内容在 `bsd45/build/rebuild_abi_new.sh`，
+    按实际注入位置执行）；gdb 批处理脚本在 `bsd45/build/g*.cmd`，用 `chk_run_gdb.sh <cmd>` 跑
+    （日志 `/mnt/tmp/<cmd>.out`）。
 - 硬约束：所有客机编译在 BSD45 客机内完成；宿主只做内核/ISO/打盘/JLFS 注入/驱动 VM（VMware）；
   缺依赖/源码先问用户，不自行从网上下载（已有外部源码：桌面 `4.4BSD-Lite2.tar.gz`、
   `shared-source-cli-2.0-master` 等）。
@@ -293,7 +339,8 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
   `parse error at end of input`/`I/O error` 或文件被截断到 65536 B。
 - **串口命令**：`tools/vm_cmd.py --log build/vmNN.log --cmd '...' --marker XXX --timeout 900
   --pace 0.05`（逐字节慢发 + 等显式 marker，串口 RX FIFO 只有 16 B，快发会截断命令）；
-  串口刷屏大量 `DBG PIPEWR`/`DBG POLL*`/`mmap_fault`/`DBG KBLK`，查看时 `grep -a -v` 过滤。
+  串口刷屏大量 `DBG PIPEWR`/`DBG POLL*`/`mmap_fault`/`DBG KBLK` 的情况自 2026-12-26 起默认被
+  `bsd45_dbg_verbose=0` 关闭（需调试时改成 1 重编内核，见上），遇到旧盘/旧内核仍可 `grep -a -v` 过滤。
   开机用 `tools/vm_pipe_run.py --pipe bsd45_vm_serial --log build/vmNN.log --script-file build/vmNN.txt`
   （`!wait 3 / smpon / !wait 8 / smpuser 1 / !wait 1 / !shell / !wait 1 / ...`，后台起）再
   `vmrun -T ws start <vmx> nogui`；收尾 `vmrun -T ws stop <vmx> hard`。
@@ -333,14 +380,16 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
   `gdb/i386b-nat.c` 用 `PT_GETREGS`/`PT_SETREGS`（16 寄存器顺序 `eax ecx edx ebx esp ebp esi edi eip
   eflags cs ss ds es fs gs`）；ptrace 读写是“从精确地址起的 4 字节小端字”（允许非对齐/跨页）；
   `PT_READ_I/D` 返回字本身、`PT_WRITE_I/D` 写整字；普通请求要求 tracee `P_STOPPED` 否则 `-EBUSY`；
-  `PT_CONTINUE` 的 `addr=1` 表示不改 eip；**libc `ptrace()` 把返回值 `[-4095,-1]` 当 `-errno`，
-  读到合法字 `0xffffffff` 会误判 `EPERM`**（见 S577-9，暂未修，遇到 `Cannot access memory` 时注意）。
+  `PT_CONTINUE` 的 `addr=1` 表示不改 eip；libc `ptrace()` 原把返回值 `[-4095,-1]` 当 `-errno`，
+  读到合法字 `0xffffffff` 会误判 `EPERM`（S577-9；**2026-12-26 已在 S579 修复**：内核读失败改
+  `0x7FF00000|errno` 哨兵，libc 对应识别并重编 `libc.a`）。
   宿主侧快速定位可用 `jlfs_get.py` 抽 `/mnt/tmp/runtime_wks` 后 `/c/msys64/mingw32/bin/nm.exe -n`。
 - **libc/工具链**：`build_bsdtools_guest.ps1` 的 libc 子集含 `wait.c`/`waitpid.c`（133 成员）；
   ucrt64 `ar` 吃 130+ 绝对路径会 0xC0000409 崩溃，已改为 `Push-Location $elfobj` 后传相对成员名。
 - **仓库边界**：外部源码（SSCLI/4.4BSD-Lite2/reno-src）不入库，由用户下次提供；我方所有脚本/
-  补丁/内核/libc/gdb/lex/make 改动与配置产物必须入库并推 `origin main` + `alloc main`（身份
-  `deepseekv4flash`）。
+  补丁/内核/libc/gdb/lex/make 改动与配置产物必须入库（身份 `deepseekv4flash`）。正式主仓按 §四
+  推 `origin main` + `alloc main`；本工作副本 `origin` 是 `BSD45_temporary.git`，只推该仓库
+  （用户 2026-12-26 明确“只上传到 git@github.com:moccuishle/BSD45_temporary.git”）。
 
 #### D. 收尾约束（用户 2026-12-20 明确要求）
 

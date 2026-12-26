@@ -13,7 +13,7 @@
 
 ## 目录
 
-- **近期任务（2026-12-15 ~ 2026-12-24）**：[S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
+- **近期任务（2026-12-15 ~ 2026-12-26）**：[S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
 - **2026-12-11 ~ 2026-12-15**：[S573](#s573) · [S572](#s572) · [S567](#s567) · [S566](#s566) · [S565](#s565) · [S564](#s564) · [S563](#s563) · [S562](#s562) · [S561](#s561) · [S556](#s556) · [S557](#s557)
 - **工具链 / 客户机自举（2026-12-11）**：[S554](#s554) · [S553](#s553) · [S552](#s552) · [S551](#s551) · [S550](#s550) · [S549](#s549) · [S548](#s548)
 - **历史快照**：[一、当前状态（S506 ~ S547 提交流水）](#status) · [二、下一步（S554 暂停点）](#next-steps)
@@ -22,7 +22,54 @@
 
 ---
 
-# 第一部分：近期任务详情（2026-12-11 ~ 2026-12-24）
+# 第一部分：近期任务详情（2026-12-11 ~ 2026-12-26）
+
+## S579
+
+**S579（已完成）：S577 续做（2026-12-26 备份点）——内核调试降噪、`ptrace` 读错误哨兵、GC `gmallocHeap` sbrk、FJIT/CLR cdecl ABI 批修与客机 gdb `g1..g68` 定位（2026-12-26）**
+
+> 单行索引见 [`RESUME-TASK.md`](RESUME-TASK.md) §六 S579 行；唯一未完成任务仍是文末 `★ S577`。
+> 本小节记录 2026-12-26 02:53 ~ 07:00 五个小时级备份提交（`cc9b084b`/`19046b0f`/`122b9ea4`/`54e79858`/`4a242281`，共同祖先 `aa97c22`）里已落地的改动。`hello.exe` 仍未打印 `Hello from BSD45 C#`，任务继续在 ★ S577。
+
+### A. 内核 / libc / 桩改动（02:53 ~ 03:53 备份）
+
+- 串口诊断打印统一开关：`kernel/vm/vm_mmap.c` 定义全局 `int bsd45_dbg_verbose = 0;`；`vfs_pipe.c`（`DBG POLLWAKE`/`DBG POLLBLK`）、`kern_syscall.c`（`DBG PIPEWR`/`DBG PIPEOPEN`）、`kern_sig.c`（`PTSTOP`/`PTSTOP2`）、`thread_life.c`（`DBG KBLK`）、`vm_fault.c`（`mmap_fault: no vma` 与 `fault dump`）、`vm_mmap.c`（`mmap:` 各分支）、`sys_process.c`（`PTRACE ...`）、`kern_exit.c`（`WAIT4REAP`，03:53 备份补上）的 `printf` 全部包进 `if (bsd45_dbg_verbose)`。默认不再刷串口；需要时把 `vm_mmap.c` 中该变量改 1 重编内核。
+- S577-9 `ptrace` 返回值歧义修复（原“可选清理”，本轮完成）：`kernel/sys/sys_process.c` 的 `PT_READ_I/PT_READ_D` 成功仍返回 32 位数据字，失败改为 `0x7FF00000 | errno` 哨兵；`libc/src/libc_sys.c` 的 `ptrace()` 改为 `unsigned r`，命中 `0x7FF00000..0x7FF00FFF` 时置 `errno = r & 0xFFF` 返回 `-1`，其余原样返回；重编 `rootfs_overlay/usr/lib/libc.a`（219,672 → 217,328 B）与 `libgcc.a`。
+- GC 堆 `gmallocHeap::wsbrk/gcleanup` 实现（`rootfs_overlay/usr/edg30/stubs/extra_stubs.c`）：`gmheap.cpp` 只在 WIN32 下实现这两个符号，BSD45 下 GC dlmalloc 的 `MORECORE` 无定义；新增 `gm_brk()`：每个命名空间（`gmallocHeap` 与 `WKS::gmallocHeap`）首次调用 `mmap` 一块 32 MiB 私有匿名区，`size>0` 连续分配、`size<0` 回退、`size==0` 返回当前 brk；导出 `wsbrk__11gmallocHeapFl`/`gcleanup__11gmallocHeapFv`/`wsbrk__Q2_3WKS11gmallocHeapFl`/`gcleanup__Q2_3WKS11gmallocHeapFv`（客机 gcc 对 C 名自动加前导下划线，故源码写不带下划线的 mangled 名）。
+- `tools/sscli_build/extra-sscli-fresh.txt` 增加 `/sscli/env/bin=rootfs_overlay/usr/shared-source-cli-2.0-master/env/bin`。
+
+### B. SSCLI 源码批修（80 个 overlay 源文件入库；其中 14 个为相对基线脚本的新改动）
+
+2026-12-26 05:00 备份把 `rootfs_overlay/usr/shared-source-cli-2.0-master/` 下 80 个已补丁的 SSCLI 源文件纳入 git（该目录仍在 `.gitignore` 中，文件以已跟踪状态保存）。以桌面原始 `shared-source-cli-2.0-master.zip` 为基线、叠加 `work` 版 `tools/patch_sscli_hdrs.py` → `patch_vm_asm.py` → `strip_asm_comments.py` → `prep_guest_asm.py` 后逐文件比对：66 个一致，14 个是本轮新增修改：
+
+1. FJIT 调用 cdecl C++ FCALL 适配（`clr/src/inc/corinfo.h`、`clr/src/vm/jitinterface.cpp`、`clr/src/fjit/fjit.h`、`fjit.cpp`、`fjitdef.h`）：
+   - `corinfo.h` 新增 `CORINFO_FLG_BSD45_CDECL = 0x00001000`；`jitinterface.cpp` 对 `callee->IsFCall()` 的 `getMethodAttribs` 结果置该标志。
+   - `fjitdef.h`：`NUMBER_ARGUMENT_REGISTERS` 由 2 改 0（EDG/客机 gcc 2.3.3 不能生成 `__fastcall`，helper 参数全走 cdecl 栈）；`emit_tos_fixedsize_arg` 在 0 寄存器模式下 `deregisterTOS`；helper 调用发射前把栈上前两个参数镜像到 ECX/EDX（兼容仍从 ECX/EDX 读参的 asm/JIT_TrialAlloc helper），并无条件 `add esp` 清栈。
+   - `fjit.h`/`fjit.cpp`：新增 `ForceCdeclCall`；`buildCall` 在该模式下把全部参数（含 `this`）放栈上（`curGPReg/curFPReg` 置 MAX，`this` 不 enregister，隐藏返回缓冲参数不占寄存器）；IL 逆序参数就地翻转为 cdecl 顺序（`CALL_THIS_LAST` 保留槽 0）；仅当全部参数都是 4 字节且无 R4 等不兼容类型时启用，否则回退；`CALL`/`CALLVIRT`/`CALLI`/`NEWOBJ` 等路径设置并复位 `ForceCdeclCall`，cdecl 时无条件 `emit_drop` 清栈；禁用 `thisTailCallAllowed`（`JIT_TailCall` 汇编仍是 Windows fastcall，待适配）。
+2. cgenx86 / stublinkerx86 / jithelp / asmhelpers：
+   - `clr/src/vm/i386/cgenx86.cpp`：PreStub 调 `PreStubWorker` 改为 cdecl（`X86EmitCall(...,0)` + `X86EmitAddEsp(sizeof(void*))`）。
+   - `clr/src/vm/i386/stublinkerx86.cpp`：`EmitCall` 的 `Pop(iArgBytes)` 改为在 `iArgBytes>0` 时 `X86EmitAddEsp(iArgBytes)`；`JIT_InternalThrowFromHelper` 调用由 `mov ecx, enum` 改为 `push enum` + `call` + `add esp,4`。
+   - `clr/src/vm/i386/jithelp.s`：`JIT_CheckedWriteBarrier`/`JIT_WriteBarrier` 从 `[esp+4]/[esp+8]` 取 `ecx/edx`；`JIT_MonEnterWorker`/`JIT_MonExitWorker`/`JIT_MonEnterStatic`/`JIT_MonExitStatic` 从 `[esp+4]` 取 `ecx` 后跳主体标签（`MonExitFramedLockHelper` 也改跳 `LMonExitWorkerBody`）。
+   - `clr/src/vm/i386/asmhelpers.s`（07:00）：补 `ResolveWorkerAsmStub`（按 cdecl 压参数调 `VirtualCallStubManager::ResolveWorkerStatic` 后恢复寄存器并 `jmp *%eax`）与 `BackPatchWorkerAsmStub`（调 `BackPatchWorkerStatic` 后 cdecl `ret`），并同步 `clr/src/vm/i386/virtualcallstubcpu.hpp` 删除这两个函数原来 `_ASSERTE(!"NYI")` 的重复定义；`CallDescrWorkerInternal` 等 4 处 `ret $N` 改 `ret`。
+   - `clr/src/fjit/fjitcompiler.cpp`：`StackEncoder::~StackEncoder` 对 `last_stack` 以 `unsigned char*` `delete[]`，避免 EDG 运行库 `__vec_delete` abort。
+3. 快速分配器 / 字符串分配（06:00 备份，`clr/src/vm/i386/jitinterfacex86.cpp`）：
+   - `fastObjectArrayAllocator`/`fastPrimitiveArrayAllocator` 的 `NO_FRAME` 分支：cdecl 调用的前两个参数在 `[esp+4]/[esp+8]`，生成 `mov ecx,[esp+4]; mov edx,[esp+8]` 供后续代码使用。
+   - `fastStringAllocator`：字符数从 `[esp+4]` 读（原来只认 ECX），`mov eax,[esp+4]; push eax`。
+4. 异常与栈帧（07:00 备份）：
+   - `clr/src/vm/excep.cpp`：`TypeInitializationException` 构造移到 `else` 分支并去掉 `goto ErrExit`/`ErrExit` 标签，内层异常为空时直接创建异常对象并调用构造函数。
+   - `clr/src/vm/frames.cpp`：`Frame::SafeGetGSCookiePtr` 在 vtable 精确查表失败时，若 vptr 落在 `&etext..&edata` 数据段且 `vptr+0x6c`（`GetOffsOfGSCookie` 槽）指向 text 段，则接受——EDG 对头文件内定义的 Frame 子类给每个 TU 生成一份局部 vtable，跨 TU 构造的 Frame vptr 与 `s_frameVTables` 中登记的不同。
+
+（以上 14 个文件的改动目前只在仓库已入库的 SSCLI 文件中，尚未并回 `tools/patch_sscli_hdrs.py`/`prep_guest_asm.py` 等脚本；见 ★ S577 C 注意事项。）
+
+### C. 新增脚本与调试记录（`bsd45/build/`，05:00 ~ 07:00 备份入库）
+
+- 客机 gdb 脚本 `g1.cmd` ~ `g68.cmd`（编号无 g43/g56；`g28.cmd` 多次改写）及弃用的 `g*_check.cmd` 别名；`vm1..vm26`/`vm_up*`/`vm_run_g*`/`vm_boot*` 是串口下发脚本。gdb 主线：g1-g4 追 `findClass`/`findClassInternal` 返回 NULL；g5-g24 `__abort_execution`/崩溃回溯；g25-g28 跟踪 `M_SYSDOM→M_CDW`（`trace_g25.txt` 共 18 行，`trace_g26.txt` 仅 1 行）；g29-g32 全链路断点 `SYSDOM_MAIN/INITDOM/RUNMAIN/EXECEXE/CRCI/DRCI/JIT`；g33-g37 `MonitorEnter`/`AwareLock`；g38-g42 重链后地址漂移复测、`SafeGetGSCookiePtr` 与 hash 插入；g44 地址复测；g45-g55 `RaiseException`/EH unwind（`Try/Set` 记录）；g57-g68 JIT 代码/对象/MethodTable/堆单元转储。最后一份 `g68.cmd` 在 `CallDescrWorker` 三个入口 `0x0881df5e`/`0x0881df91`/`0x0881dfac` 下断点观察寄存器与栈。
+- 构建/重链脚本：`bsd45/build/link_cee.sh`（`gen_link_cee.py` 生成的 CLR 静态链接脚本副本）、`guest_link_cee.sh`、`link_csc.sh`、`rebuild_abi_new.sh`（删并重编 `jitinterface.o`/`vm/i386` 汇编与 stub、FJIT、more，同步 `wave2/asm/asmhelpers.o`，调 `link_cee.sh` 重建 `cee_partial.o`，重编 `extra_stubs.o`/`run_host.o`/`rt_ctors.o`，最终链 `/mnt/tmp/runtime_wks`）、`abi_dir/rebuild_abi.sh`、`rebuild_guest_check.sh`、`_chk_run_w99.sh`、`chk_run_gdb.sh`、`run_gdb_console_check.sh`、`run_gdb_int_check.sh`、`fc_disasm.txt`（宿主反汇编 `runtime_wks_fresh.bin` 的 `CEEInfo::findClass`）、`check_gmheap.txt`（仅 `x`）。
+- 这些都是只读断点/转储脚本，没有成功运行 `Hello from BSD45 C#` 的记录；完整 gdb `.out` 日志未随仓库入库。
+
+### D. 验收状态
+
+未完成：`hello.exe` 未打印 `Hello from BSD45 C#`，2026-12-26 07:00 停在上述 g68 现场。未做回归、未做最终清理（`bsd45_dbg_verbose` 已把主要刷屏降为 0，但诊断分支仍在代码里）、未更新文档（本小节为事后补写）。后续见 [`RESUME-TASK.md`](RESUME-TASK.md) 文末 `★ S577`。
 
 ## S578
 
@@ -76,6 +123,7 @@
 
 > 恢复入口（完整现场、未完成清单、坑与约束）仍在 [`RESUME-TASK.md`](RESUME-TASK.md) 文末 `★ S577`；
 > 本小节记录本阶段**已完成（含 WIP）**的 S577-1..19 正文（S577-1..6 为 2026-12-20 ~ 21 提交；S577-7..11 为 2026-12-21 续做，代码提交 `fe687f2a`；S577-12..17 为 2026-12-23 续做，代码提交 `86e75230`；S577-18 为 2026-12-23 续做，代码提交 `e92e6c56`；S577-19 为 2026-12-24 用客机 gdb + 内核 kdb 的调试定位，任务仍进行中）。
+> 2026-12-26 续做（02:53 ~ 07:00 五个小时级备份提交）的已完成改动与调试记录单独归档为 [S579](#s579)；本小节 S577-1..19 原文保持不变，其中 S577-9 提及的 `ptrace` 返回值歧义已在 S579 修复。
 
 ### 已完成（S577-1..11，2026-12-20 ~ 2026-12-21）
 
@@ -87,7 +135,7 @@
 - S577-6：定位 CLR 崩溃根因为 i386 GAS 汇编与 EDG/客机 gcc 的调用约定 ABI 不匹配：`pal_mstypes.h` 中 `__stdcall`/`__fastcall`/`__cdecl` 均为空（EDG + 客机 gcc 2.3.3 无 stdcall 属性），C/C++ 调用方全部按 cdecl 调用并由调用者清栈；原 `asmhelpers.s`/`gmsasm.s` 的互锁及辅助函数按 stdcall 用 `ret $N` 由被调者清栈，导致每次 C→asm 调用重复弹栈、ESP 失衡（`FastInterlockIncrement`/`Decrement` 位于 `HndCreateHandle`/`AppDomain::Init` 路径），反向 asm stub 调用 C++ `__stdcall` helper 时又依赖被调者清栈。更新 `tools/prep_guest_asm.py`：预展开后 `CDECL_FUNCS` 将 `asmhelpers.s` 中 25 个 C 可调用 helper（`OrMaskUP`/`AndMaskUP`/`ExchangeUP`/`ExchangeAddUP`/`CompareExchangeUP`/`IncrementUP`/`DecrementUP`、`OrMaskMP`/`AndMaskMP`/`ExchangeMP`/`ExchangeLongMP8b`/`CompareExchangeMP`/`CompareExchangeLongMP8b`/`ExchangeAddMP`/`ExchangeAddLongMP8b`/`IncrementMP`/`IncrementLongMP8b`/`DecrementMP`/`DecrementLongMP8b`、`GetSpecificCpuFeaturesAsm`/`HelperMethodFrameRestoreState`/`setFPReturn`/`getFPReturn`/`CallDescrWorker`/`CallDescrWorkerInternal`）和 `gmsasm.s` 的 `LazyMachStateCaptureState` 的 `ret $N` 改为 `ret`；`CALL_CLEANUPS` 在 `StubRareEnableWorker`（+4）、`StubRareDisableHRWorker`/`StubRareDisableTHROWWorker`/`StubRareDisableRETURNWorker`（+8）、`TlsGetValue`（+4）、`UMThunkStubRareDisableWorker`（+12）调用点后补 `add $N,%esp`，并做幂等去重避免重复运行插入重复清栈行。宿主机 SSCLI 树中的 `asmhelpers.s`/`jithelp.s`/`gmsasm.s` 已按 `patch_vm_asm.py` → `prep_guest_asm.py` 生成无宏预展开版（共享源码树不入库；新机需按此顺序重建后再注入盘）；当前后台全量重建已到 `RB_MORE`，盘上 `/sscli/clr/src/vm/i386/*.s` 仍是旧宏版，待重建结束停 VM 后备份盘、注入这三份 `.s` 并重编汇编对象/重链（`33399095`，2026-12-21）
 - S577-7：客机内重建链路验证（`fe687f2a`，2026-12-21）：`build_kernel.ps1` 产出 `build/bsd45.elf`，`build_iso.ps1` 产出 `out/BSD45-ELF-x86.iso`；新增 `tools/jlfs_get.py`（从 JLFS 读取已有文件，供盘上产物取回/校验，与 `jlfs_put.py`/`jlfs_addtree.py` 配套）；新增 `rootfs_overlay/usr/edg30/relink_rt.sh`（客机内重编 `extra_stubs.o`/`run_host.o` → `sh /mnt/edg30/link_cee.sh` 重建 `/mnt/tmp/cee_partial.o` → 带 `fjit/*.o` 的最终链接 `/mnt/tmp/runtime_wks` → 运行 `hello.exe`），客机内实测 `STUB_CC_RC=0`、`HOST_CC_RC=0`、`HOST_LINK_RC=0`。`link_cee.sh` 末尾 `gcc ... -o /mnt/tmp/cee_wks` 因 `Undefined symbol _getJit referenced from text segment` 返回 rc=1 属预期：`cee_partial.o` 已在 STAGE2 更新，`cee_wks` 不使用，最终 `runtime_wks` 链接带入 `fjit` 的 5 个对象后 `_getJit` 解析成功。
 - S577-8：定位并修复 `hello.exe` 挂起——多线程进程 poll/select 等待者唤不醒（`fe687f2a`，2026-12-21）：现象 `runtime_wks /mnt/tmp/hello.exe` 停在 `DBG POLLBLK tid=5 pidx=0 rw=1`、`tid=1080 pidx=1 rw=1` 且无 `DBG POLLWAKE`。经内核在 `pipe_poll` 阻塞点转储用户栈并用 `build/runtime_wks_now.nm` 解析符号：主线程栈 `_CorExeMain2 → EEStartupHelper → ExecuteDLL → GCHeap::Initialize → GCHeap::FinalizerThreadCreate → Thread::CreateNewThread → CreateNewOSThread → CreateInternalThread → WaitForSingleObject → WFMO_WaitForMultipleObjectsEx → SleepEx → poll → select`；新建线程栈 `pthread_tramp → THREADEntry → SuspendThread（自挂起分支：`bCreateSuspended` 为真时先 `SetEvent(hBlockCreateThreadEvent)` 通知创建者，再 poll 等待 ResumeThread 的管道字节）→ poll → select`。根因：BSD45 真正的调度 TCB 是线程（`struct kthread`），`kthread_block_tcb()` 对多线程进程只把当前 TCB 置 `KT_BLOCK`、进程 `uk_state` 保持 `P_RUN`（只有单线程进程才置 `P_BLOCKED`）；而 `pipe_wake_pollers_locked()` 只按 `uk_state == P_BLOCKED` 的进程扫描并用进程共享字段 `uk_pipeidx/uk_piperw` 匹配，故永远找不到多线程进程里的 poll 等待者；且主线程与辅助线程共用 `uk_pipeidx/uk_piperw` 会互相覆盖，`cur->uk_regs` 也会把辅助线程的上下文写进主线程寄存器块。修复：`kernel/fs/vfs_pipe.c` 新增 `pipe_tcb_regs(t)`（主线程取 `proc->uk_regs`，其余取 `t->t_regs`）；`pipe_poll` 阻塞路径把恢复上下文存到当前 TCB 的 regs、等待键存到 `t_pipeidx`/`t_piperw`（3 等可读、4 等可写）；`pipe_wake_pollers_locked` 遍历 `kthreads[]` 按 TCB 匹配并只唤醒对应线程（`t_sleep_ticks++`、`sched_on_wake`、`sched_runnable`、清 `t_wchan`、`smp_resched_cpu`，必要时把 `P_BLOCKED` 恢复为 `P_RUN`），不再调用会唤醒整进程所有阻塞线程的 `proc_wake()`。验证日志 `build/vm239_tcbwake.log`：`DBG PIPEWR tid=1080 fd=3 pidx=0 → DBG POLLWAKE pidx=0 tid=5`、`DBG PIPEWR tid=5 fd=9 pidx=1 → DBG POLLWAKE pidx=1 tid=1080`、`DBG PIPEWR tid=1081 fd=3 pidx=0 → DBG POLLWAKE pidx=0 tid=5`、`DBG PIPEWR tid=5 fd=10 pidx=2 → DBG POLLWAKE pidx=2 tid=1081`；线程创建、自挂起与 ResumeThread 恢复均通过，主线程继续推进到 CLR PE 映像加载。
-- S577-9：客机 gdb 现状与 ptrace 返回值歧义（未修，2026-12-21）：`/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/gdb_fresh2.cmd` 在客机能启动、`file /mnt/tmp/runtime_wks`、`break *0x87cd0f8` 下断、`run` 命中 `select` 并读寄存器；但 `bt` 读栈内存报 `Error accessing memory address 0xb11fffa8: Operation not permitted` 并退出。根因：`libc/src/libc_sys.c` 的 `ptrace()` 包装把返回值在 `[-4095,-1]` 一律当作 `-errno` 返回 `-1`；而 `PT_READ_I/D` 成功时返回 4 字节数据字本身，栈上的合法字 `0xffffffff` 被误判成 `errno=EPERM`，gdb 的 `child_xfer_memory` 见 errno 非 0 即判读失败。修法（未实施）：内核 `ptrace_call` 对读请求失败改用 `-(4096+errno)` 编码，libc `ptrace()` 改为 `r <= -4096` 时置 `errno = -r - 4096` 并返回 `-1`、其余（含 `-1..-4095` 数据字）原样返回；需重编 `libc.a` 并重链接 gdb（`gdb/Makefile` 的 `gdb` 目标，最终链 `libc.a`）。现阶段绕过：内核在阻塞/故障点转储用户栈（本次用完已删除大段栈转储打印），或 gdb 断点命令只读寄存器不 `bt`。
+- S577-9：客机 gdb 现状与 ptrace 返回值歧义（未修，2026-12-21）：`/mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/gdb_fresh2.cmd` 在客机能启动、`file /mnt/tmp/runtime_wks`、`break *0x87cd0f8` 下断、`run` 命中 `select` 并读寄存器；但 `bt` 读栈内存报 `Error accessing memory address 0xb11fffa8: Operation not permitted` 并退出。根因：`libc/src/libc_sys.c` 的 `ptrace()` 包装把返回值在 `[-4095,-1]` 一律当作 `-errno` 返回 `-1`；而 `PT_READ_I/D` 成功时返回 4 字节数据字本身，栈上的合法字 `0xffffffff` 被误判成 `errno=EPERM`，gdb 的 `child_xfer_memory` 见 errno 非 0 即判读失败。修法（未实施）：内核 `ptrace_call` 对读请求失败改用 `-(4096+errno)` 编码，libc `ptrace()` 改为 `r <= -4096` 时置 `errno = -r - 4096` 并返回 `-1`、其余（含 `-1..-4095` 数据字）原样返回；需重编 `libc.a` 并重链接 gdb（`gdb/Makefile` 的 `gdb` 目标，最终链 `libc.a`）。现阶段绕过：内核在阻塞/故障点转储用户栈（本次用完已删除大段栈转储打印），或 gdb 断点命令只读寄存器不 `bt`。（2026-12-26 已在 [S579](#s579) 修复并重编 `libc.a`。）
 - S577-10：当时崩溃现场（2026-12-21 暂停点；根因与修复见 S577-12）：`build/vm239_tcbwake.log` 末尾 `user fault: pid 5 tid 5 sig 11 pc 884abd4 va 4b47dffc`；`pc = _memcpy+0xcc`，调用链 `_memcpy ← _LayoutILOnly__9PEDecoderCFPvi+0x82 ← ___ct__20ConvertedImageLayoutFP13PEImageLayout+0x718/0x766`（`clr/src/vm/peimagelayout.cpp:138-174`：`WszCreateFileMapping(INVALID_HANDLE_VALUE, ..., source->GetVirtualSize())` → `CLRMapViewOfFile` 得视图 `0x4b0c0000`，日志 `mmap: fixed anon start=4b0c0000 len=11000 prot=3`、VMA `4b0c0000+11000` → `source->LayoutILOnly(m_FileView, TRUE)` → `Init(m_FileView)`）。`fault dump va 4b47dffc: PTE 00000 not present`；用户栈上有 `4b0d1178`/`4b0d11f0`（刚越过视图末尾 `4b0d1000`）与 `4b53b000`/`4b53d000`（疑似源 PE 视图）；`4b47dffc = 4b0c0000 + 0x3bdffc`。待查方向：`PEDecoder::LayoutILOnly`（`clr/src/utilcode/pedecoder.cpp:1531`）按 section 的 `VirtualAddress`/`SizeOfRawData` 做 `memcpy(dest+rva, src+ptr, size)` 时目标或源越界，可能是 PE 头解析值异常（`GetVirtualSize()` 与 `SizeOfImage`/section 表不一致）、`memcpy` 入参/长度，或 `mmap` 固定匿名 VMA 的边界/commit 语义、先前线程或堆写坏 PE 数据；建议在客机内用 gdb 断 `_LayoutILOnly__9PEDecoderCFPvi`/`_memcpy` 入口打印寄存器与 PE 头（或用内核 `vm_fault` 打印出错地址附近 VMA/参数）定位。
 - S577-11：现场与坑（2026-12-21）：`tools/jlfs_get.py` 用法 `MSYS2_ARG_CONV_EXCL='*' python tools/jlfs_get.py build/boot.jlfs /mnt/tmp/runtime_wks build/runtime_wks_now.bin`，配 `/c/msys64/mingw32/bin/nm.exe -n` 生成符号表；每次起 VM 前删 `build/*.lck` 与 `build/vmware/bsd45/*.lck`，停 VM 用 `vmrun -T ws stop <vmx> hard`；本轮未改盘，`build/boot.jlfs` 仍是含新版 `extra_stubs.o`/`run_host.o`/`runtime_wks` 的工作盘（`build/runtime_wks_now.bin` 为盘上 `/mnt/tmp/runtime_wks` 的提取副本，`build/runtime_wks_now.nm` 为对应符号表）；内核/客机诊断打印尚未清理（`kern_syscall.c` 的 `DBG PIPEOPEN`/`DBG PIPEWR`、`vfs_pipe.c` 的 `DBG POLLBLK`/`DBG POLLWAKE`、`thread_life.c` 的 `DBG KBLK`、`vm_mmap.c`/`vm_fault.c` 的 `mmap:`/`fault dump` 等），留待最终收尾。
 
