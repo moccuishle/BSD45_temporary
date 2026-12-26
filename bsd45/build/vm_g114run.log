@@ -1,0 +1,72 @@
+
+bsd45> shell
+exec /sbin/init: via vnode (10508 bytes)
+exec /sbin/init: entry 8048000 pd 91e000
+init: starting /bin/sh
+# /bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/tmp
+# PAL_DISABLE_ASSERTS=1 /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g81.cmd
+(no debugging symbols found)...HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+Program received signal 11, SIGSEGV
+0x4db30db2 in __TID_21CSimpleFusionBindSink (0x49180558, 0x00000000, 0x00000000, 0x00000000)
+CRASH_114
+eax            0x00000000	0
+ecx            0x00000000	0
+edx            0x00000004	4
+ebx            0x00000000	0
+esp            0xbfbfdc48	0xbfbfdc48
+ebp            0xbfbfdcc4	0xbfbfdcc4
+esi            0x00000000	0
+edi            0xbfbfdebc	-1077944644
+eip            0x4db30db2	0x4db30db2
+ps             0x00010286	66182
+cs             0x0000001f	31
+ss             0x00000027	39
+ds             0x00000027	39
+es             0x00000027	39
+fs             0x00000000	0
+gs             0x00000000	0
+#0  0x4db30db2 in __TID_21CSimpleFusionBindSink (0x49180558, 0x00000000, 0x00000000, 0x00000000)
+#1  0x0 in ?? (0x49180558, 0x00000000, 0x00000000, 0x00000000)
+#2  0x4db30d0f in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000001, 0x00000000)
+#3  0x4da6b020 in __TID_21CSimpleFusionBindSink (0x00000001, 0x00000001, 0x4918dab0, 0x49180558)
+#4  0x4da6ab85 in __TID_21CSimpleFusionBindSink (0x00000001, 0x00000001, 0x49181434, 0x49180558)
+#5  0x4d9bbea2 in __TID_21CSimpleFusionBindSink (0x49181434, 0x4917fa7c, 0x49180558, 0x00000000)
+#6  0x4d9b737a in __TID_21CSimpleFusionBindSink (0xbfbfdfb4, 0x08189abc, 0xbfbfe004, 0x00000000)
+#7  0x881dc30 in CallDescrWorker (0xbfbfe004, 0x00000000, 0xbfbfdfd4, 0x00000000)
+#8  0x8189abc in CallDescrWorkerWithHandler (0xbfbfe004, 0x00000000, 0xbfbfdfd4, 0x00000000)
+#9  0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d968ae8, 0x4d96b048, 0xbfbfe4d4, 0xbfbfe21c)
+#10 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d968ae8, 0x4d96b048, 0xbfbfe4d4, 0xbfbfe21c)
+#11 0x84efaea in ExecuteCodeWithGuaranteedCleanupHelper (0xbfbfe790, 0x00000000, 0x00000000, 0xbfbfe860)
+#12 0x84fa5ae in ExecuteCodeWithGuaranteedCleanup__20ReflectionInvocationSFP6ObjectN21 (0x4917fc5c, 0x4917fc7c, 0x4917fc44, 0x00000001)
+#13 0x4d9b6d3b in __TID_21CSimpleFusionBindSink (0x00000000, 0x00000000, 0x00000000, 0x00000000)
+#14 0x4d9b61c9 in __TID_21CSimpleFusionBindSink (0xbfbfe958, 0x08189abc, 0xbfbfe9a8, 0x00000000)
+#15 0x881dc30 in CallDescrWorker (0xbfbfe9a8, 0x00000000, 0xbfbfe978, 0x00000000)
+#16 0x8189abc in CallDescrWorkerWithHandler (0xbfbfe9a8, 0x00000000, 0xbfbfe978, 0x00000000)
+#17 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d967748, 0x4d9679b4, 0xbfbfef08, 0xbfbfeca4)
+#18 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d967748, 0x4d9679b4, 0xbfbfef08, 0xbfbfeca4)
+#19 0x8334fb8 in EHRangeTree::isAtStartOfCatch (0xbfbfef00, 0xbfbfeca4, 0xbfbfecb0, 0x0867adac)
+#20 0x8323289 in GetResourceStringFromManaged (0x4917fa7c, 0x00000000, 0x00000000, 0x08880700)
+#21 0x832390b in GetResourceFromDefault (0x4917fa7c, 0x00000000, 0x00000000, 0x00000000)
+#22 0x4d9b60fc in __TID_21CSimpleFusionBindSink (0x4917fa34, 0x00000000, 0x00000000, 0x4917fa34)
+#23 0x4d9b6097 in __TID_21CSimpleFusionBindSink (0xbfbff348, 0x08189abc, 0xbfbff398, 0x00000000)
+#24 0x881dc30 in CallDescrWorker (0xbfbff398, 0x00000000, 0xbfbff368, 0x00000000)
+#25 0x8189abc in CallDescrWorkerWithHandler (0xbfbff398, 0x00000000, 0xbfbff368, 0x00000000)
+#26 0x841d43b in CallDescr__10MethodDescFPCUcP7MetaSigPCULiT4 (0x4d967548, 0x4d967654, 0xbfbff5c0, 0xbfbff5a4)
+#27 0x841c9e8 in CallTargetWorker__10MethodDescFPCUcP7MetaSigPCULi (0x4d967548, 0x4d967654, 0xbfbff5c0, 0xbfbff5a4)
+#28 0x84d17fa in CallDefaultConstructor (0x4917fa34, 0xbfbffccc, 0x8007054f, 0xbfbff99c)
+#29 0x81b0137 in EEException::CreateThrowable (0xbfbff99c, 0xbfbffbac, 0x0867adac, 0xbfbff81c)
+#30 0x81af5c1 in GetThrowableFromException__12CLRExceptionSFP9Exception (0x0900b220, 0x0901c480, 0x00000000, 0x09016c00)
+#31 0x8329d3a in UnwindAndContinueRethrowHelperAfterCatch (0xffffffff, 0x0900b220, 0x08078028, 0x00000012)
+#32 0x81813b5 in _CorExeMain2 (0x00000000, 0x00000000, 0x08955214, 0x00000000)
+#33 0x88a862a in main (0x00000002, 0xbfbfff98, 0xbfbfffa4, 0x00000002)
+#34 0x8048125 in start (0x088b749b, 0x00000004, 0xbfbfff80, 0x088a862a)
+#35 0x8078028 in PeekSDArrayElementProps__9SigParserCFP9SigParserPUi (0x0875ff50, 0x6fe8006a, 0x83ffffd1, 0xe85004c4)
+#36 0xc458de5 in __TID_21CSimpleFusionBindSink (Cannot access memory at address 0x8955c3d1.
+# 

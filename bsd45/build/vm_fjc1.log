@@ -1,0 +1,7 @@
+
+> shell
+> cd /mnt/edg30
+> /bin/rm -f /mnt/tmp/fjit/fjit/fjitcompiler.o
+> TMPDIR=/mnt/tmp /bin/make -f makefile.fjit /mnt/tmp/fjit/fjit/fjitcompiler.o
+> echo FJC_$(echo DONE)
+> 

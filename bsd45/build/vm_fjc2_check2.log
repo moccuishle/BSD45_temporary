@@ -1,0 +1,6 @@
+ls -l /mnt/tmp/fjit/fjit/fjitcompiler.o
+ls: -l: No such file or directory
+/mnt/tmp/fjit/fjit/fjitcompiler.o
+# echo CHK_$(echo OK)
+CHK_OK
+# 

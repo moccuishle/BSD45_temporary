@@ -1,0 +1,3 @@
+ls -l /mnt/tmp/fjit/fjit/fjitcompiler.o
+> echo FJC_$(echo DONE)
+> 

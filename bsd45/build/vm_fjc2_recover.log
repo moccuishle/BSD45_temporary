@@ -1,0 +1,5 @@
+)
+FJC_ls -l /mnt/tmp/fjit/fjit/fjitcompiler.o FJC_DONE
+# echo RECOVER_$(echo OK)
+RECOVER_OK
+# 

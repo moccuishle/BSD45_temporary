@@ -2731,6 +2731,15 @@ unsigned FJit::buildCall(CORINFO_SIG_INFO* sigInfo,
                          slo++; shi--;
                      }
                  }
+                 /* BSD45: FJIT 以 cdecl 调用 FCALL 时，仍按托管 ABI 把前两个
+                    参数镜像到 ECX/EDX；FCALL 外围的 remoting 拦截桩会检查
+                    ECX 中的 this（例如 Object.MemberwiseClone/GetType）。 */
+                 x86_mov_reg(x86DirTo, x86Big,
+                     x86_mod_base_scale_disp(X86_ECX, X86_ESP, X86_NO_IDX_REG, 0, 0));
+                 if (argCount >= 2) {
+                     x86_mov_reg(x86DirTo, x86Big,
+                         x86_mod_base_scale_disp(X86_EDX, X86_ESP, X86_NO_IDX_REG, sizeof(void*), 0));
+                 }
                  nativeStackSize = argCount * sizeof(void*);
                  stackPadorRetBase = 0;
                  LABELSTACK(outPtr-codeBuffer, 0);

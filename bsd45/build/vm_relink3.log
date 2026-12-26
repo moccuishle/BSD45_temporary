@@ -1,0 +1,41 @@
+/bin/rm -rf /mnt/tmp/.rotor* 2>/dev/null
+rm: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# cd /mnt/edg30
+# sh /mnt/edg30/relink_rt.sh
+W102_START
+STUB_CC_RC=0
+HOST_CC_RC=0
+CTOR_CC_RC=0
+LINK_STAGE1
+LINK_STAGE2
+LINK_STAGE3
+/mnt/tmp/cee_partial.o: Undefined symbol _getJit referenced from text segment
+LINK_CEE_RC=1
+HOST_LINK_RC=0
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+HOST: enter
+HOST: pal ok, EEDllMain
+HOST: ptest 11111111 22222222 33333333
+HOST: bound CExecutionEngine
+HOST: calling _CorExeMain2
+
+user fault: pid 58 tid 58 sig 11 pc bfbfd3ce va 9063ffc (cpu 0 state 4 oncpu 0 rq -1)
+  fault diag: err 0  live_cr3 2422000  ukpd 2422000  root==ukpd 1
+kthread dump (user fault): ncpu 1
+  tid 1073741824 pid -1 softirq state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1073741825 pid -1 aio state 2 oncpu -1 rq -1 last none/0 st 0 oc 0 rqc 0 pstate -1 nthr -1 join 0 wchan 0x00000 sc 0
+  tid 1 pid 1 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 181
+  tid 58 pid 58 user state 4 oncpu 0 rq -1 last pick/0 st 4 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 19499890
+  tid 19 pid 19 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 2 nthr 1 join 0 wchan 0x00000 sc 68
+  tid 1928 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 176
+  tid 1929 pid 58 user state 2 oncpu -1 rq -1 last unrun/0 st 2 oc 0 rqc -1 pstate 1 nthr 3 join 0 wchan 0x00000 sc 295
+  fault dump pd 02422000 cr3 02422000 present-pde 11 pde[20] 02424027 pde[2ff] 00000 pde[eip 2fe] 021fc027
+  fault dump pde-present: 20=02424027 21=029ff027 22=020da027 24=099b027 124=09fc027 12c=0216d027 12d=019f7027 12e=019f3027 136=01140027 2c4=0124b027 2fe=021fc027
+  fault dump va 09063ffc: PTE 01010067 frame 1010000 ref 1 rw
+  fault dump pc bfbfd3ce: PTE 0cbb067 frame cbb000 ref 1 rw
+  fault dump stack bfffff00: no page table
+SIGSEGV
+HOST_RUN_RC=139
+W102_DONE
+# echo RLK_$(echo 
