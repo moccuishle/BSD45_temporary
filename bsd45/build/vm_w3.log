@@ -1,3 +1,11 @@
 sh /mnt/edg30/build_wave3.sh; echo W3_DONE_$(echo OK)
 W3_START
-
+W3_RC=0
+CSC_STUBS_RC=0
+CSC_CTORS_RC=0
+W3_LINK
+LINK_CSC_RC=1
+/mnt/tmp/csc_partial.o: Undefined symbol _host_static_pal_lookup referenced from text segment
+W3_ALLDONE_0
+W3_DONE_OK
+# 

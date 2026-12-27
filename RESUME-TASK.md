@@ -240,7 +240,7 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 - **45 分钟自动快照（2026-12-28 起）**：每 45 分钟 `autopush_temporary.ps1` 上库前更新本块与
   `TASKDETAILS.md#s580` 的快照清单（手工进度备注写 `bsd45/build/progress_note.txt`）。
   <!-- AUTO-SNAPSHOT:BEGIN -->
-- 最后自动快照 2026-12-28 03:19：2026-12-28 重建环境完成（ISO/1.5GiB 盘/gdb 树），客机 run_w99.sh 全量重建进行中；g116 定位：SetupDomain/SetupFusionStore 未出现在 547 条 JITM 中，_FusionStore 疑似从未赋值（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
+- 最后自动快照 2026-12-28 04:04：2026-12-28 重建环境完成（ISO/1.5GiB 盘/gdb 树），客机 run_w99.sh 全量重建进行中；g116 定位：SetupDomain/SetupFusionStore 未出现在 547 条 JITM 中，_FusionStore 疑似从未赋值（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
   <!-- AUTO-SNAPSHOT:END -->
 - **2026-12-26 历史现场**（备查，已被 12-27/12-28 推进覆盖）：
   - **当前状态（2026-12-26 07:00 备份点，`BSD45_temporary` 提交 `4a242281`）**：12-24 定位的
