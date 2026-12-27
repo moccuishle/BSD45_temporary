@@ -529,27 +529,35 @@ _GetAppDomainGeneric:
     ret
 _JIT_EndCatch:
 .globl _JIT_EndCatch
-    xor %eax, %eax
-    push %eax
-    push %eax
-    push %eax
+    push %ebx
+    push %esi
+    mov 8(%esp), %esi
+    push $0
+    push $0
+    push $0
     call _COMPlusEndCatch
-    mov (%esp), %ecx
-    mov %eax, %edx
-    push %eax
+    add $12, %esp
+    mov %eax, %ebx
     push %ebp
-    push %edx
-    push %ecx
+    push %ebx
+    push %esi
     call _COMPlusCheckForAbort
-    pop %ecx
+    add $12, %esp
     test %eax, %eax
-    jz NormalEndCatch
-    mov %ecx, %esp
+    jnz AbortEndCatch
+    mov %ebx, %edx
+    mov %esi, %eax
+    pop %esi
+    pop %ebx
+    mov %edx, %esp
     jmp *%eax
-NormalEndCatch:
-    pop %eax
-    mov %ecx, %esp
-    jmp *%eax
+AbortEndCatch:
+    mov %ebx, %edx
+    mov %eax, %ecx
+    pop %esi
+    pop %ebx
+    mov %edx, %esp
+    jmp *%ecx
 _NDirectGenericStubWorker:
 .globl _NDirectGenericStubWorker
     push %ebp
