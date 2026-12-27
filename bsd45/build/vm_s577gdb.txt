@@ -1,0 +1,34 @@
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shmlockfile
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shm_segment_1
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.file_mapping*
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.shm*
+rmdir /mnt/tmp/.rotor-pal-0--1--1
+cat > /mnt/tmp/g577.cmd << 'ZZEOF'
+set confirm off
+set height 0
+set width 240
+file /mnt/tmp/runtime_wks
+handle SIGSEGV stop print
+b *0x080c8c34
+commands
+silent
+echo HIT_INITDEFAULTDOMAIN\n
+continue
+end
+b *0x080b58dc
+commands
+silent
+echo HIT_INITDOMAINCTX\n
+continue
+end
+b *0x08889140
+commands
+silent
+echo HIT_ERRNO_MAP_FAIL\n
+continue
+end
+run /mnt/tmp/hello.exe
+echo G577_STOP\n
+info registers eip
+ZZEOF
+cd /mnt/tmp; /mnt/edg30/gdb-4.7.LBL/gdb/gdb -batch -x /mnt/tmp/g577.cmd; echo G577DONE_$(echo OK)
