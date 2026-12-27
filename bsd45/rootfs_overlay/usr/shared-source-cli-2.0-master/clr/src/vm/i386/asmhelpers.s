@@ -32,9 +32,10 @@ _NakedThrowHelper:
 _ResumeAtJitEHHelper:
 .globl _ResumeAtJitEHHelper
     mov 4(%esp),%edx
+    push 0x18(%edx)
     push 0x1c(%edx)
     call ___edg_eh_stack_trim
-    add $4,%esp
+    add $8,%esp
     mov 4(%esp),%edx
     mov 0x00(%edx), %eax
     mov 0x04(%edx), %ebx

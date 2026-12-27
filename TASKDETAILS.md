@@ -115,6 +115,7 @@
 - **2026-12-28 04:49 快照**：2026-12-28 04:40 最终验收：内核 NFD/KPROC_NFD 16→64、struct process.uk_fds 改指针、KVA_FD_TABLE=0xFD420000（3.25MB）；/mnt/tmp/runtime_wks /mnt/tmp/hello.exe 打印 Hello from BSD45 C# 且 EXIT=0；客机 gdb 命中 InitializeDefaultDomain/InitializeDomainContext；test_csc H_RC=0 O_RC=0；S577 完成
 - **2026-12-28 05:35 快照**：2026-12-28 04:40 最终验收：内核 NFD/KPROC_NFD 16→64、struct process.uk_fds 改指针、KVA_FD_TABLE=0xFD420000（3.25MB）；/mnt/tmp/runtime_wks /mnt/tmp/hello.exe 打印 Hello from BSD45 C# 且 EXIT=0；客机 gdb 命中 InitializeDefaultDomain/InitializeDomainContext；test_csc H_RC=0 O_RC=0；S577 完成
 - **2026-12-28 06:20 快照**：2026-12-28 04:40 最终验收：内核 NFD/KPROC_NFD 16→64、struct process.uk_fds 改指针、KVA_FD_TABLE=0xFD420000（3.25MB）；/mnt/tmp/runtime_wks /mnt/tmp/hello.exe 打印 Hello from BSD45 C# 且 EXIT=0；客机 gdb 命中 InitializeDefaultDomain/InitializeDomainContext；test_csc H_RC=0 O_RC=0；S577 完成
+- **2026-12-28 07:05 快照**：2026-12-28 04:40 最终验收：内核 NFD/KPROC_NFD 16→64、struct process.uk_fds 改指针、KVA_FD_TABLE=0xFD420000（3.25MB）；/mnt/tmp/runtime_wks /mnt/tmp/hello.exe 打印 Hello from BSD45 C# 且 EXIT=0；客机 gdb 命中 InitializeDefaultDomain/InitializeDomainContext；test_csc H_RC=0 O_RC=0；S577 完成
 <!-- AUTO-S580:END -->
 
 ### E. 2026-12-28 最终验收（S577 通过）
