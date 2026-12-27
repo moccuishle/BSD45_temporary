@@ -13,7 +13,7 @@
 
 ## 目录
 
-- **近期任务（2026-12-15 ~ 2026-12-26）**：[S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
+- **近期任务（2026-12-15 ~ 2026-12-28）**：[S580](#s580) · [S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
 - **2026-12-11 ~ 2026-12-15**：[S573](#s573) · [S572](#s572) · [S567](#s567) · [S566](#s566) · [S565](#s565) · [S564](#s564) · [S563](#s563) · [S562](#s562) · [S561](#s561) · [S556](#s556) · [S557](#s557)
 - **工具链 / 客户机自举（2026-12-11）**：[S554](#s554) · [S553](#s553) · [S552](#s552) · [S551](#s551) · [S550](#s550) · [S549](#s549) · [S548](#s548)
 - **历史快照**：[一、当前状态（S506 ~ S547 提交流水）](#status) · [二、下一步（S554 暂停点）](#next-steps)
@@ -22,7 +22,92 @@
 
 ---
 
-# 第一部分：近期任务详情（2026-12-11 ~ 2026-12-26）
+# 第一部分：近期任务详情（2026-12-11 ~ 2026-12-28）
+
+## S580
+
+**S580（进行中）：S577 续做（2026-12-28）—— 新机器从 `4ecc04ac` 重建全环境、`mk_ksrc_jlfs -ExtraFile` 修复、VMware 分离启动器、g116 SIGSEGV 根因定位（进行中）**
+
+> 单行索引见 [`RESUME-TASK.md`](RESUME-TASK.md) §六 S580 行；唯一未完成任务仍是文末 `★ S577`。
+> 本节记录 2026-12-27 的 14 笔备份提交（到 `4ecc04ac` 为止）以及 2026-12-28 在新机器（i5-13400F，
+> 只用 P-cores 0-11）上按 Windows+Powershell 路线从 0 重建与定位的现场；45 分钟自动快照清单在 §D。
+
+### A. 2026-12-27 备份提交（`4ecc04ac` 实际状态，文档此前滞后于代码）
+
+- 14 笔提交 01:51 ~ 07:49（`87002923`/`2bc8c138`/`94287944`/`278dd100`/`290d7719`/`03984c89`/`0bb75881`/`64c745db`/`4af5c1d3`/`27199b57`/`e593e25f`/`59031825`/`4ecc04ac` 等）：
+  客机 gdb 脚本 `g69..g116.cmd`（无 g112）、大量 VM 日志；FJIT 增 `JITM <entry> <size> <name>` 编译打印；
+  `fjit.cpp`/`fjitcompiler.cpp`/`jithelp.s` 修正 FCALL cdecl 参数重排与 ECX/EDX 镜像；`mscorlib.rsp` +19 条
+  globalization 资源；`kernel/arch/i386/smp.c` spin 自死锁自检；SSCLI 新增 5 个补丁源文件
+  `fusion/binder/bindhelpers.cpp`、`vm/clrex.cpp`、`vm/pefile.cpp`、`vm/strongname.cpp`、`vm/dllimport.cpp`
+  （已跟踪 SSCLI 文件 80→85）；`run_host.c` 加伪 `dlopen/dlsym`（`librotor_pal.so` 占位）与
+  `host_static_pal_lookup`；新增 `edg30/cycle.sh`、`edg30/xfer.c`、`tools/vm_send_file.py`。
+- 文档状态：`RESUME-TASK.md`/`TASKDETAILS.md` 01:51 后未再更新（仍写 12-26 07:00 暂停点 / g68）；
+  所有 `vm_*.log` 均无 `Hello from BSD45 C#`；12-27 末尾日志（`vm_run_retry.log`/`vm_run_pinvoke2.log`/
+  `vm_run_sn2.log`）为 SIGSEGV、`RUN_RC=139`。
+
+### B. 2026-12-28 新机器从零重建（Windows 路线，P-cores）
+
+1. 解压桌面 `shared-source-cli-2.0-master.zip` 到 `bsd45\rootfs_overlay\usr\shared-source-cli-2.0-master`
+   后 `git checkout -- ...` 还原 85 个跟踪文件；`mk_hdr_lite2.py`（Lite2 → `build/sscli-hdr` 374 文件）；
+   `patch_sscli_hdrs.py`/`patch_vm_asm.py`/`strip_asm_comments.py`（**注意 `prep_guest_asm.py` 对已入库的
+   `asmhelpers.s` 不是幂等的，会重复插 `add $N,%esp`，本轮误跑后已 `git checkout` 还原**）；
+   `port_pal_bsd45.ps1 -Src ...\pal`（159 文件，80 改动 → `build/pal-c89`）；`gen_link_cee.py`/`gen_link_csc.py`。
+2. `tools\build_all_pcores.ps1 -Jobs 6`（affinity 0xFFF）：userland 49 程序 + sh/test/make + kernel + ISO，
+   产出 `out\BSD45-ELF-x86.iso` 143,796,224 B（kernel LBA 70000）、`out\BSD45.ELF` 435,832 B；内核编译约 10 s。
+3. 修 `tools\mk_ksrc_jlfs.ps1`：`-ExtraFile` 里的目录项（`extra-sscli-fresh.txt` 的 `/sscli/env/bin=...\env\bin`）
+   改走 `Add-Tree` 整树打包（此前整个打盘报 `missing source ...\env\bin`）。
+4. `mk_ksrc_jlfs.ps1 -Src rootfs_overlay\usr\edg30 -Dest /edg30 -TreeFile tools\sscli_build\tree-sscli-slim.txt
+   -ExtraFile tools\sscli_build\extra-sscli-fresh.txt -Out build\edg30s.jlfs -Size 1610612736 -Ipg 16384`
+   → 3813 文件 / 91.7 MB，inode 4089/16384，剩 1.519 GB；复制为 `build\boot.jlfs` 后
+   `python tools\jlfs_addtree.py build\boot.jlfs /edg30/gdb-4.7.LBL rootfs_overlay\usr\gdb-4.7.LBL`
+   （+990 文件/29 目录/31,912 frags）；写 `build\boot.vmdk`（monolithicFlat：`RW 3145728 FLAT "boot.jlfs" 0`，
+   cyl 3120 / heads 16 / sectors 63，VMware 日志确认 `cyls: 3120 heads: 16 sects: 63 lba_cap: 3145728`）。
+5. **VMware 分离式启动**（本轮新做）：工具 Shell 结束会清理其进程树，直接 `vmrun start` 的 VM 约 10~20 s 后被杀；
+   新建 `build\vm_task.ps1` + `build\vm_launch.ps1`：`vm_launch` 用 WMI `Win32_Process.Create` 起常驻
+   `vm_task`（`vmrun stop hard` → 起 `tools\vm_pipe_run.py` 监听 → `& vmrun -T ws start <vmx> nogui` →
+   把 `vmware-vmx.exe` 进程 affinity 设 0xFFF → 等 python 退出并写 `.status`）。VM 启动约 3 s 到 `bsd45>`；
+   脚本文件必须无 BOM（否则 `vm_pipe_run.py` print 到 GBK 控制台抛 UnicodeEncodeError）。
+6. 客机内 `smpon`（6 CPU online）→ `smpuser 1` → `shell` → 按 `build\vm_rebuild_all.txt` 跑：
+   `sh /mnt/edg30/run_w99.sh`（EDG_RC=0、RT_RC=0、PAL_RC=0、CLR…）、`build_wave3.sh`、`test_csc.sh`、
+   `run_gdb_build.sh`，日志 `build\vm_rebuild_all.log`。
+7. 45 分钟自动上库：`C:\Users\Administrator\Documents\Trae-CN\temp_20261228_01\autopush_temporary.ps1`
+   （detached；每 2700 s `git add -A` → commit `backup: 45min snapshot …` → fetch/rebase → push origin main；
+   同时更新 RESUME-TASK.md `AUTO-SNAPSHOT` 块与本节 §D 快照清单；备注来自 `bsd45\build\progress_note.txt`）。
+   首次手工快照已推：`9fb98df9`（含 `mk_ksrc_jlfs.ps1` 修复与 vmx uuid）。
+
+### C. g116 SIGSEGV 现场与静态分析（2026-12-28）
+
+- 日志 `build\vm_g116run.log`：`HOST: calling _CorExeMain2` 后 JITM 共 547 条，最后 4 条
+  `4d9b...`→ `4db30d88 ResourceManager::GetSatelliteAssembliesFromConfig` →
+  `4db318d8 AppDomain::get_CurrentDomain` → `4db31918 Thread::GetDomain` → `4db31a30 AppDomain::get_FusionStore`
+  → `SIGSEGV`，`eip=0x4db30db2`（g115 寄存器：eax=0 ecx=0 ebx=0 edx=4 esi=0 edi=0xbfbfdebc ebp=0xbfbfdcc4 esp=0xbfbfdc48）。
+- 崩溃点前后机器码（g115 `CODE_AROUND_EIP`）：
+  `0x4db30d9d movl $0x4db894a0,%eax; call *(%eax)`（get_CurrentDomain，间接槽）→ `movl %eax,%ecx; movsbl (%ecx),%eax`（this 空检查，X≠0 通过）
+  → `movl $0x4db8a1b4,%eax; call *%eax`（get_FusionStore precode，直接调用）→ `movl %eax,%ecx; movsbl (%ecx),%eax` ← **崩：EAX=0**
+  → `movl $0x4db89f88,%eax; call *(%eax)`（get_ConfigurationFileInternal）→ `movl %eax,-0x34(%ebp)` → 与 0 比较（`fileName == null`）。
+- `AppDomain.FusionStore` 源码（SSCLI 2.0 `appdomain.cs` L1640）：`BCLDebug.Assert(_FusionStore!=null); return _FusionStore;`
+  （Assert 在 Release 编译掉）→ 68 字节 FJIT 代码（0x44）与纯 getter 相符。
+- **关键证据**：547 条 JITM 里**没有** `AppDomain::SetupDomain` / `SetupFusionStore` / `GetExposedObject`
+  （只有 get_CurrentDomain/Thread.GetDomain/get_FusionStore）→ 默认域的 `_FusionStore` 很可能从未被赋值（NULL）。
+- 源码路径：`SystemDomain::ExecuteMainMethod` → `InitializeDefaultDomain(FALSE)` →
+  `AppDomain::InitializeDomainContext`（**仅当 `GetExposedObject()!=NULL` 才 Call 托管 `SetupDomain`**）→
+  `SetupDomain`（`_FusionStore==null` 时 `new AppDomainSetup()` … `SetupFusionStore(setup)`）→
+  `SetupFusionStore` 末尾 `_FusionStore = info`。`InitializeDomainContext` 在暴露对象为 NULL 时静默跳过。
+- 候选假设：H1 `GetExposedObject()==NULL` 或 `ExecuteMainMethod` 路径未真正调 `InitializeDefaultDomain`
+  （`_CorExeMain2` 的 `hMod`/`path` 传入方式需核对）；H2 `SetupDomain` 被调但（在 `SetupFusionStore` 内）中途异常/早退；
+  H3 `get_FusionStore` 的 FJIT ldfld 偏移/代码有 bug（读错字段得 0）。A/C 也解释了为何 12-27 在追
+  CultureInfo/COMException → GetResourceString → ResourceManager → TryLookingForSatellite 的异常消息路径。
+- 下一步（gdb 定向）：复现后 dump 0x4db30db2 现场与 `get_FusionStore` 68 字节代码；追 X（get_CurrentDomain 返回的
+  AppDomain 对象）的 MethodTable/字段区；在 `InitializeDomainContext`/`SetupDomain` 相关 precode 或 JITM 观察是否被调；
+  必要时看 ee 侧 `GetExposedObject` 与 `SystemDomain::SetupDefaultDomain` 在 `/mnt/tmp/runtime_wks` 的运行路径。
+
+### D. 45 分钟自动快照清单（`autopush_temporary.ps1` 维护）
+
+<!-- AUTO-S580:BEGIN -->
+
+- （尚未产生自动快照）
+- **2026-12-28 02:34 蹇収**锛?note
+<!-- AUTO-S580:END -->
 
 ## S579
 

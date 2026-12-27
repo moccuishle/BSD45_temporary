@@ -103,12 +103,15 @@
 
 只做文末 `### ★ S577` 列出的未完成项。内核调试用 [S578](TASKDETAILS.md#s578) 的 `kdb`
 （monitor 输入 `kdb`，或 panic/断点自动进入；`:b`/`:d`/`:c`/`:s`/`$r`/`$c`/`?`；地址需 `0x` 前缀），
-CLR 调试必须用客机 gdb-4.7，编译必须 host/guest 双端 `make -j6`。当前按 ★ S577 B.1：从
-2026-12-26 07:00 的 `g68` 现场继续（`bsd45/build/g1..g68.cmd` 为客机 gdb 批处理脚本），先复跑
-`/mnt/tmp/runtime_wks /mnt/tmp/hello.exe` 确认最新崩溃点，再按需用 `rebuild_abi_new.sh` 重建并重链；
-继续修补剩余 cdecl/ABI 或运行时问题、核实 `findClass` 返回 NULL 与内核 `mmap_fault` no-vma 是否复现，
-推进 CLR EE 启动（FJIT、`_CorExeMain2`），直到在 BSD45 客机内打印 `Hello from BSD45 C#` 并退出 0；
-随后回归、清理诊断分支、把 14 个手工 SSCLI 改动并回补丁脚本、备份盘并按 §四 推送。
+CLR 调试必须用客机 gdb-4.7，编译必须 host/guest 双端 `make -j6`。当前按 ★ S577 B.1：
+**以 `4ecc04ac` 实际状态为准（2026-12-27 07:49 最后一笔；`g69..g116` 已入库）**，最新现场是
+`g116` 的 SIGSEGV（`0x4db30db2` `movsbl (%ecx),%eax`，ECX=0，FJIT 代码
+`ResourceManager::GetSatelliteAssembliesFromConfig+0x2a`；此前 `AppDomain.get_FusionStore` 返回 NULL；
+g116 那次运行 547 个 JITM 里没有 `AppDomain::SetupDomain`/`SetupFusionStore`，怀疑默认域
+`_FusionStore` 从未被 SetupDomain 赋值，详见 [S580](TASKDETAILS.md#s580)）。先在新重建的客机里
+用 gdb 复核该现场（空检查前是谁返回的 0、get_FusionStore 机器码与 this 字段偏移、SetupDomain 是否被调），
+再修到 `hello.exe` 打印 `Hello from BSD45 C#` 并退出 0；随后回归、清理诊断分支、把手工 SSCLI 改动并回
+补丁脚本、备份盘并按 §四 推送。
 ### 三、构建与验证（判据）
 
 ```bash
@@ -152,8 +155,9 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 
 ### 六、已完成任务索引（一行一个，格式同 S572 行；点链接看 TASKDETAILS.md 正文全文）
 
-**近期（2026-12-15 ~ 2026-12-26）**
+**近期（2026-12-15 ~ 2026-12-28）**
 
+- [S580](TASKDETAILS.md#s580) — S577 续做（2026-12-28，新机器从 `4ecc04ac` 重建）：宿主全量重建（`build_all_pcores.ps1 -Jobs 6`、1.5 GiB 数据盘 + gdb 树注入）、`mk_ksrc_jlfs.ps1 -ExtraFile` 目录项修复、VMware 分离式启动器（WMI `Win32_Process.Create`，避开工具 shell 进程树清理）、g116 SIGSEGV 定位（`0x4db30db2` 空检查，`get_FusionStore` 返回 NULL；547 个 JITM 里无 `SetupDomain`）；`hello.exe` 仍未打印目标输出（2026-12-28）
 - [S579](TASKDETAILS.md#s579) — S577 续做（2026-12-26 备份点）：内核/libc 串口诊断统一 `bsd45_dbg_verbose`（默认 0）、S577-9 `ptrace` 读错误 `0x7FF00xxx` 哨兵并重编 `libc.a`、GC `gmallocHeap` sbrk 桩、FJIT/CLR cdecl ABI 批修与 `excep.cpp`/`frames.cpp` 适配、80 个已补丁 SSCLI 源文件与客机 gdb `g1..g68` 调试脚本入库；`hello.exe` 仍未打印目标输出（2026-12-26）
 - [S578](TASKDETAILS.md#s578) — 4.3-Reno `kdb` 移植为 BSD45 i386 内核调试器（`kernel/kdb/` 9 文件 + `arch/i386/kdb_machdep.c` + `tools/gen_kdb_syms.py` 内嵌 1475 符号；scratch/zcomp 窗口挪到 `0xFE400000`/`0xFE470000`；QEMU 串口实测进入/断点命中/寄存器/栈回溯/表达式/符号解析全通过；2026-12-24）
 - [S577](TASKDETAILS.md#s577) — S577 已完成 S577-1..19（2026-12-20 ~ 2026-12-24；12-26 续做见 [S579](#s579)；任务本身进行中，已完成正文见 `TASKDETAILS.md#s577`，唯一未完成现场见文末 ★ S577）：gdb-4.7/lex 源码入库、内核 `ptrace(2)`、GAS helper cdecl 修正、内核 poll/select 按 TCB 唤醒修复、PAL 只读 `MapViewOfFile` 改 `MAP_PRIVATE`、EDG 静态构造 `rt_ctors.c`、`#pragma pack` 工具链修复、247/247 CLR 对象重建与重链、libc pthread TLS 每线程修复、EDG EH 状态每线程化（`eh_tls.*`/`eh_fix.awk` v3/`fix_eh_intc.sh` + 5 个 makefile 钩子，`e92e6c56`）、客机 gdb 与内核 kdb 定位 `JIT_InitClass(NULL)`/`findClass` 返回 NULL 与 `mmap_fault` no-vma（S577-19）
@@ -206,14 +210,39 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 > 外部源码仓库（`shared-source-cli-2.0-master`、`4.4BSD-Lite2.tar.gz`、`reno-src-main.zip` 等）
 > 由用户下次提供，不入库；我方的编译脚本、补丁、内核/libc/gdb/lex 源码与配置产物均入库。
 
-#### A. 当前现场（2026-12-26 07:00 暂停点；唯一未完成任务 ★ S577 的现场细节）
+#### A. 当前现场（2026-12-28 续跑；唯一未完成任务 ★ S577 的现场细节）
 
 > S577-1..19 的**已完成任务正文**一律见 [`TASKDETAILS.md#s577`](TASKDETAILS.md#s577)；
 > 2026-12-26 续做（S577 的修复批 + 调试脚本）正文见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)；
+> 2026-12-27 备份与 2026-12-28 新机器重建/定位正文见 [`TASKDETAILS.md#s580`](TASKDETAILS.md#s580)；
 > [S578](TASKDETAILS.md#s578) 的 `kdb` 内核调试器已上线（monitor `kdb` 或 panic/断点自动进入）。
 > 本文件只保留下面这些**尚未完成问题的现场与续做信息**。
 
-- **当前状态（2026-12-26 07:00 备份点，`BSD45_temporary` 提交 `4a242281`）**：12-24 定位的
+- **2026-12-28 当前现场（以 `4ecc04ac` 实际状态为准，正文 [S580](TASKDETAILS.md#s580)）**：
+  宿主机从 0 重建 ISO / 1.5 GiB 数据盘 / 客机 gdb；客机 `run_w99.sh` 全量重建 `runtime_wks`。
+  **12-27 并非停在 g68**：仓库已有 `g69..g116`（14 笔备份提交，01:51~07:49）+ 5 个新增 SSCLI 补丁文件
+  （`clrex.cpp`/`pefile.cpp`/`strongname.cpp`/`bindhelpers.cpp`/`dllimport.cpp`）与 FJIT `JITM` 打印。
+  最新崩溃是 **g116 的 SIGSEGV**：`eip=0x4db30db2`（`movsbl (%ecx),%eax`，ECX=0），在 FJIT 代码
+  `ResourceManager::GetSatelliteAssembliesFromConfig+0x2a`；上一条指令序列是
+  `movl $0x4db8a1b4,%eax; call *%eax; movl %eax,%ecx; movsbl (%ecx),%eax`，
+  即 `AppDomain.get_FusionStore`（precode `0x4db8a1b4` / JIT `0x4db31a30`，68 字节）返回 EAX=0。
+  该次运行 547 条 `JITM` 中没有 `AppDomain::SetupDomain` / `SetupFusionStore`（只有
+  `get_CurrentDomain`→`Thread.GetDomain`→`get_FusionStore`）→ 默认域 `_FusionStore` 很可能从未被赋值
+  （`InitializeDomainContext` 在 `GetExposedObject()==NULL` 时静默跳过 `SetupDomain`；或
+  `SetupFusionStore` 中途异常）。12-27 的 g101-g116：CultureInfo/COMException 抛出 →
+  `DefaultCatchHandlerExceptionMessageWorker`/`GetResourceString` → `ResourceManager.GetString`
+  → `TryLookingForSatellite` → `GetSatelliteAssembliesFromConfig` 崩。
+  **下一步 gdb 复核**：① 压栈/寄存器里 `get_CurrentDomain` 返回的 X、X 的对象布局、
+  `get_FusionStore` 68 字节机器码里的 ldfld 偏移；② 在 `InitializeDomainContext`/`SetupDomain`/
+  `SetupFusionStore` 下断点看默认域 setup 是否执行、是否早退；③ 若确未执行，查
+  `GetExposedObject()==NULL` 的原因（SSCLI `appdomain.cpp` `InitializeDefaultDomain` /
+  `ExecuteMainMethod` 在 `_CorExeMain2` 路径下对 `hMod`/`path` 的处理）。
+- **45 分钟自动快照（2026-12-28 起）**：每 45 分钟 `autopush_temporary.ps1` 上库前更新本块与
+  `TASKDETAILS.md#s580` 的快照清单（手工进度备注写 `bsd45/build/progress_note.txt`）。
+  <!-- AUTO-SNAPSHOT:BEGIN -->
+  - 鏈€鍚庤嚜鍔ㄥ揩鐓? [TASKDETAILS.md#s580](TASKDETAILS.md#s580)锛塦n  <!-- AUTO-SNAPSHOT:END -->
+- **2026-12-26 历史现场**（备查，已被 12-27/12-28 推进覆盖）：
+  - **当前状态（2026-12-26 07:00 备份点，`BSD45_temporary` 提交 `4a242281`）**：12-24 定位的
   `MethodTable::IsClassInited(NULL)`/`findClass` 返回 NULL 之后，12-26 这一轮已落地
   [S579](TASKDETAILS.md#s579) 的一批修复（`dbg_verbose` 降噪、`ptrace` 读错误哨兵 + 重编 `libc.a`、
   GC `gmallocHeap` sbrk、FJIT/CLR cdecl ABI、快速分配器/字符串分配、EH/Frame vtable 适配）
@@ -250,7 +279,7 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 
 #### B. 唯一未完成清单（按顺序做）
 
-1. **P0（进行中）：接着 2026-12-26 07:00 的 g68 现场继续定位，直到 `hello.exe` 打印 `Hello from BSD45 C#` 并退出 0**
+1. **P0（进行中）：接着 `4ecc04ac` 的 g116 SIGSEGV（`0x4db30db2`）继续定位，直到 `hello.exe` 打印 `Hello from BSD45 C#` 并退出 0**
    - 已完成（12-26，正文见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)）：`bsd45_dbg_verbose`
      串口降噪、S577-9 `ptrace` 返回值修复、GC `gmallocHeap` sbrk 桩、FJIT/CLR cdecl ABI 批修
      （`CORINFO_FLG_BSD45_CDECL`/`ForceCdeclCall`/helper 参数镜像/`PreStubWorker`/
@@ -259,10 +288,15 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
      入口断点（`g68.cmd`）。
    - **接下来按顺序做（客机 gdb 调 CLR、kdb 调内核；命令用 `build/vm_cmd.py ... --marker ...` 或
      `tools/vm_pipe_run.py` 下发，日志带显式 marker）**：
-     1) 先在 6 核 SMP 客机复跑 `/mnt/tmp/runtime_wks /mnt/tmp/hello.exe`，确认 12-26 修复后的最新故障点
-        （是 g57-g68 的 JIT 代码/对象堆现场，还是已推进到新的位置）；对照 `TASKDETAILS.md#s579` §C
-        的 g57-g68 地址（`0x4d6b21d0`/`0x4d6b2698`/`0x4d6b27c0`、`0x491857f0`/`0x4d69c148` 等随重链会漂移，
-        需按最新 `runtime_wks` 的 `nm` 重算）与 `g68.cmd` 的 `CallDescrWorker` 三个断点。
+     1) 12-27 已把现场推到 `g116`（`g69..g116.cmd` 已入库）：先在新重建的 6 核 SMP 客机复跑
+        `/mnt/tmp/runtime_wks /mnt/tmp/hello.exe` 确认仍崩在 `ResourceManager::GetSatelliteAssembliesFromConfig+0x2a`
+        （`movsbl (%ecx),%eax`，ECX=0，前一条调用 `get_FusionStore` 返回 0；地址随重链/JIT 顺序会漂移，
+        先看 `JITM` 打印的最新地址），再用客机 gdb 写 `g117.cmd` 定向复核：
+        空检查前 `get_CurrentDomain` 返回值 X、`get_FusionStore` 的机器码与 ldfld 字段偏移、
+        `InitializeDomainContext`/`SetupDomain`/`SetupFusionStore` 是否被 JIT/调用（12-28 静态检查：
+        g116 的 547 个 `JITM` 里没有 `SetupDomain`/`SetupFusionStore`，只有 `get_CurrentDomain`/
+        `Thread.GetDomain`/`get_FusionStore`）；若确认默认域 `_FusionStore==NULL` 且 `SetupDomain` 未执行，
+        查 `GetExposedObject()` 为 NULL 或 `ExecuteMainMethod` 未调 `InitializeDefaultDomain` 的 EE 侧原因。
      2) 重点核对 12-26 的 cdecl 批修是否还有遗漏：FJIT helper 调用镜像 ECX/EDX、FCALL 的 `this`/
         浮点参数回退路径、`JIT_TailCall` 仍禁用、其余 asm stub（`jithelp.s`/`asmhelpers.s`/
         `stublinkerx86.cpp`）里仍按 fastcall/stdcall 读 ECX/EDX 或 `ret $N` 的 helper；有遗漏按同样方式
@@ -302,6 +336,19 @@ bash tools/check-x86-coupling.sh   # 必须 9 项 PASS / coupling gate: OK
 
 #### C. 关键坑与约束（恢复必读）
 
+- **2026-12-28 新增**（详见 [S580](TASKDETAILS.md#s580)）：
+  - 宿主全量构建用 `powershell -File tools\build_all_pcores.ps1 -Jobs 6`（P-cores 0-11 affinity 0xFFF）；
+    单独跑 `build_iso.ps1` 前必须先有 `out\userland`（`build_all` 会按序 userland→sh→test→make→kernel→iso）。
+  - 1.5 GiB 数据盘：`tools\mk_ksrc_jlfs.ps1 -Src rootfs_overlay\usr\edg30 -Dest /edg30 -TreeFile tools\sscli_build\tree-sscli-slim.txt -ExtraFile tools\sscli_build\extra-sscli-fresh.txt -Out build\edg30s.jlfs -Size 1610612736 -Ipg 16384`
+    （本轮修了 `-ExtraFile` 中目录项按整树打包）；复制为 `build\boot.jlfs` 后
+    `python tools\jlfs_addtree.py build\boot.jlfs /edg30/gdb-4.7.LBL rootfs_overlay\usr\gdb-4.7.LBL`；
+    `build\boot.vmdk` 用 monolithicFlat 描述符（`RW 3145728 FLAT "boot.jlfs" 0`，cyl 3120/heads 16/sectors 63）。
+  - **VMware 分离启动**：工具 Shell 结束会清理其进程树（直接 `vmrun start` 的 VM 十几秒后被杀）；
+    用 `build\vm_launch.ps1`（WMI `Win32_Process.Create` 起 `build\vm_task.ps1`）可脱离进程树常驻，
+    串口监听 `vm_pipe_run.py` 与 `vmrun start` 都在其中；日志 `build\vm_rebuild_all.log`、状态 `.status`。
+  - vm_probe 脚本必须 ASCII/无 BOM（Set-Content 带 BOM 会让 `vm_pipe_run.py` 打印 \ufeff 时 GBK 崩）。
+  - 每 45 分钟自动上库到 `BSD45_temporary.git`；本文件与 `TASKDETAILS.md` 的快照块由
+    `autopush_temporary.ps1` 同步更新（手工备注 `bsd45\build\progress_note.txt`）。
 - **2026-12-26 新增开关/约定**（详见 [`TASKDETAILS.md#s579`](TASKDETAILS.md#s579)）：
   - 串口诊断打印由 `bsd45_dbg_verbose`（`kernel/vm/vm_mmap.c`，默认 0）统一控制；调试需看
     `DBG PIPE*`/`PTSTOP*`/`WAIT4REAP`/`mmap:`/`mmap_fault` 时改成 1 重编内核。
