@@ -104,9 +104,7 @@
 ### D. 45 分钟自动快照清单（`autopush_temporary.ps1` 维护）
 
 <!-- AUTO-S580:BEGIN -->
-
-- （尚未产生自动快照）
-- **2026-12-28 02:34 蹇収**锛?note
+- **2026-12-28 02:34 快照**：2026-12-28 重建环境完成（ISO/1.5GiB 盘/gdb 树），客机 run_w99.sh 全量重建中（RB_CLR）；g116 定位：SetupDomain/SetupFusionStore 未出现在 547 条 JITM 中，_FusionStore 疑似从未赋值
 <!-- AUTO-S580:END -->
 
 ## S579
