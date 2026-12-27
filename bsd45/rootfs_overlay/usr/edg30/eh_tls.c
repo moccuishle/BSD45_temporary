@@ -49,3 +49,31 @@ __edg_eh_stack_slot(void)
         return (void *)0;
     return (void *)&st->stack_entry;
 }
+
+/*
+ * S578: ResumeAtJitEHHelper jumps directly into a JIT catch handler with a
+ * fresh stack pointer, abandoning the native EDG C++ frames that were active
+ * on the unwound path (SEH dispatch, filters, ResumeAtJitEH...).  Those
+ * frames never run their epilogues, so the thread's EH stack top is left
+ * pointing into stack memory that is about to be reused; the next EDG
+ * throw then walks a stale an_eh_stack_entry and crashes.  Walk the chain
+ * (next is at offset 0 for every entry kind) and drop every entry located
+ * below the new stack pointer, leaving the innermost entry that belongs to
+ * a live frame above it.
+ */
+void
+__edg_eh_stack_trim(void *new_esp)
+{
+    void *slot;
+    unsigned char *p;
+    unsigned long sp;
+
+    slot = __edg_eh_stack_slot();
+    if (slot == (void *)0)
+        return;
+    sp = (unsigned long)new_esp;
+    p = *(unsigned char **)slot;
+    while (p != (unsigned char *)0 && (unsigned long)p < sp)
+        p = *(unsigned char **)p;
+    *(unsigned char **)slot = p;
+}
