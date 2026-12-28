@@ -275,6 +275,8 @@ struct kthread {
 	int		t_pipeidx;
 	/* t_piperw：内核字段 t_piperw（类型 int） */
 	int		t_piperw;
+	/* S582 dbg: syscall number active when this TCB last blocked */
+	unsigned	t_block_sysno;
 	/* t_pipeat：内核字段 t_pipeat（类型 unsigned） */
 	unsigned	t_pipeat;
 	/* t_pipelen：内核字段 t_pipelen（类型 unsigned） */
