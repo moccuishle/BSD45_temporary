@@ -120,6 +120,7 @@
 - **2026-12-29 02:29 快照**：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）
 - **2026-12-29 03:14 快照**：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）
 - **2026-12-29 03:59 快照**：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）
+- **2026-12-29 04:45 快照**：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）
 <!-- AUTO-S580:END -->
 
 ### E. 2026-12-28 最终验收（S577 通过）
