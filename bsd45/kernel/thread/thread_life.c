@@ -49,8 +49,10 @@ kthread_block_tcb(void *wchan)
 		 * 末尾的"回落自己"分支会立即恢复刚阻塞的进程，使阻塞中的系统调用
 		 * 不等唤醒就带着旧 eax 返回。proc_wake() 会恢复 KT_RUNNABLE。
 		 */
-		if (t != 0)
+		if (t != 0) {
 			sched_unrunnable(t, KT_BLOCK);
+			kthread_trace(t, 10);
+		}
 		return;
 	}
 	if (t != 0) {
@@ -59,6 +61,7 @@ kthread_block_tcb(void *wchan)
 			    cur->uk_pid, kern_cur_sysno[cpu_id()]);
 		sched_unrunnable(t, KT_BLOCK);
 		t->t_wchan = wchan;
+		kthread_trace(t, 10);
 	}
 	/* multi-threaded: keep the process P_RUN so siblings keep running */
 }

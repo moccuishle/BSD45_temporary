@@ -228,6 +228,7 @@ pipe_wake_pollers_locked(struct pipe *pp, int rw)
 		if (p->uk_state == P_STOPPED || p->uk_state == P_FREE ||
 		    p->uk_state == P_EXITING)
 			continue;
+		kthread_trace(t, 12);
 		tf_ret(pipe_tcb_regs(t)) = 1;
 		t->t_piperw = 0;
 		t->t_pipeidx = -1;
@@ -241,6 +242,7 @@ pipe_wake_pollers_locked(struct pipe *pp, int rw)
 		sched_on_wake(t);
 		sched_runnable(t, t->t_oncpu >= 0 ? t->t_oncpu : cpu_id());
 		t->t_wchan = 0;
+		kthread_trace(t, 13);
 		if (t->t_oncpu >= 0)
 			smp_resched_cpu(t->t_oncpu);
 		if (bsd45_dbg_verbose)
@@ -467,6 +469,7 @@ pipe_poll(int pidx, int rw, int block, struct sysregs *r)
 				printf("DBG POLLBLK tid=%d pid=%d pidx=%d rw=1\n",
 				    cur_thread ? cur_thread->t_tid : -1, cur->uk_pid,
 				    pidx);
+			kthread_trace(cur_thread, 11);
 			kthread_block_tcb(0);
 			qspin_unlock(&pipe_lock);
 			proc_sched();
@@ -485,6 +488,7 @@ pipe_poll(int pidx, int rw, int block, struct sysregs *r)
 				printf("DBG POLLBLK tid=%d pid=%d pidx=%d rw=2\n",
 				    cur_thread ? cur_thread->t_tid : -1, cur->uk_pid,
 				    pidx);
+			kthread_trace(cur_thread, 11);
 			kthread_block_tcb(0);
 			qspin_unlock(&pipe_lock);
 			proc_sched();
@@ -528,6 +532,7 @@ pipe_tcb_wait_cancel(struct kthread *t)
 		}
 		t->t_piperw = 0;
 		t->t_pipeidx = -1;
+		kthread_trace(t, 0);
 	}
 	qspin_unlock(&pipe_lock);
 }

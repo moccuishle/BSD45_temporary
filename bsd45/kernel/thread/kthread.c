@@ -29,6 +29,27 @@ extern unsigned vfs_page_alloc(void);
 extern unsigned page_diag_kstack;	/* S557: 内核栈池已映射页数 */
 extern void bzero(void *, unsigned);
 
+void
+kthread_trace(struct kthread *t, int code)
+{
+	unsigned v;
+
+	if (t == 0)
+		return;
+	if (code == 10 || code == 11)
+		t->t_tr_arm = 1;
+	else if (!t->t_tr_arm)
+		return;
+	v = ((unsigned)code & 15u)
+	    | (((unsigned)cpu_id() & 15u) << 4)
+	    | (((unsigned)KT_BASE(t->t_state) & 15u) << 8)
+	    | (((unsigned)(t->t_oncpu + 1) & 31u) << 12)
+	    | (((unsigned)(t->t_runq_cpu + 1) & 31u) << 17)
+	    | (((unsigned)(t->t_pipeidx + 1) & 127u) << 22);
+	t->t_tr[t->t_trn & 15u] = v;
+	t->t_trn++;
+}
+
 /*
  * The TCB pool lives in a kernel VA window rather than .bss: the boot loader
  * stages the kernel image at 0x10000 and stage 2 runs at 0x90000, so .bss
@@ -891,6 +912,23 @@ kthread_dump_all(const char *why)
 		    t->t_pipeidx, t->t_piperw, t->t_block_sysno,
 		    tf_sysno(&t->t_regs), tf_pc(&t->t_regs),
 		    t == curk ? " <running>" : "");
+		if (t->t_trn != 0) {
+			unsigned n = t->t_trn > 16 ? 16 : t->t_trn;
+			unsigned start = t->t_trn - n, k;
+			unsigned v;
+
+			printf("  tr tid %d n %u:", t->t_tid, t->t_trn);
+			for (k = 0; k < n; k++) {
+				v = t->t_tr[(start + k) & 15u];
+				printf(" [%u c%u s%u o%d q%d p%d]",
+				    v & 15u, (v >> 4) & 15u,
+				    (v >> 8) & 15u,
+				    (int)((v >> 12) & 31u) - 1,
+				    (int)((v >> 17) & 31u) - 1,
+				    (int)((v >> 22) & 127u) - 1);
+			}
+			printf("\n");
+		}
 	}
 }
 

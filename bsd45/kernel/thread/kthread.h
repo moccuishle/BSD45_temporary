@@ -330,6 +330,11 @@ struct kthread {
 	short		t_last_rq;
 	/* t_last_pad：t：末项：pad */
 	short		t_last_pad;
+	/* S582 trace: last scheduler block/wake events (armed while blocked) */
+	unsigned	t_tr[16];
+	unsigned	t_trn;
+	unsigned char	t_tr_arm;
+	unsigned char	t_tr_pad[3];
 };
 
 /*
@@ -357,6 +362,7 @@ void	kthread_user_free(struct kthread *t);
 int	kthread_claim_cpu(struct kthread *t, int id);
 void	kthread_release_cpu(struct kthread *t);
 int	kthread_owned_by_other(struct kthread *t, int id);
+void	kthread_trace(struct kthread *t, int code);
 void	kthread_reap(struct kthread *leaving);
 int	kstack_overflowed(struct kthread *t);
 void	kthread_exit(void);

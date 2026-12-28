@@ -89,6 +89,8 @@ sched_release_prev(void)
 	 * 再次 resume 同一个线程、同一个内核栈——现象正是 "tid 1 RUN oncpu 2
 	 * rq 2" 和我们看到的"核在跑已释放的 TCB"。
 	 */
+	if (prev->t_tr_arm)
+		kthread_trace(prev, 15);
 	(void)atomic_cmpxchg(&prev->t_oncpu, id, -1);
 	/*
 	 * S434: no IPI here.  This path runs at every scheduler entry, and
@@ -375,6 +377,7 @@ sched_rq_put(struct kthread *t, int cpu)
 	if (atomic_cmpxchg(&t->t_runq_cpu, -1, cpu) != -1) {
 		sched_trace("put-dup", t, cpu);
 		sched_note(t, SCEV_PUTDUP, cpu);
+		kthread_trace(t, 5);
 		return;			/* already queued somewhere */
 	}
 	sched_trace("put", t, cpu);
@@ -391,10 +394,13 @@ sched_rq_put(struct kthread *t, int cpu)
 	 */
 	if (KT_BASE(t->t_state) != KT_RUNNABLE ||
 	    (t->t_oncpu >= 0 && t->t_oncpu != cpu)) {
+		int badst = KT_BASE(t->t_state) != KT_RUNNABLE;
+
 		t->t_runq_cpu = -1;	/* withdraw the enqueue right */
 		spin_unlock(&sc->sc_rqlock);
 		sched_trace("put-refuse", t, cpu);
 		sched_note(t, SCEV_REFUSE, cpu);
+		kthread_trace(t, badst ? 6 : 7);
 		return;
 	}
 	/*
@@ -417,6 +423,7 @@ sched_rq_put(struct kthread *t, int cpu)
 		sc->sc_rqhead = t;
 	sc->sc_rqtail = t;
 	sc->sc_nrun++;
+	kthread_trace(t, 4);
 	sched_note(t, SCEV_PUT, cpu);	/* inside the lock: snapshot == link state */
 	spin_unlock(&sc->sc_rqlock);
 	/*
@@ -701,6 +708,8 @@ sched_rq_pick(int cpu)
 	spin_unlock(&sc->sc_rqlock);
 	sched_trace("pick", best, cpu);
 	sched_note(best, SCEV_PICK, cpu);
+	if (best != 0)
+		kthread_trace(best, 8);
 	return (best);
 }
 
@@ -892,11 +901,15 @@ sched_runnable(struct kthread *t, int cpu)
 	 * 中文：属主是别的核，说明那张栈还活着，不是唤醒对象。动状态之前就
 	 * 退出，否则会把正在跑的线程标成可运行。
 	 */
-	if (t->t_oncpu >= 0 && t->t_oncpu != cpu)
+	kthread_trace(t, 1);
+	if (t->t_oncpu >= 0 && t->t_oncpu != cpu) {
+		kthread_trace(t, 2);
 		return;
+	}
 	t->t_state = KT_RUNNABLE;
 	sched_note(t, SCEV_RUNNABLE, cpu);
 	sched_trace("runnable", t, cpu);
+	kthread_trace(t, 3);
 	sched_rq_put(t, cpu);
 }
 
@@ -1349,6 +1362,8 @@ proc_sched(void)
 					/* S424: release mt on the next entry */
 					sched_cpu[cid].sc_prev = mt;
 					sched_cpu[cid].sc_parked = 0;
+					kthread_trace(t, 9);
+					t->t_tr_arm = 0;
 					resume_user(pd_to_load, regs);
 				}
 				kthread_release_cpu(t);	/* sig_deliver killed it */

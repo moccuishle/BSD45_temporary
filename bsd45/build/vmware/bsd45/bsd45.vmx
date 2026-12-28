@@ -8,7 +8,7 @@ numvcpus = "6"
 cpuid.coresPerSocket = "6"
 
 ide0:0.present = "TRUE"
-ide0:0.fileName = "..\..\boot.vmdk"
+ide0:0.fileName = "boot-000001.vmdk"
 ide0:0.deviceType = "disk"
 
 ide1:0.present = "TRUE"
