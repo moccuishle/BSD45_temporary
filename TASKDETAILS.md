@@ -52,7 +52,15 @@
 - 重建：`build_sh.ps1 -Target test` → `build_bsdtools_guest.ps1 -Tool libc` 生成新 `rootfs_overlay/usr/lib/libc.a`（217,608 B）→ `build_iso.ps1`；客机内用现有 `cee_partial.o + fjit + libedgrt.a + librotor_pal.a + run_host.o` 重新链接 `/mnt/tmp/runtime_wks_new`（`/mnt/tmp/relink_fix1.sh`）。
 - 核对：从客机盘提取的新 `/mnt/tmp/runtime_wks`（保存为 `bsd45/build/guest_artifacts/runtime_wks_s582`）反汇编确认 `_malloc` 含 `xchg $1, 0x8958ef8` + `call _pthread_yield` + 释放清零；旧版 `_malloc=0x88ad46c` 无锁，新版 `_malloc=0x88ad5ec`。
 
-### D. 验证结果（__S582_FINAL__）
+### D. 验证结果（2026-12-29 最终验收）
+
+- 单次运行（修复后 runtime_wks，`build/vm_s582_fix_hello2.log`）：`/mnt/tmp/runtime_wks /mnt/tmp/hello.exe` 输出 `Hello from BSD45 C#`，`HELLO_RC=0`。
+- traced 内核压力验证（`build/vm_s582_stress_fix1.log`）：100/100 轮 `ok=YES rc=0`，`STRESS_DONE`；期间按 0.5/1/1.5/.../9.5 分钟主动查询均无失败（旧版 dbg8 在 64 轮内挂死）。
+- 调试插桩清理与干净构建：反向应用补丁移除 `kthread_trace`/`t_block_sysno`/`t_tr[]`（`nm build/bsd45.elf | grep kthread_trace` 为 0）；`build/s582_build_kernel_clean.log` → `build/bsd45.elf`（436,276 B）；`build/s582_build_iso_clean.log` → 干净 ISO（143,798,272 B，已落盘 `out/BSD45-ELF-x86.iso`，traced ISO 留档 `build/BSD45-ELF-x86-traced.iso`）。
+- 干净内核最终验证（`build/vm_s582_final_tests.log`）：`HELLO_RC=0`/`HELLO_OK`（`Hello from BSD45 C#`）；`BCL_RC=0`/`BCL_OK`/`BCLTEST done fc=3`；`FINAL_TESTS_DONE`，无 panic/idledump。
+- 干净内核最终 100 轮压力测试（`build/vm_s582_stress_final.log`）：100/100 轮全部通过，`ITER 1-0`..`ITER 10-9` 均为 `ok=YES rc=0`，`STRESS_DONE`；运行期间按 0.5/1/1.5/.../12.0 分钟主动查询进度均无失败（日志 `build/vm_s582_stress_final.log`，`done: True`）。。
+- 产物留档：`build/guest_artifacts/runtime_wks_s582`（10,570,836 B）；新 `rootfs_overlay/usr/lib/libc.a`（217,608 B，131 members）。
+
 
 ## S581
 
