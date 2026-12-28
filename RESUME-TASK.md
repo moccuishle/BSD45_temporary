@@ -264,5 +264,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build/vm_send.ps1 -Script bu
 - 45 分钟自动快照仍由 `autopush_temporary.ps1` 维护（`bsd45/build/progress_note.txt` 写手工备注）。
 
 <!-- AUTO-SNAPSHOT:BEGIN -->
-- 最后自动快照 2026-12-29 06:15 ：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
+- 最后自动快照 2026-12-29 07:00 ：S582：已定位并修复 CLR 多线程启动间歇 hang（guest libc malloc 无锁导致 EDG 异常状态块与 mutex 对象重复分配）及 pipe poll 等待信用泄漏；traced 内核 100/100 压测通过，干净内核 hello/bcltest 通过，最终 100 轮压测进行中（清单见 TASKDETAILS.md#s582）（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
   <!-- AUTO-SNAPSHOT:END -->

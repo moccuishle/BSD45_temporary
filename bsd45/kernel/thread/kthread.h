@@ -275,8 +275,6 @@ struct kthread {
 	int		t_pipeidx;
 	/* t_piperw：内核字段 t_piperw（类型 int） */
 	int		t_piperw;
-	/* S582 dbg: syscall number active when this TCB last blocked */
-	unsigned	t_block_sysno;
 	/* t_pipeat：内核字段 t_pipeat（类型 unsigned） */
 	unsigned	t_pipeat;
 	/* t_pipelen：内核字段 t_pipelen（类型 unsigned） */
@@ -330,11 +328,6 @@ struct kthread {
 	short		t_last_rq;
 	/* t_last_pad：t：末项：pad */
 	short		t_last_pad;
-	/* S582 trace: last scheduler block/wake events (armed while blocked) */
-	unsigned	t_tr[16];
-	unsigned	t_trn;
-	unsigned char	t_tr_arm;
-	unsigned char	t_tr_pad[3];
 };
 
 /*
@@ -362,7 +355,6 @@ void	kthread_user_free(struct kthread *t);
 int	kthread_claim_cpu(struct kthread *t, int id);
 void	kthread_release_cpu(struct kthread *t);
 int	kthread_owned_by_other(struct kthread *t, int id);
-void	kthread_trace(struct kthread *t, int code);
 void	kthread_reap(struct kthread *leaving);
 int	kstack_overflowed(struct kthread *t);
 void	kthread_exit(void);

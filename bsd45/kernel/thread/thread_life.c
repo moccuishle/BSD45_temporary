@@ -35,8 +35,6 @@ kthread_block_tcb(void *wchan)
 	 * a process with >1 live threads blocks just the calling TCB, leaving
 	 * its siblings runnable -- the KLT advantage over ULT.
 	 */
-	if (t != 0)
-		t->t_block_sysno = kern_cur_sysno[cpu_id()];
 	if (cur != 0 && cur->uk_p_nthreads <= 1) {
 		cur->uk_state = P_BLOCKED;
 		/*
@@ -49,10 +47,8 @@ kthread_block_tcb(void *wchan)
 		 * 末尾的"回落自己"分支会立即恢复刚阻塞的进程，使阻塞中的系统调用
 		 * 不等唤醒就带着旧 eax 返回。proc_wake() 会恢复 KT_RUNNABLE。
 		 */
-		if (t != 0) {
+		if (t != 0)
 			sched_unrunnable(t, KT_BLOCK);
-			kthread_trace(t, 10);
-		}
 		return;
 	}
 	if (t != 0) {
@@ -61,7 +57,6 @@ kthread_block_tcb(void *wchan)
 			    cur->uk_pid, kern_cur_sysno[cpu_id()]);
 		sched_unrunnable(t, KT_BLOCK);
 		t->t_wchan = wchan;
-		kthread_trace(t, 10);
 	}
 	/* multi-threaded: keep the process P_RUN so siblings keep running */
 }
@@ -359,7 +354,6 @@ thread_join(int tid, struct sysregs *r)
 			kthread_block_tcb(0);
 		} else {
 			jt->t_regs = *r;
-			jt->t_block_sysno = kern_cur_sysno[cpu_id()];
 			sched_unrunnable(jt, KT_BLOCK);
 		}
 		proc_sched();
