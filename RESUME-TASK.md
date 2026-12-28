@@ -264,5 +264,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build/vm_send.ps1 -Script bu
 - 45 分钟自动快照仍由 `autopush_temporary.ps1` 维护（`bsd45/build/progress_note.txt` 写手工备注）。
 
 <!-- AUTO-SNAPSHOT:BEGIN -->
-- 最后自动快照 2026-12-28 07:05：2026-12-28 04:40 最终验收：内核 NFD/KPROC_NFD 16→64、struct process.uk_fds 改指针、KVA_FD_TABLE=0xFD420000（3.25MB）；/mnt/tmp/runtime_wks /mnt/tmp/hello.exe 打印 Hello from BSD45 C# 且 EXIT=0；客机 gdb 命中 InitializeDefaultDomain/InitializeDomainContext；test_csc H_RC=0 O_RC=0；S577 完成（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
+- 最后自动快照 2026-12-29 01:44 ：S581（进行中）：新机器从零重建环境（host build_all + guest run_w99/wave3/test_csc/gdb），随后验证 12-28 05:35-07:05 的 WIP 改动（eh_tls 栈修剪、JIT_EndCatch、fcntl vararg、run_host 符号回退、vm_send_file 节流）（清单见 [TASKDETAILS.md#s580](TASKDETAILS.md#s580)）
   <!-- AUTO-SNAPSHOT:END -->
