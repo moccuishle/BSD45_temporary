@@ -1,24 +1,25 @@
 using System;
-using System.IO;
-using System.Runtime.InteropServices;
+using System.Threading;
 class D
 {
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    static extern IntPtr CreateFileW(string path, uint access, uint share, IntPtr sec, uint disp, uint flags, IntPtr tmpl);
-
-    static void Try(string p)
-    {
-        IntPtr h = CreateFileW(p, 0x40000000, 0, IntPtr.Zero, 2, 0x80, IntPtr.Zero);
-        int err = Marshal.GetLastWin32Error();
-        Console.WriteLine("p=" + p + " h=" + h + " err=" + err);
-    }
     static void Main()
     {
-        Try("/mnt/tmp/diag_flat_test.txt");
-        Directory.CreateDirectory("/mnt/tmp/diag_dir3");
-        Try("/mnt/tmp/diag_dir3/a.txt");
-        Try("/mnt/tmp/diag_dir3/b.txt");
-        Console.WriteLine("exists dir=" + Directory.Exists("/mnt/tmp/diag_dir3"));
-        Console.WriteLine("done");
+        Console.WriteLine("d15 start");
+        object o = new object();
+        lock (o) { Console.WriteLine("in empty lock"); }
+        Console.WriteLine("after empty lock");
+        DateTime t0 = DateTime.UtcNow;
+        lock (o)
+        {
+            Console.WriteLine("before wait");
+            bool r = Monitor.Wait(o, 150);
+            Console.WriteLine("waited r=" + r);
+        }
+        Console.WriteLine("after wait lock");
+        Monitor.Enter(o);
+        Console.WriteLine("entered");
+        Monitor.Exit(o);
+        Console.WriteLine("exited");
+        Console.WriteLine("d15 done");
     }
 }
