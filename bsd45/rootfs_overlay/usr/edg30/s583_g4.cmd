@@ -1,16 +1,13 @@
 set confirm off
 set height 0
 set width 240
-file /mnt/tmp/csc_wks
-break *0x869a48c
-commands
-silent
-set $p = *(unsigned int*)($esp+4)
-printf "VN cDig=%d cch=%x pwr=%d dig=", *(int*)$p, *(int*)($p+12), *(int*)($p+20)
-set $d = *(unsigned int*)($esp+8)
-x/4bx $d
-continue
-end
-run -nologo -out:/mnt/tmp/x.exe /mnt/edg30/s583_diag2.cs
-echo G4_END\n
+file /mnt/tmp/runtime_wks
+run /mnt/tmp/mfmt.exe
+echo ===CAUGHT===\n
+info registers
+x/4wx 0x49183ce4
+x/24i 0x5ba5a31c
+x/24i 0x490ab011
+x/16wx 0x5ba5a0f0
+x/16wx 0xbfbfe480
 quit

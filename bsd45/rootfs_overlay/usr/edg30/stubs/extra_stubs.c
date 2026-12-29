@@ -1103,7 +1103,7 @@ atan(double x)
     else if (a <= 1.0)
         r = 0.7853981633974483 + xatan_kernel((a - 1.0) / (a + 1.0));
     else
-        r = 1.5707963267948966 - xatan_kernel(1.0 / a);
+        r = 1.5707963267948966 - atan(1.0 / a);
     return neg ? -r : r;
 }
 

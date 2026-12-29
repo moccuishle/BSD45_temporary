@@ -1,10 +1,21 @@
 #!/bin/sh
+export PAL_DISABLE_ASSERTS=1
 export PATH=/usr/bin:/bin:$PATH
+echo S583T34_START
+cd /mnt/sscli/pal-c89/unix
+rm -f obj/misc/time.o librotor_pal.a
+TMPDIR=/mnt/tmp /bin/make -f makefile.bsd45 obj/misc/time.o librotor_pal.a
+echo PALMAKE_RC=$?
 cd /mnt/tmp
-/mnt/edg30/cfe -D__signed=signed -D__inline=inline -DPLATFORM_UNIX -D_X86_ -DUNICODE -D_UNICODE -D_GNU_SOURCE -DHAVE_CONFIG_H --instantiate=used --variadic_macros --no_wchar_t_keyword -p --gen_c_file_name=/mnt/tmp/probe.int.c /mnt/edg30/s583_probe.cpp > /mnt/tmp/probe.cfe.log 2>&1
-echo CFE_RC=$?
-sed -n '/dblPower10/,+3p' /mnt/tmp/probe.int.c
-/usr/bin/gcc -O -I/mnt/edg30/c89inc -c /mnt/tmp/probe.int.c -o /mnt/tmp/probe.o
-echo GCC_RC=$?
-sed -n '/dblPower10/,+12p' /mnt/tmp/probe.int.c
-echo S583T12_DONE
+sh /mnt/edg30/relink_rt.sh
+echo RELINK_RC=$?
+/mnt/tmp/csc_wks -nologo -out:/mnt/tmp/s583test.exe /mnt/edg30/s583test.cs
+echo SCC_RC=$?
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shmlockfile
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shm_segment_1
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.file_mapping*
+rm -f /mnt/tmp/.rotor-pal-0--1--1/.shm*
+rmdir /mnt/tmp/.rotor-pal-0--1--1
+/mnt/tmp/runtime_wks /mnt/tmp/s583test.exe
+echo TEST_RC=$?
+echo S583T34_DONE

@@ -995,8 +995,8 @@ double
 atof(const char *s)
 {
 	long double v = 0.0L;
-	int neg = 0, nd = 0, exp = 0, esign = 0;
-	int any = 0;
+	int neg = 0, nd = 0, exp10 = 0, exp = 0, esign = 0;
+	int seen = 0, any = 0;
 
 	while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r' ||
 	    *s == '\v' || *s == '\f')
@@ -1008,29 +1008,38 @@ atof(const char *s)
 		s++;
 	while (*s >= '0' && *s <= '9') {
 		int d = *s - '0';
-		if (v != 0.0L || d != 0) {
-			if (nd < 19) {
-				v = v * 10.0L + (long double)d;
-				nd++;
-			} else {
-				exp++;
-			}
-		}
 		any = 1;
+		if (!seen && d == 0) {
+			/* leading integer zeros */
+		} else if (!seen) {
+			seen = 1;
+			v = (long double)d;
+			nd = 1;
+		} else if (nd < 19) {
+			v = v * 10.0L + (long double)d;
+			nd++;
+		} else {
+			exp10++;
+		}
 		s++;
 	}
 	if (*s == '.') {
 		s++;
 		while (*s >= '0' && *s <= '9') {
 			int d = *s - '0';
-			if (v != 0.0L || d != 0) {
-				if (nd < 19) {
-					v = v * 10.0L + (long double)d;
-					nd++;
-				}
-			}
-			exp--;
 			any = 1;
+			if (!seen && d == 0) {
+				exp10--;
+			} else if (!seen) {
+				seen = 1;
+				v = (long double)d;
+				nd = 1;
+				exp10--;
+			} else if (nd < 19) {
+				v = v * 10.0L + (long double)d;
+				nd++;
+				exp10--;
+			}
 			s++;
 		}
 	}
@@ -1048,21 +1057,21 @@ atof(const char *s)
 					e = e * 10 + (*p - '0');
 				p++;
 			}
-			exp += (esign ? -e : e);
-			s = p;
+			exp = esign ? -e : e;
 		}
 	}
 	if (!any)
 		return (0.0);
-	if (exp > 400)
-		exp = 400;
-	if (exp < -400)
-		exp = -400;
-	if (exp > 0) {
-		while (exp-- > 0)
+	exp10 += exp;
+	if (exp10 > 400)
+		exp10 = 400;
+	if (exp10 < -400)
+		exp10 = -400;
+	if (exp10 > 0) {
+		while (exp10-- > 0)
 			v *= 10.0L;
-	} else if (exp < 0) {
-		while (exp++ < 0)
+	} else if (exp10 < 0) {
+		while (exp10++ < 0)
 			v /= 10.0L;
 	}
 	v = (neg ? -v : v);
