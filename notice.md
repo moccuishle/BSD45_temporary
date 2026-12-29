@@ -75,3 +75,21 @@ C:\Users\Administrator\Desktop\work\RESUME-TASK.md  中唯一要保留正文全�
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+如果你有重新编译和更新这个bsd45的clr ,那么这个C:\Users\Administrator\Desktop\bsd45_clr文件夹和仓库(git@github.com:moccuishle/BSD45_clr.git) 仓库你也需要更新。你需要把你在guest编译的clr拷贝到C:\Users\Administrator\Desktop\bsd45_clr ，然后再由(C:\Users\Administrator\Desktop\bsd45_clr)直接上库到git@github.com:moccuishle/BSD45_clr.git 就行了，按照你的理解来做，懂了吗，不要在C:\Users\Administrator\Desktop\work_temporary 中上这个库(git@github.com:moccuishle/BSD45_clr.git)
+
+
+
+
+
