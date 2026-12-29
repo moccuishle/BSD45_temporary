@@ -1312,27 +1312,73 @@ finite(double x)
    pages, MMAP_MAXLEN allows 512 MiB) and let gcleanup() reclaim the whole
    arena so the heap can be rebuilt/regrown within one process lifetime. */
 extern void *mmap(void *addr, unsigned int len, int prot, int flags, int fd, long off);
+/* S583: PAL VirtualAlloc (MEM_COMMIT) commits pages in the GC's reserved
+   large-heap range that the gmalloc arena now lives in. */
+extern void *VirtualAlloc(void *addr, unsigned int size, unsigned int type, unsigned int prot);
 
-struct gm_arena { unsigned char *base; unsigned long used; unsigned long cap; };
+struct gm_arena {
+    unsigned char *base;
+    unsigned long used;
+    unsigned long cap;
+    unsigned long committed;	/* page-aligned high-water committed */
+    int need_commit;		/* 1 = GC-reserved range, commit on demand */
+};
 static struct gm_arena gm_arenas[2];
 #define GM_ARENA_CAP 0x10000000UL	/* 256 MiB per namespace (was 32 MiB) */
-static void *gm_brk(int k, long size)
+#define GM_PAGE_SIZE 4096UL
+static unsigned long gm_align_up(unsigned long v)
+{
+    return (v + GM_PAGE_SIZE - 1UL) & ~(GM_PAGE_SIZE - 1UL);
+}
+static void *gm_brk(int k, void *self, long size)
 {
     struct gm_arena *a = &gm_arenas[k];
-    if (a->base == 0) {
+    unsigned char *sb = 0;
+    unsigned long sc = 0;
+
+    /* WKS::gmallocHeap::Init stores the GC lheap base/size at these offsets
+       (gAddressBase/gAllocatedSize).  Use that reserved GC range so large
+       objects stay inside g_lowest_address..g_highest_address and are
+       covered by the write barrier's card table. */
+    if (k == 0 && self != 0) {
+        sb = *(unsigned char **)((char *)self + 0x460);
+        sc = *(unsigned long *)((char *)self + 0x464);
+    }
+    if (sb != 0 && sc != 0) {
+        if (a->base != sb || a->cap != sc) {
+            a->base = sb;
+            a->used = 0;
+            a->cap = sc;
+            a->committed = 0;
+            a->need_commit = 1;
+        }
+    } else if (a->base == 0) {
         void *p = mmap((void *)0, GM_ARENA_CAP, 0x1 | 0x2, 0x1000 | 0x2, -1, 0);
         if (p == (void *)-1)
             return (void *)-1;
         a->base = (unsigned char *)p;
         a->used = 0;
         a->cap = GM_ARENA_CAP;
+        a->committed = GM_ARENA_CAP;
+        a->need_commit = 0;
     }
     if (size > 0) {
-        if (size > (long)(a->cap - a->used))
+        unsigned long need = (unsigned long)size;
+        if (need > a->cap - a->used)
             return (void *)-1;
+        if (a->need_commit) {
+            unsigned long endp = gm_align_up(a->used + need);
+            if (endp > a->committed) {
+                unsigned long startp = a->committed;
+                if (VirtualAlloc(a->base + startp, (unsigned int)(endp - startp),
+                                 0x1000, 0x04) == 0)
+                    return (void *)-1;
+                a->committed = endp;
+            }
+        }
         {
             unsigned char *q = a->base + a->used;
-            a->used += (unsigned long)size;
+            a->used += need;
             return (void *)q;
         }
     }
@@ -1345,7 +1391,7 @@ static void *gm_brk(int k, long size)
     }
     return (void *)(a->base + a->used);
 }
-void *wsbrk__11gmallocHeapFl(void *self, long size) { (void)self; return gm_brk(1, size); }
+void *wsbrk__11gmallocHeapFl(void *self, long size) { return gm_brk(1, self, size); }
 void gcleanup__11gmallocHeapFv(void *self)
 {
     struct gm_arena *a = &gm_arenas[1];
@@ -1353,7 +1399,7 @@ void gcleanup__11gmallocHeapFv(void *self)
     if (a->base != 0)
         a->used = 0;		/* reclaim arena for a fresh heap */
 }
-void *wsbrk__Q2_3WKS11gmallocHeapFl(void *self, long size) { (void)self; return gm_brk(0, size); }
+void *wsbrk__Q2_3WKS11gmallocHeapFl(void *self, long size) { return gm_brk(0, self, size); }
 void gcleanup__Q2_3WKS11gmallocHeapFv(void *self)
 {
     struct gm_arena *a = &gm_arenas[0];
