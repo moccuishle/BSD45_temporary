@@ -1,0 +1,76 @@
+S2: protected mode, ELF staged
+S2: ELF loaded, jumping to kernel
+bios 640K+64512K e801 15360K. maxmem 7fedf000, physmem 7fedf000
+ps 100000 pe 7fedf000 mem: detected 2046 MB (phys base 0 limit 7fddf000)
+mem: plan total 2048 MB: kheap 768 MB, uheap 1024 MB, mmap 256 MB
+mem: threads 512 x (kstack 16 KB + ustack 2048 KB), policy 512
+usermode: COW refcount 523999 pages (1024 KB, 16-bit) at fec00000
+usermode: free bitmap 523999 pages (64 KB, 1 bit/page) at fd400000
+
+4.5BSD-Lite2 ELF kernel
+Kernel: KERNBASE fe000000, first free page 21b000
+Memory: maxmem 7fee0000, physmem 7fedf000, avail 100000-7fede000
+pmap: kernel_pmap 0xfe155010 pdir 0xfe214000 IdlePTD 214000
+VM: virtual_avail fe288000 virtual_end ff7ff000
+Console: VGA 80x25, COM1 present
+jlfs: mounted bsize 4096 fsize 512 frag 8 ipg 16384
+ata: ATA disk 3145728 sectors, JLFS mounted (rw)
+atapi: NECVMWar VMware IDE CDR10
+atapi: capacity 70214 sectors
+root: ISO9660 on ATAPI CD, lba 24, 2048 bytes
+zcomp: 128 slots x 2048 bytes (256 KB pool)
+kstr: strings ASCII
+kthread: 512 thread slots at fc000000 (16 KB stacks)
+usermode: user VA heap 9000000-49000000 (1024 MB), mmap 49000000-aff00000 (1647 MB)
+usermode: 1024 proc slots at fb000000 (2808 KB)
+usermode: fd table at fd420000 (64 fds/slot, 3328 KB)
+usermode: fd slot locks at fd000000 (512 KB)
+kthread: spawn softirq tid 1073741824
+kthread: spawn aio tid 1073741825
+aio: 8 submission slots at fe500000
+smp: per-CPU ready, 1 CPU (SMP disabled)
+clock: 100 Hz, IRQ0 enabled, quantum 2 ticks
+
+BSD/386 monitor - type 'help' for commands
+bsd45> smpon
+acpi: MADT 7feeea29 cpus 6 ioapic 1 iso 1
+acpi: iso irq 0 -> gsi 2 flags 5
+smp: MP table absent, CPUID logical 6 cores 6 smt 1 htt 1
+smp: enabling, 6 CPU(s) detected, lapic mapped
+smp: lapic timer calibrated (period 41231)
+clock: BSP now on the LAPIC timer (period 41231), PIT retired
+smp: AP page dir b86000 (low PT b87000), tramp win feb00000
+smp: AP trampoline 792 bytes at 7000, pd b86000
+smp: starting 5 AP(s) via INIT/SIPI
+smpon: 6 CPU(s) online
+bsd45> smpuser 1
+smpuser: AP user dispatch on
+bsd45> 
+bsd45> shell
+exec /sbin/init: via vnode (10508 bytes)
+exec /sbin/init: entry 8048000 pd b90000
+init: starting /bin/sh
+# export PAL_DISABLE_ASSERTS=1
+# cd /mnt/tmp
+# ls -l /mnt/tmp/runtime_wks /mnt/tmp/hello.exe /mnt/tmp/bcltest.exe
+ls: -l: No such file or directory
+/mnt/tmp/runtime_wks
+/mnt/tmp/hello.exe
+/mnt/tmp/bcltest.exe
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shmlockfile
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.rotor_pal_shm_segment_1
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.file_mapping*
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.shm*
+# rmdir /mnt/tmp/.rotor-pal-0--1--1
+rmdir: /mnt/tmp/.rotor-pal-0--1--1: No such file or directory
+# /mnt/tmp/runtime_wks /mnt/tmp/hello.exe > /mnt/tmp/s583_hello.log 2>&1
+# echo HELLO_RC=$?--1/.rotor_pal_shm_segment_1
+HELLO_RC=0--1/.rotor_pal_shm_segment_1
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.file_mapping*
+# rm -f /mnt/tmp/.rotor-pal-0--1--1/.shm*
+# rmdir /mnt/tmp/.rotor-pal-0--1--1
+rmdir: /mnt/tmp/.rotor-pal-0--1--1: Directory not empty
+# /mnt/tmp/runtime_wks /mnt/tmp/bcltest.exe > /mnt/tmp/s583_bcl.log 2>&1
+# echo BCL_RC=$?
+BCL_RC=0
+# c
