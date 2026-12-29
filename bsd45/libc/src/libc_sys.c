@@ -994,10 +994,12 @@ yywrap(void)
 double
 atof(const char *s)
 {
-	double v = 0.0, scale = 1.0;
-	int neg = 0;
+	long double v = 0.0L;
+	int neg = 0, nd = 0, exp = 0, esign = 0;
+	int any = 0;
 
-	while (*s == ' ' || *s == '\t' || *s == '\n')
+	while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r' ||
+	    *s == '\v' || *s == '\f')
 		s++;
 	if (*s == '-') {
 		neg = 1;
@@ -1005,19 +1007,66 @@ atof(const char *s)
 	} else if (*s == '+')
 		s++;
 	while (*s >= '0' && *s <= '9') {
-		v = v * 10.0 + (*s - '0');
+		int d = *s - '0';
+		if (v != 0.0L || d != 0) {
+			if (nd < 19) {
+				v = v * 10.0L + (long double)d;
+				nd++;
+			} else {
+				exp++;
+			}
+		}
+		any = 1;
 		s++;
 	}
 	if (*s == '.') {
 		s++;
 		while (*s >= '0' && *s <= '9') {
-			v = v * 10.0 + (*s - '0');
-			scale *= 10.0;
+			int d = *s - '0';
+			if (v != 0.0L || d != 0) {
+				if (nd < 19) {
+					v = v * 10.0L + (long double)d;
+					nd++;
+				}
+			}
+			exp--;
+			any = 1;
 			s++;
 		}
 	}
-	v /= scale;
-	return (neg ? -v : v);
+	if (*s == 'e' || *s == 'E') {
+		const char *p = s + 1;
+		int e = 0;
+		if (*p == '-') {
+			esign = 1;
+			p++;
+		} else if (*p == '+')
+			p++;
+		if (*p >= '0' && *p <= '9') {
+			while (*p >= '0' && *p <= '9') {
+				if (e < 100000)
+					e = e * 10 + (*p - '0');
+				p++;
+			}
+			exp += (esign ? -e : e);
+			s = p;
+		}
+	}
+	if (!any)
+		return (0.0);
+	if (exp > 400)
+		exp = 400;
+	if (exp < -400)
+		exp = -400;
+	if (exp > 0) {
+		while (exp-- > 0)
+			v *= 10.0L;
+	} else if (exp < 0) {
+		while (exp++ < 0)
+			v /= 10.0L;
+	}
+	v = (neg ? -v : v);
+	return ((double)v);
 }
 
 const char *const sys_siglist[32] = {
