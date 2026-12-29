@@ -36,26 +36,81 @@ extern int fputc(int, void *);
 extern long fread(void *, unsigned long, unsigned long, void *);
 extern long fwrite(const void *, unsigned long, unsigned long, void *);
 
-/* ---- raw socket gaps: BSD45 has no network stack ---- */
-int socket(int a, int b, int c) { return -1; }
-int bind(int s, void *addr, int len) { return -1; }
-int listen(int s, int backlog) { return -1; }
-int accept(int s, void *addr, int *len) { return -1; }
-int connect(int s, void *addr, int len) { return -1; }
-int send(int s, void *buf, int len, int flags) { return -1; }
-int recv(int s, void *buf, int len, int flags) { return -1; }
-int sendto(int s, void *buf, int len, int flags, void *addr, int alen) { return -1; }
-int recvfrom(int s, void *buf, int len, int flags, void *addr, int *alen) { return -1; }
-int getsockopt(int s, int level, int optname, void *optval, int *optlen) { return -1; }
-int setsockopt(int s, int level, int optname, void *optval, int optlen) { return -1; }
-int shutdown(int s, int how) { return -1; }
-int getsockname(int s, void *addr, int *len) { return -1; }
-int getpeername(int s, void *addr, int *len) { return -1; }
-int gethostname(char *name, int len) { if (len > 0) name[0] = 0; return -1; }
-void *gethostbyname(const char *name) { return (void *)0; }
-void *gethostbyaddr(const char *addr, int len, int type) { return (void *)0; }
-unsigned int inet_addr(const char *cp) { return 0xffffffffu; }
+extern int errno;
+
+/*
+ * S583: BSD45 has no network stack in the kernel, so socket syscalls cannot
+ * be implemented here.  Return -1 and set errno = ENOSYS (78, BSD45 value)
+ * instead of leaving errno stale; gethostname/inet_addr remain useful locally.
+ */
+#define X_ENOSYS 78
+
+int socket(int a, int b, int c) { (void)a; (void)b; (void)c; errno = X_ENOSYS; return -1; }
+int bind(int s, void *addr, int len) { (void)s; (void)addr; (void)len; errno = X_ENOSYS; return -1; }
+int listen(int s, int backlog) { (void)s; (void)backlog; errno = X_ENOSYS; return -1; }
+int accept(int s, void *addr, int *len) { (void)s; (void)addr; (void)len; errno = X_ENOSYS; return -1; }
+int connect(int s, void *addr, int len) { (void)s; (void)addr; (void)len; errno = X_ENOSYS; return -1; }
+int send(int s, void *buf, int len, int flags) { (void)s; (void)buf; (void)len; (void)flags; errno = X_ENOSYS; return -1; }
+int recv(int s, void *buf, int len, int flags) { (void)s; (void)buf; (void)len; (void)flags; errno = X_ENOSYS; return -1; }
+int sendto(int s, void *buf, int len, int flags, void *addr, int alen) { (void)s; (void)buf; (void)len; (void)flags; (void)addr; (void)alen; errno = X_ENOSYS; return -1; }
+int recvfrom(int s, void *buf, int len, int flags, void *addr, int *alen) { (void)s; (void)buf; (void)len; (void)flags; (void)addr; (void)alen; errno = X_ENOSYS; return -1; }
+int getsockopt(int s, int level, int optname, void *optval, int *optlen) { (void)s; (void)level; (void)optname; (void)optval; (void)optlen; errno = X_ENOSYS; return -1; }
+int setsockopt(int s, int level, int optname, void *optval, int optlen) { (void)s; (void)level; (void)optname; (void)optval; (void)optlen; errno = X_ENOSYS; return -1; }
+int shutdown(int s, int how) { (void)s; (void)how; errno = X_ENOSYS; return -1; }
+int getsockname(int s, void *addr, int *len) { (void)s; (void)addr; (void)len; errno = X_ENOSYS; return -1; }
+int getpeername(int s, void *addr, int *len) { (void)s; (void)addr; (void)len; errno = X_ENOSYS; return -1; }
+int gethostname(char *name, int len)
+{
+    static const char hn[] = "bsd45";
+    int i;
+
+    if (name == 0 || len <= 0)
+        return -1;
+    for (i = 0; hn[i] != 0 && i + 1 < len; i++)
+        name[i] = hn[i];
+    name[i] = 0;
+    return 0;
+}
 int h_errno = 0;
+void *gethostbyname(const char *name) { (void)name; h_errno = 1; return (void *)0; }
+void *gethostbyaddr(const char *addr, int len, int type) { (void)addr; (void)len; (void)type; h_errno = 1; return (void *)0; }
+unsigned int inet_addr(const char *cp)
+{
+    unsigned int parts[4];
+    unsigned int v;
+    int i, nd;
+    unsigned char *bp;
+
+    if (cp == 0)
+        return 0xffffffffu;
+    for (i = 0; i < 4; i++) {
+        nd = 0;
+        parts[i] = 0;
+        while (*cp >= '0' && *cp <= '9') {
+            parts[i] = parts[i] * 10u + (unsigned int)(*cp - '0');
+            if (parts[i] > 255u)
+                return 0xffffffffu;
+            cp++;
+            nd++;
+        }
+        if (nd == 0)
+            return 0xffffffffu;
+        if (i < 3) {
+            if (*cp != '.')
+                return 0xffffffffu;
+            cp++;
+        }
+    }
+    if (*cp != 0)
+        return 0xffffffffu;
+    v = 0;
+    bp = (unsigned char *)&v;
+    bp[0] = (unsigned char)parts[0];
+    bp[1] = (unsigned char)parts[1];
+    bp[2] = (unsigned char)parts[2];
+    bp[3] = (unsigned char)parts[3];
+    return v;
+}
 
 /*
  * S577: real select() on top of kernel syscall 470 (fd_poll) and 430
@@ -193,8 +248,8 @@ int select(int nfds, void *r, void *w, void *e, void *tv)
 }
 
 /* ---- remaining unsupported POSIX gaps (documented in S583) ---- */
-int mkfifo(const char *path, int mode) { (void)path; (void)mode; return -1; }
-long ptrace(int req, int pid, void *addr, int data) { (void)req; (void)pid; (void)addr; (void)data; return -1; }
+/* BSD45 has no mkfifo syscall in its kernel (SYS_mkfifo 132 unimplemented). */
+int mkfifo(const char *path, int mode) { (void)path; (void)mode; errno = 78; return -1; }
 void sync(void) {}
 char *setlocale(int category, const char *locale) { (void)category; (void)locale; return (char *)"C"; }
 int toupper(int c) { return (c >= 'a' && c <= 'z') ? c - 32 : c; }

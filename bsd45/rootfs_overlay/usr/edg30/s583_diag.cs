@@ -1,23 +1,36 @@
 using System;
+using System.IO;
+using System.Reflection;
+using System.Text;
 
-class M
+class D
 {
+    static object S1;
+
     static void Main()
     {
-        Console.WriteLine("S1");
-        object[] a = new object[2];
-        Console.WriteLine("S2");
-        a[0] = 7;
-        Console.WriteLine("S3");
-        a[1] = "z";
-        Console.WriteLine("S4");
-        Console.WriteLine("join=" + a[0] + "-" + a[1]);
-        Console.WriteLine("S5");
-        string s = String.Format(null, "{0}-{1}", a);
-        Console.WriteLine("S6 " + s);
-        Console.WriteLine("S7");
-        string t = String.Format("{0}-{1}", 7, "z");
-        Console.WriteLine("S8 " + t);
-        Console.WriteLine("SDone");
+        Console.WriteLine("D8 start");
+        S1 = new object();
+        object local = S1;
+        object fbE = EncoderFallback.ExceptionFallback;
+        object fbD = DecoderFallback.ExceptionFallback;
+        object utf8 = Encoding.UTF8;
+        Console.WriteLine("pre eq=" + object.ReferenceEquals(fbE, EncoderFallback.ExceptionFallback));
+        Console.WriteLine("pre s1=" + S1.GetHashCode());
+        Console.WriteLine("pre fbE=" + fbE.GetHashCode());
+        Console.WriteLine("pre fbD=" + fbD.GetHashCode());
+        Console.WriteLine("pre utf8=" + utf8.GetHashCode());
+        GC.Collect();
+        Console.WriteLine("post eq=" + object.ReferenceEquals(fbE, EncoderFallback.ExceptionFallback));
+        object f2 = EncoderFallback.ExceptionFallback;
+        Console.WriteLine("post eq2=" + object.ReferenceEquals(fbE, f2));
+        Console.WriteLine("post s1 type=" + S1.GetType().FullName);
+        Console.WriteLine("post local type=" + local.GetType().FullName);
+        Console.WriteLine("post fbE type=" + fbE.GetType().FullName);
+        Console.WriteLine("post f2 type=" + f2.GetType().FullName);
+        Console.WriteLine("post f2 hash=" + f2.GetHashCode());
+        Console.WriteLine("post utf8 type=" + utf8.GetType().FullName);
+        Console.WriteLine("post utf8 hash=" + utf8.GetHashCode());
+        Console.WriteLine("D8 done");
     }
 }
