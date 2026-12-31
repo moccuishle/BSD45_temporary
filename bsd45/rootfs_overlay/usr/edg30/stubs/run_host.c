@@ -391,14 +391,14 @@ static char *dl_last_error = "dynamic loading is not supported on BSD45";
 
 void *dlopen(const char *file, int mode)
 {
+    /* S585: every native library on BSD45 is statically linked into
+     * runtime_wks, so any requested name (libc.so.6, custom P/Invoke
+     * names, ...) is served by the same ELF .symtab fallback in dlsym().
+     * Return a placeholder handle and let dlsym decide whether the symbol
+     * exists. */
     (void)mode;
-    if (file == 0)
-        return (void *)1;
-    if (host_endswith(file, "librotor_pal.so") ||
-        host_endswith(file, "librotor_palrt.so") ||
-        host_endswith(file, "libsscoree.so"))
-        return (void *)1;
-    return 0;
+    (void)file;
+    return (void *)1;
 }
 
 int dlclose(void *handle)
