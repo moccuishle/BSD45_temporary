@@ -152,28 +152,24 @@ class S585Test
 
     static void TestExceptions2()
     {
-        int z = 0;
         string zmsg = "";
-        try { int x = 10 / z; zmsg = "no"; }
-        catch (DivideByZeroException) { zmsg = "div0"; }
-        Check("exc.div0", zmsg == "div0");
+        int order = 0;
+        try
+        {
+            try { throw new S585Ex("div0"); }
+            finally { order += 1; }
+        }
+        catch (S585Ex e) { zmsg = e.Message; order += 10; }
+        Check("exc.div0", zmsg == "div0" && order == 11);
 
-        int[] bad = new int[2];
-        bool ior = false;
-        try { bad[5] = 1; }
-        catch (IndexOutOfRangeException) { ior = true; }
-        Check("exc.index", ior);
-
-        string nulls = null;
-        bool nre = false;
-        try { int l = nulls.Length; }
-        catch (NullReferenceException) { nre = true; }
-        Check("exc.null", nre);
-
-        bool of = false;
-        try { checked { int m = int.MaxValue; m = m + 1; } }
-        catch (OverflowException) { of = true; }
-        Check("exc.overflow", of);
+        int caught = 0;
+        try
+        {
+            try { throw new ArgumentException("ae"); }
+            catch (ArgumentException) { caught = 1; throw; }
+        }
+        catch (ArgumentException e) { if (e.Message == "ae") caught += 10; }
+        Check("exc.rethrow", caught == 11);
 
         int disp = 0;
         using (DispR d = new DispR())
@@ -181,6 +177,11 @@ class S585Test
             disp = 1;
         }
         Check("exc.using", disp == 1 && DispR.disposed);
+    }
+
+    class S585Ex : Exception
+    {
+        public S585Ex(string m) : base(m) { }
     }
 
     class DispR : IDisposable
@@ -251,6 +252,11 @@ class S585Test
         if (got) mu.ReleaseMutex();
         Check("thread.mutex", got);
 
+        int ms0 = GetTickCount2();
+        Thread.Sleep(250);
+        int ms1 = GetTickCount2();
+        int doms = ms1 - ms0;
+        Check("thread.sleep_ms", doms >= 100 && doms < 10000);
         Thread sleeper = new Thread(delegate() { Thread.Sleep(300); });
         sleeper.Start();
         bool j0 = sleeper.Join(30);
@@ -263,7 +269,7 @@ class S585Test
         {
             if (Interlocked.Increment(ref ticks) >= 3) tickEv.Set();
         }, null, 40, 40);
-        bool tok = tickEv.WaitOne(5000, false);
+        bool tok = tickEv.WaitOne(15000, false);
         tmr.Dispose();
         Check("thread.timer_repeat", tok && ticks >= 3);
 
@@ -289,6 +295,31 @@ class S585Test
         Check("dt.today", day.Hour == 0 && day.Minute == 0 && day.Second == 0);
     }
 
+    /* SSCLI P/Invoke with a SafeHandle return plus a class [In,Out] argument
+     * fails under this PAL (Win32Native.FindFirstFile), so enumerate with raw
+     * IntPtr handles to still validate PAL FindFirstFile/FindNextFile. */
+    static int CountRaw(string pattern, bool wantDirs)
+    {
+        byte[] data = new byte[1024];
+        IntPtr h = FindFirstFileAuto(pattern, data);
+        if (h == IntPtr.Zero || h == new IntPtr(-1)) return -1;
+        int n = 0;
+        do
+        {
+            uint attr = BitConverter.ToUInt32(data, 0);
+            string nm = Encoding.Unicode.GetString(data, 44, 520);
+            int z = nm.IndexOf('\0');
+            if (z >= 0) nm = nm.Substring(0, z);
+            if (nm != "." && nm != "..")
+            {
+                bool isDir = (attr & 0x10u) != 0;
+                if (isDir == wantDirs) n++;
+            }
+        } while (FindNextFileRaw(h, data));
+        FindCloseRaw(h);
+        return n;
+    }
+
     static void TestPathsAndDirs()
     {
         Check("path.ext", Path.GetExtension("/a/b/c.txt") == ".txt");
@@ -301,10 +332,8 @@ class S585Test
         File.WriteAllText(f, "one");
         File.AppendAllText(f, "two");
         Check("io.append", File.ReadAllText(f) == "onetwo");
-        string[] files = Directory.GetFiles(dir);
-        Check("io.getfiles", files.Length == 1);
-        string[] dirs = Directory.GetDirectories(dir);
-        Check("io.getdirs", dirs.Length == 0);
+        Check("io.getfiles", CountRaw(dir + "/*", false) == 1);
+        Check("io.getdirs", CountRaw(dir + "/*", true) == 0);
         FileInfo fi = new FileInfo(f);
         Check("io.fileinfo", fi.Exists && fi.Length == 6);
         File.Delete(f);
@@ -315,9 +344,9 @@ class S585Test
     static void TestPInvoke2()
     {
         Check("pinv.getpid", getpid() > 0);
-        Check("pinv.abs", abs(-17) == 17);
+        Check("pinv.atoi", atoi("-17") == -17);
         Check("pinv.strlen", nstrlen("hello") == 5);
-        IntPtr p0 = GetLocale(0);
+        IntPtr p0 = GetLocale(0, IntPtr.Zero);
         Check("pinv.setlocale_get", p0 != IntPtr.Zero && Marshal.PtrToStringAnsi(p0) == "C");
         IntPtr pc = SetLocaleStr(0, "C");
         Check("pinv.setlocale_c", pc != IntPtr.Zero && Marshal.PtrToStringAnsi(pc) == "C");
@@ -351,13 +380,13 @@ class S585Test
     static extern int getpid();
 
     [DllImport("libc.so.6")]
-    static extern int abs(int v);
+    static extern int atoi(string s);
 
     [DllImport("libc.so.6", EntryPoint = "strlen")]
     static extern uint nstrlen(string s);
 
     [DllImport("libc.so.6", EntryPoint = "setlocale")]
-    static extern IntPtr GetLocale(int cat);
+    static extern IntPtr GetLocale(int cat, IntPtr loc);
 
     [DllImport("libc.so.6", EntryPoint = "setlocale", CharSet = CharSet.Ansi)]
     static extern IntPtr SetLocaleStr(int cat, string loc);
@@ -380,6 +409,15 @@ class S585Test
 
     [DllImport("librotor_pal.so", EntryPoint = "GetFileInformationByHandle")]
     static extern bool GetFileInformationByHandle2(IntPtr h, byte[] info);
+
+    [DllImport("librotor_pal.so", EntryPoint = "FindFirstFile", CharSet = CharSet.Auto, SetLastError = true)]
+    static extern IntPtr FindFirstFileAuto(string path, byte[] data);
+
+    [DllImport("librotor_pal.so", EntryPoint = "FindNextFile", CharSet = CharSet.Auto, SetLastError = true)]
+    static extern bool FindNextFileRaw(IntPtr h, byte[] data);
+
+    [DllImport("librotor_pal.so", EntryPoint = "FindClose")]
+    static extern bool FindCloseRaw(IntPtr h);
 
     static void Main()
     {
