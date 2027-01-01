@@ -37,6 +37,7 @@ struct net_waiter {
 	struct kthread	*nw_t;
 	struct sysregs	*nw_regs;
 	unsigned	nw_deadline;
+	int		nw_ready_result;
 };
 
 static struct net_waiter net_waiters[NET_NWAITERS];
@@ -73,6 +74,7 @@ net_wait_init(void)
 		net_waiters[i].nw_t = 0;
 		net_waiters[i].nw_regs = 0;
 		net_waiters[i].nw_deadline = 0;
+		net_waiters[i].nw_ready_result = 0;
 	}
 	return (0);
 }
@@ -88,12 +90,14 @@ net_wait_wake_slot(struct net_waiter *w, int result)
 	struct process *p;
 	struct kthread *t;
 	struct sysregs *regs;
+	int ready_result;
 
 	if (!w->nw_used)
 		return;
 	p = w->nw_p;
 	t = w->nw_t;
 	regs = w->nw_regs;
+	ready_result = w->nw_ready_result;
 	w->nw_used = 0;
 	w->nw_so = 0;
 	w->nw_events = 0;
@@ -101,7 +105,10 @@ net_wait_wake_slot(struct net_waiter *w, int result)
 	w->nw_t = 0;
 	w->nw_regs = 0;
 	w->nw_deadline = 0;
+	w->nw_ready_result = 0;
 
+	if (result == 0)
+		result = ready_result;
 	if (p == 0 || t == 0 || regs == 0)
 		return;
 	if (!t->t_used || KT_BASE(t->t_state) != KT_BLOCK)
@@ -184,6 +191,7 @@ net_wait_cancel_proc(struct process *p)
 			net_waiters[i].nw_t = 0;
 			net_waiters[i].nw_regs = 0;
 			net_waiters[i].nw_deadline = 0;
+			net_waiters[i].nw_ready_result = 0;
 		}
 	}
 	net_lock_exit();
@@ -212,7 +220,8 @@ net_wait_cancel_tcb(struct kthread *t)
  * Does not return when it parks the TCB (proc_sched resumes user directly).
  */
 int
-net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r)
+net_sock_wait_ex(int fd, unsigned events, int timeout, struct sysregs *r,
+    int ready_result)
 {
 	struct process *p = cur;
 	struct kthread *t = cur_thread;
@@ -262,6 +271,7 @@ net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r)
 	w->nw_events = events;
 	w->nw_p = p;
 	w->nw_t = t;
+	w->nw_ready_result = ready_result;
 	saved = net_tcb_regs(t);
 	w->nw_regs = saved;
 	*saved = *r;
@@ -290,4 +300,10 @@ net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r)
 	/* NOTREACHED */
 	(void)had;
 	return (0);
+}
+
+int
+net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r)
+{
+	return (net_sock_wait_ex(fd, events, timeout, r, 0));
 }

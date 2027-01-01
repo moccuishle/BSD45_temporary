@@ -1884,8 +1884,14 @@ bsd45_syscall(struct sysregs *r)
 			int ev = (rw == 1) ? 1 : 2;
 			int rr;
 			qspin_unlock(fd_slot_lock(cur, fd));
-			rr = net_sock_wait(fd, (unsigned)ev, 0, r);
-			tf_ret(r) = (rr == 0) ? 1 : 0;
+			rr = net_sock_wait_ex(fd, (unsigned)ev, block ? -1 : 0,
+			    r, 1);
+			if (rr == 0)
+				tf_ret(r) = 1;
+			else if (rr == -EWOULDBLOCK)
+				tf_ret(r) = 0;
+			else
+				tf_ret(r) = (unsigned)rr;
 			break;
 		}
 		if (fp->type != FD_PIPE) {

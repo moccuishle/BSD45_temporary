@@ -226,6 +226,8 @@ tcp_bulk(void)
 		close(l);
 		return (-1);
 	}
+	printf("NETTEST bulk listening port %d\n", (int)ntohs(la.sin_port));
+	fflush(stdout);
 	pid = fork();
 	if (pid < 0) { fail("tcp bulk fork"); close(l); return (-1); }
 	if (pid == 0) {
@@ -233,13 +235,19 @@ tcp_bulk(void)
 		struct sockaddr_in from;
 		int total = 0, w;
 
+		printf("NETTEST bulk child enter\n");
+		fflush(stdout);
 		a = accept(l, (struct sockaddr *)&from, &alen);
+		printf("NETTEST bulk child accept=%d errno=%d\n", a, errno);
+		fflush(stdout);
 		if (a < 0) _exit(2);
 		while (total < BIGLEN) {
 			n = recv(a, rx + total, BIGLEN - total, 0);
-			if (n <= 0) _exit(3);
+			if (n <= 0) { printf("NETTEST bulk child recv=%d errno=%d\n", n, errno); fflush(stdout); _exit(3); }
 			total += n;
 		}
+		printf("NETTEST bulk child received all\n");
+		fflush(stdout);
 		bad = 0;
 		for (i = 0; i < BIGLEN; i++)
 			if (rx[i] != tx[i])
@@ -254,6 +262,8 @@ tcp_bulk(void)
 		close(a);
 		_exit(0);
 	}
+	printf("NETTEST bulk parent pid=%d\n", (int)pid);
+	fflush(stdout);
 	close(l);
 	/* child inherited tx/rx copies; parent still has l open; l is shared */
 	c = socket(AF_INET, SOCK_STREAM, 0);
@@ -263,6 +273,8 @@ tcp_bulk(void)
 		close(c);
 		return (-1);
 	}
+	printf("NETTEST bulk parent connected\n");
+	fflush(stdout);
 	got = 0;
 	while (got < BIGLEN) {
 		n = send(c, tx + got, BIGLEN - got, 0);
