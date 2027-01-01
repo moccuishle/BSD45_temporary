@@ -232,6 +232,7 @@ foreach ($af in $asmSrcs) {
 Write-Step "port glue"
 $glueItems = @(
     @{ Src = (Join-Path $ws "libc\src\libc_sys.c");      Out = "$obj\libc_sys.o";      Extra = @() }
+    @{ Src = (Join-Path $ws "libc\src\socket_sys.c");    Out = "$obj\lc_socket.o";     Extra = @() }
     @{ Src = (Join-Path $ws "libc\src\pthread.c");       Out = "$obj\pthread_lib.o";   Extra = @() }
     # S551: no dtoa.c shim any more - the real 4.4BSD strtod.c carries
     # __dtoa, and a second definition would collide at link time.
@@ -539,7 +540,7 @@ if ($Target -eq "sh") {
     # S438: compile them all in one parallel batch first, then link - the link
     # step is a fraction of a second and does not parallelise well.
     # ?????????????????????????????????????
-    $tools = @("echo", "ls", "cat", "mkdir", "rmdir", "kill", "sleep", "rm", "cp", "mv", "wc", "grep", "head", "tail", "df", "mount", "ps", "uname", "kdebug", "true", "false", "date", "vmstat", "mmaptest", "vmlife", "pglife", "subtest", "pthread", "schedtest", "pthpreempt", "pthmain", "aiotest", "rdstress", "uring", "spin", "cowtest", "crash", "badptr", "ipctest", "proctest", "fdbench", "cpubench", "mkfs.jlfs")
+    $tools = @("echo", "ls", "cat", "mkdir", "rmdir", "kill", "sleep", "rm", "cp", "mv", "wc", "grep", "head", "tail", "df", "mount", "ps", "uname", "kdebug", "true", "false", "date", "vmstat", "mmaptest", "vmlife", "pglife", "subtest", "pthread", "schedtest", "pthpreempt", "pthmain", "aiotest", "rdstress", "uring", "spin", "cowtest", "crash", "badptr", "ipctest", "proctest", "fdbench", "cpubench", "mkfs.jlfs", "nettest")
     $toolItems = @()
     foreach ($tool in $tools) {
         $toolItems += @{ Src = (Join-Path $ws "libexec\$tool.c"); Out = "$obj\$tool.o"; Extra = @() }
