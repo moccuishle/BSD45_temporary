@@ -197,23 +197,29 @@ class S588Test
             int nw = sk_select(cs + 1, null, wset, null, MakeTv(0, 0));
             Check("tcp.select_write", nw == 1 && GetBit(wset, cs));
 
-            byte[] outb = new byte[32768];
-            for (int i = 0; i < outb.Length; i++) outb[i] = (byte)((i * 7) & 0xff);
-            int sent = sk_send(cs, outb, outb.Length, 0);
-            Check("tcp.send", sent == outb.Length);
-
-            byte[] tmp = new byte[4096];
-            int total = 0;
+            byte[] chunk = new byte[4096];
+            byte[] rchunk = new byte[4096];
+            int totalSent = 0;
             bool match = true;
-            while (total < outb.Length) {
-                int n = sk_recv(asfd, tmp, tmp.Length, 0);
-                if (n <= 0) { match = false; break; }
-                for (int i = 0; i < n; i++) {
-                    if (tmp[i] != outb[total + i]) { match = false; break; }
+            for (int round = 0; round < 8 && match; round++) {
+                for (int i = 0; i < chunk.Length; i++) {
+                    chunk[i] = (byte)(((round * 4096 + i) * 7) & 0xff);
                 }
-                total += n;
+                int sent = sk_send(cs, chunk, chunk.Length, 0);
+                if (sent != chunk.Length) { match = false; break; }
+                totalSent += sent;
+                int got = 0;
+                while (got < chunk.Length) {
+                    int n = sk_recv(asfd, rchunk, rchunk.Length, 0);
+                    if (n <= 0) { match = false; break; }
+                    for (int i = 0; i < n; i++) {
+                        if (rchunk[i] != chunk[got + i]) { match = false; break; }
+                    }
+                    got += n;
+                }
             }
-            Check("tcp.echo_data", match && total == outb.Length);
+            Check("tcp.send", totalSent == 32768);
+            Check("tcp.echo_data", match && totalSent == 32768);
 
             byte[] rep = new byte[2048];
             for (int i = 0; i < rep.Length; i++) rep[i] = (byte)((i * 13 + 5) & 0xff);
@@ -226,14 +232,17 @@ class S588Test
             Check("tcp.select_read", nr == 1 && GetBit(rset, cs));
 
             byte[] rtmp = new byte[2048];
-            int rg = sk_recv(cs, rtmp, rtmp.Length, 0);
-            bool rmatch = rg == rep.Length;
-            if (rmatch) {
+            int rtotal = 0;
+            bool rmatch = true;
+            while (rtotal < rep.Length) {
+                int rg = sk_recv(cs, rtmp, rtmp.Length, 0);
+                if (rg <= 0) { rmatch = false; break; }
                 for (int i = 0; i < rg; i++) {
-                    if (rtmp[i] != rep[i]) { rmatch = false; break; }
+                    if (rtmp[i] != rep[rtotal + i]) { rmatch = false; break; }
                 }
+                rtotal += rg;
             }
-            Check("tcp.reply_recv", rmatch);
+            Check("tcp.reply_recv", rmatch && rtotal == rep.Length);
             sk_close(asfd);
         }
 

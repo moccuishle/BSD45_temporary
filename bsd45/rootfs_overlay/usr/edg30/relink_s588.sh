@@ -6,10 +6,11 @@ export PATH=/usr/bin:/bin:$PATH
 export PAL_DISABLE_ASSERTS=1
 export TMPDIR=/mnt/tmp
 cd /mnt/tmp
-rm -f /mnt/tmp/lc_socket.o
-ar x /usr/lib/libc.a lc_socket.o
-echo S588_AR_RC=$?
-ls -l /mnt/tmp/lc_socket.o
+if [ ! -f /mnt/tmp/lc_socket.o ]; then
+    ar x /usr/lib/libc.a lc_socket.o
+    echo S588_AR_RC=$?
+fi
+ls /mnt/tmp/lc_socket.o
 gcc -Wl,--allow-multiple-definitions \
   /mnt/tmp/cee_partial.o \
   /mnt/tmp/fjit/fjit/fjit.o \

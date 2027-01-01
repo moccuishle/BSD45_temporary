@@ -13,7 +13,7 @@
 
 ## 目录
 
-- **近期任务（2026-12-15 ~ 2027-01-02）**：[S587](#s587) · [S586](#s586) · [S585](#s585) · [S584](#s584) · [S583](#s583) · [S582](#s582) · [S581](#s581) · [S580](#s580) · [S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
+- **近期任务（2026-12-15 ~ 2027-01-02）**：[S588](#s588) · [S587](#s587) · [S586](#s586) · [S585](#s585) · [S584](#s584) · [S583](#s583) · [S582](#s582) · [S581](#s581) · [S580](#s580) · [S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
 - **2026-12-11 ~ 2026-12-15**：[S573](#s573) · [S572](#s572) · [S567](#s567) · [S566](#s566) · [S565](#s565) · [S564](#s564) · [S563](#s563) · [S562](#s562) · [S561](#s561) · [S556](#s556) · [S557](#s557)
 - **工具链 / 客户机自举（2026-12-11）**：[S554](#s554) · [S553](#s553) · [S552](#s552) · [S551](#s551) · [S550](#s550) · [S549](#s549) · [S548](#s548)
 - **历史快照**：[一、当前状态（S506 ~ S547 提交流水）](#status) · [二、下一步（S554 暂停点）](#next-steps)
@@ -23,6 +23,25 @@
 ---
 
 # 第一部分：近期任务详情（2026-12-11 ~ 2027-01-02）
+
+## S588
+
+**S583 第五阶段——4.4BSD-Lite2 回环网络栈接入与 CLR socket/select 打通（2027-01-02）**
+
+**结论**：验收通过——内核网络栈（lo0 127.0.0.1、socket syscalls 471..485、sock_wait 483、fd_poll/select 470）与客机 libc `socket_sys.c` 接入后，`/bin/nettest.elf` PASS、`/bin/netstr.elf`（4 worker × 6 轮 TCP 32KB + UDP 1500B）PASS（SMP 与单核均通过，日志 `build/vm_nettest*.log`、`build/vm_netstress*.log`）；CLR 侧 `extra_stubs.c` 移除 ENOSYS socket 桩，`runtime_wks` 追加客机 libc `lc_socket.o` 重链，P/Invoke socket/select 全部走真实实现，新增 `s588test.cs` 20/20 PASS，全套回归 `hello`/`bcltest`/`s586test` 13/13/`s587test` 75/75/`s585test` 81/81/`s583test` 91/91 无回归；产物同步 `BSD45_clr.git`（`6c13fda`）。
+
+**完成内容**
+1. **内核网络栈修复与等待协议**：`kernel/net/netinet/tcp_input.c` 两处 `sowwakeup(so)` 改为无条件调用（BSD45 等待者不设 `SB_NOTIFY`，原保护导致批量 TCP 挂起）；`kernel/thread/thread_sched.c` 单核无就绪线程时存在网络/AIO kthread 则进入 idle 等待而不是 fatal dump；`kernel/net/bsd45/net_wait.c` 新增 `net_sock_wait_ex(fd, events, timeout, r, ready_result)`（`nw_ready_result`）与 `net_compat.h` 声明；`kernel/sys/kern_syscall.c` 的 `fd_poll`（case 470）对 `FD_SOCKET` 在 `block!=0` 时以 timeout=-1 阻塞等待，就绪返回 1。
+2. **客机 libc 与网络测试程序**：`libc/src/socket_sys.c` 提供阻塞语义 socket 包装（socket/bind/listen/accept/connect/send/recv/sendto/recvfrom/getsockopt/setsockopt/getsockname/getpeername/shutdown/htons/ntohs/htonl/ntohl），由 `build_sh.ps1` 编成 `lc_socket.o` 进 `libc.a`；新增 `libexec/nettest.c`（UDP 收发 + TCP 基本/128KB 批量）与 `libexec/netstress.c`（4 worker × 6 轮 TCP 32KB echo + UDP 1500B echo，SO_REUSEADDR/端口复用），加入 `build_sh.ps1` 工具列表与 `build_iso.ps1`。
+3. **ISO 内 netstress 文件名改短**：ISO9660 level 1 只允许 8.3 文件名，`build_iso.ps1` 将 `out/userland/netstress.elf` 打包为 `/bin/NETSTR.ELF`（客机内 `/bin/netstr.elf`），重建 ISO（143,794,176 B）后重跑压力测试，SMP 与单核均输出 `NETSTRESS worker 0..3 ok` + `NETSTRESS PASS`；`/bin/nettest.elf` 同样 PASS。
+4. **CLR socket/select 打通**：`rootfs_overlay/usr/edg30/stubs/extra_stubs.c` 删除 socket/bind/listen/accept/connect/send/recv/sendto/recvfrom/getsockopt/setsockopt/shutdown/getsockname/getpeername 的 ENOSYS 桩（保留 `gethostname` 与 `select`），同步进 `boot.jlfs` 的 `/edg30/stubs/extra_stubs.c`；为保留 S586 的 `cee_partial.o` NDirect 补丁，不改写 `cee_partial.o`，而是从 `libc.a` 提取 `lc_socket.o` 注入 `/mnt/tmp/lc_socket.o`，在 `relink_s588.sh` 中把 `lc_socket.o` 放在 `s585_override.o` 之后、`run_host_new.o` 之前重链 `runtime_wks`（`gcc -Wl,--allow-multiple-definitions`），用真实符号覆盖旧 ENOSYS 定义。
+5. **回归测试**：`s583test.cs` 的 `net.unsupported` 改为 `net.socket`（真实 `socket(2,1,0)>=0` 并 `close`）；`s587test.cs` 的 `p2.net_enosys` 改为 `p2.net_socket`（同上）；新增 `s588test.cs`（20 项）：UDP socket/bind/getsockname/select idle/select ready/sendto/recvfrom/select drain，TCP SO_REUSEADDR setsockopt/getsockopt、listen/connect/accept、select write、8×4KB 流式 echo、reply send/select read/recv。
+6. **验证（2027-01-02）**：
+   - 网络压力：`build/vm_netstress.log`（SMP 6 核）与 `build/vm_netstress_sc.log`（单核）均 `NETSTRESS PASS`；`build/vm_nettest*.log` 均 `NETTEST PASS`。
+   - CLR：`build/vm_s588f.log`：`S588_LD_RC=0`、`S588_CP_RC=0`、`Hello from BSD45 C#`、`S588TEST done pass=20 fail=0`、`S588_RUN_DONE`；`build/vm_s588full.log`：`Hello from BSD45 C#`、`BCLTEST done fc=3`、`S586TEST done pass=13 fail=0`、`S587TEST done pass=75 fail=0`、`S585TEST done pass=81 fail=0`、`S583TEST done pass=91 fail=0`、`S588TEST done pass=20 fail=0`。
+   - 已知限制：外部网络接口（e1000/ARP/VMware NAT）尚未实现，当前仅 lo0 回环；SMP 用户进程退出 teardown 旧故障仍在，全套 CLR 回归用单核规避。
+
+**相关文件**：`bsd45/kernel/net/bsd45/{net_wait.c,net_compat.h,net_syscall.c}`、`bsd45/kernel/net/netinet/tcp_input.c`、`bsd45/kernel/sys/kern_syscall.c`、`bsd45/kernel/thread/thread_sched.c`、`bsd45/libc/src/socket_sys.c`、`bsd45/libexec/{nettest.c,netstress.c}`、`bsd45/build_iso.ps1`、`bsd45/build_sh.ps1`、`bsd45/rootfs_overlay/usr/edg30/{stubs/extra_stubs.c,relink_s588.sh,run_s588.sh,s588test.cs,s583test.cs,s587test.cs}`；产物 `BSD45_clr.git` `6c13fda`。
 
 ## S587
 
