@@ -17,8 +17,8 @@
 #include <unistd.h>
 #include <errno.h>
 
-#define NWORK	4
-#define ROUNDS	6
+#define NWORK	6
+#define ROUNDS	10
 #define TCPSZ	32768
 #define UDPSZ	1500
 
@@ -248,6 +248,9 @@ main(void)
 					fflush(stdout);
 					_exit(11);
 				}
+				printf("NETSTRESS worker %d round %d ok\n",
+				    i, r);
+				fflush(stdout);
 			}
 			printf("NETSTRESS worker %d ok\n", i);
 			fflush(stdout);

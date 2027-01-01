@@ -1864,7 +1864,7 @@ bsd45_syscall(struct sysregs *r)
 	}
 
 	/* ---- S577: fd readiness poll (select/poll backend) ------------ */
-	case 470: {			/* fd_poll(fd, rw, block) */
+	case 470: {			/* fd_poll(fd, rw, block[, timeout_ticks]) */
 		int fd = (int)tf_arg1(r), rw = (int)tf_arg2(r);
 		int block = (int)tf_arg3(r), pidx;
 		struct kfd *fp;
@@ -1882,13 +1882,20 @@ bsd45_syscall(struct sysregs *r)
 		}
 		if (fp->type == FD_SOCKET) {
 			int ev = (rw == 1) ? 1 : 2;
-			int rr;
+			int rr, timeout = 0;
+
+			if (block) {
+				timeout = (int)tf_arg4(r);
+				if (timeout == 0)
+					timeout = -1;
+				if (timeout < -1)
+					timeout = -1;
+			}
 			qspin_unlock(fd_slot_lock(cur, fd));
-			rr = net_sock_wait_ex(fd, (unsigned)ev, block ? -1 : 0,
-			    r, 1);
+			rr = net_sock_wait_ex(fd, (unsigned)ev, timeout, r, 1);
 			if (rr == 0)
 				tf_ret(r) = 1;
-			else if (rr == -EWOULDBLOCK)
+			else if (rr == -EWOULDBLOCK || rr == -ETIMEDOUT)
 				tf_ret(r) = 0;
 			else
 				tf_ret(r) = (unsigned)rr;
@@ -1906,6 +1913,23 @@ bsd45_syscall(struct sysregs *r)
 			break;
 		}
 		tf_ret(r) = (unsigned)pipe_poll(pidx, rw, block, r);
+		break;
+	}
+	case 486: {			/* net_poll_wait(fds_events, n, timeout_ticks) */
+		unsigned int fe[64];
+		int n = (int)tf_arg2(r), timeout = (int)tf_arg3(r);
+
+		if (n <= 0 || n > 64 || timeout < -1) {
+			tf_ret(r) = (unsigned)-EINVAL;
+			break;
+		}
+		if (!user_ok(tf_arg1(r), (unsigned)(n * sizeof(unsigned int))) ||
+		    ucopyin((void *)tf_arg1(r), fe,
+		    (unsigned)(n * sizeof(unsigned int))) != 0) {
+			tf_ret(r) = (unsigned)-EFAULT;
+			break;
+		}
+		tf_ret(r) = (unsigned)net_sock_wait_multi(fe, n, timeout, r);
 		break;
 	}
 

@@ -13,7 +13,7 @@
 
 ## 目录
 
-- **近期任务（2026-12-15 ~ 2027-01-02）**：[S588](#s588) · [S587](#s587) · [S586](#s586) · [S585](#s585) · [S584](#s584) · [S583](#s583) · [S582](#s582) · [S581](#s581) · [S580](#s580) · [S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
+- **近期任务（2026-12-15 ~ 2027-01-02）**：[S589](#s589) · [S588](#s588) · [S587](#s587) · [S586](#s586) · [S585](#s585) · [S584](#s584) · [S583](#s583) · [S582](#s582) · [S581](#s581) · [S580](#s580) · [S579](#s579) · [S578](#s578) · [S577](#s577) · [S576](#s576) · [S575](#s575) · [S574](#s574)
 - **2026-12-11 ~ 2026-12-15**：[S573](#s573) · [S572](#s572) · [S567](#s567) · [S566](#s566) · [S565](#s565) · [S564](#s564) · [S563](#s563) · [S562](#s562) · [S561](#s561) · [S556](#s556) · [S557](#s557)
 - **工具链 / 客户机自举（2026-12-11）**：[S554](#s554) · [S553](#s553) · [S552](#s552) · [S551](#s551) · [S550](#s550) · [S549](#s549) · [S548](#s548)
 - **历史快照**：[一、当前状态（S506 ~ S547 提交流水）](#status) · [二、下一步（S554 暂停点）](#next-steps)
@@ -23,6 +23,24 @@
 ---
 
 # 第一部分：近期任务详情（2026-12-11 ~ 2027-01-02）
+
+## S589
+
+**S583 第五阶段网络加固——多 fd 阻塞等待、libc select/poll、错误路径与长压力回归（2027-01-02）**
+
+**结论**：验收通过——单核与 SMP 均 `NETTEST PASS`、`NETTEST2 PASS`（34 项）、`NETSTRESS PASS`（6 worker × 10 轮，逐轮进度）；单核 CLR `S588TEST done pass=20 fail=0`，`runtime_wks` 用含 select/poll 的新 `lc_socket.o` 重链成功；产物同步 `BSD45_clr.git`（`e3dcea7`）。
+
+**完成内容**
+1. **内核多 fd 阻塞等待**：`kernel/net/bsd45/net_wait.c` 新增 `net_sock_wait_multi(fe, n, timeout, r)` 与 `net_wait_clear_slot`；同一 TCB 的多 fd waiter 以组管理，`net_wait_wake_slot` 唤醒/超时时清理该 TCB 的全部槽位；multi waiter 以 `nw_ready_result=-1` 标记，唤醒与超时统一返回 0。`kern_syscall.c` 新增 syscall 486 `net_poll_wait(fds_events, n, timeout_ticks)`（`fds_events` 每项 fd 在低 8 位、read/write 事件在 8..15 位，最多 64 项；非 socket/坏 fd 返回 1 让用户态回退）；`fd_poll`(470) 支持第 4 参数超时 tick（0=无限，>0=定时阻塞，`-ETIMEDOUT` 映射为 0 未就绪）。修复初版在 `net_lock` 内调用 `net_fd_acquire` 导致的自死锁（改为先取引用再进锁）。
+2. **客机 libc select/poll**：`libc/src/socket_sys.c` 新增 `select()`/`poll()`（新增 `libc/include/poll.h`）；多 fd socket 走 syscall 486 真阻塞，单 fd 无限等待走 fd_poll(470) 阻塞，pipe/非 socket/超 64 项回退非阻塞扫描 + `thread_yield`；超时用 430 tick 计算，`poll` 支持 POLLIN/POLLOUT/POLLNVAL 映射。
+3. **测试与压力**：新增 `libexec/nettest2.c`（34 项：多 fd select、poll、阻塞唤醒/200ms 超时、TCP select 读写、非阻塞 connect+SO_ERROR、ECONNREFUSED、TIME_WAIT/SO_REUSEADDR 复用、fd 上限与恢复）；`netstress.c` 默认改为 6 worker × 10 轮并每轮打印 `NETSTRESS worker i round r ok`；`build_sh.ps1` 工具列表加入 `nettest2`，`build_iso.ps1` 打包为 `/bin/NETST2.ELF`（客机内 `/bin/netst2.elf`），`/bin/NETSTR.ELF` 重新构建。
+4. **验证（2027-01-02）**：
+   - 单核：`build/vm_s589e.log`（`rootfs_overlay/usr/edg30/run_s589.sh`）：`NETTEST PASS`、`NETTEST2 PASS`（34/34，含 `block_wait.select_wake/select_timeout/poll_wake/poll_timeout`、`refused.econnrefused`、`tw.reuse_*`、`fdlimit.*`）、`NETSTRESS PASS`（6 worker × 10 轮）、`S588TEST done pass=20 fail=0`、`S589_RELINK_RC=0`、`S589_DONE`。
+   - SMP：`build/vm_s589_smp.log`（`run_s589_smp.sh`，`smpon`+`smpuser 1`）：`smpon: 6 CPU(s) online`、`NETTEST PASS`、`NETTEST2 PASS`、`NETSTRESS PASS`、`S589_SMP_DONE`。
+   - 修正测试计时：`gettimeofday` 只有整秒（CMOS RTC），改用 syscall 430 的 10ms tick 验证超时确实等待。
+   - 已知限制：外部网络接口（e1000/ARP/VMware NAT）未实现；SMP 用户进程退出 teardown 旧故障仍在（CLR 全套回归用单核）。
+
+**相关文件**：`bsd45/kernel/net/bsd45/{net_wait.c,net_compat.h,net_hooks.h}`、`bsd45/kernel/sys/kern_syscall.c`、`bsd45/libc/src/socket_sys.c`、`bsd45/libc/include/poll.h`、`bsd45/libexec/{nettest2.c,netstress.c}`、`bsd45/build_sh.ps1`、`bsd45/build_iso.ps1`、`bsd45/rootfs_overlay/usr/edg30/{run_s589.sh,run_s589_smp.sh}`；产物 `BSD45_clr.git` `e3dcea7`。
 
 ## S588
 

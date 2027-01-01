@@ -249,6 +249,8 @@ $netb = Join-Path $ud "nettest.elf"
 if (Test-Path $netb) { Copy-Item $netb "$isodir\bin\NETTEST.ELF" -Force }
 $netb = Join-Path $ud "netstress.elf"
 if (Test-Path $netb) { Copy-Item $netb "$isodir\bin\NETSTR.ELF" -Force }
+$netb2 = Join-Path $ud "nettest2.elf"
+if (Test-Path $netb2) { Copy-Item $netb2 "$isodir\bin\NETST2.ELF" -Force }
 $mmb = Join-Path $ud "mmaptest.elf"
 if (Test-Path $mmb) { Copy-Item $mmb "$isodir\bin\MMAPTEST.ELF" -Force }
 $vlb = Join-Path $ud "vmlife.elf"

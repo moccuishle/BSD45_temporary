@@ -79,25 +79,9 @@ net_wait_init(void)
 	return (0);
 }
 
-/*
- * Wake one waiter record.  Caller holds net_lock.  The waiter slot is
- * cleared before touching the process so close/exit/cancel cannot see a
- * stale waiter once the TCB is runnable.
- */
 static void
-net_wait_wake_slot(struct net_waiter *w, int result)
+net_wait_clear_slot(struct net_waiter *w)
 {
-	struct process *p;
-	struct kthread *t;
-	struct sysregs *regs;
-	int ready_result;
-
-	if (!w->nw_used)
-		return;
-	p = w->nw_p;
-	t = w->nw_t;
-	regs = w->nw_regs;
-	ready_result = w->nw_ready_result;
 	w->nw_used = 0;
 	w->nw_so = 0;
 	w->nw_events = 0;
@@ -106,9 +90,41 @@ net_wait_wake_slot(struct net_waiter *w, int result)
 	w->nw_regs = 0;
 	w->nw_deadline = 0;
 	w->nw_ready_result = 0;
+}
+
+/*
+ * Wake one waiter record.  Caller holds net_lock.  The waiter slot (and any
+ * other slots registered by the same TCB for a multi-fd wait) is cleared
+ * before touching the process so close/exit/cancel cannot see a stale waiter
+ * once the TCB is runnable.
+ */
+static void
+net_wait_wake_slot(struct net_waiter *w, int result)
+{
+	struct process *p;
+	struct kthread *t;
+	struct sysregs *regs;
+	int ready_result, i;
+
+	if (!w->nw_used)
+		return;
+	p = w->nw_p;
+	t = w->nw_t;
+	regs = w->nw_regs;
+	ready_result = w->nw_ready_result;
+	net_wait_clear_slot(w);
+	if (t != 0) {
+		for (i = 0; i < NET_NWAITERS; i++) {
+			if (net_waiters[i].nw_used &&
+			    net_waiters[i].nw_t == t)
+				net_wait_clear_slot(&net_waiters[i]);
+		}
+	}
 
 	if (result == 0)
-		result = ready_result;
+		result = (ready_result >= 0) ? ready_result : 0;
+	else if (result == -ETIMEDOUT && ready_result < 0)
+		result = 0;
 	if (p == 0 || t == 0 || regs == 0)
 		return;
 	if (!t->t_used || KT_BASE(t->t_state) != KT_BLOCK)
@@ -306,4 +322,116 @@ int
 net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r)
 {
 	return (net_sock_wait_ex(fd, events, timeout, r, 0));
+}
+
+#define	NET_POLL_MAX	64
+
+/*
+ * Multi-fd readiness wait for select/poll.  fe[i] packs fd in bits 0..7 and
+ * NET_EV_READ/NET_EV_WRITE in bits 8..15.  Returns 0 after parking/waking or
+ * when a socket is already ready, 1 when the set contains a non-socket/bad fd
+ * (caller falls back to fd_poll), or a negative errno.
+ */
+int
+net_sock_wait_multi(unsigned *fe, int n, int timeout, struct sysregs *r)
+{
+	struct process *p = cur;
+	struct kthread *t = cur_thread;
+	struct socket *sos[NET_POLL_MAX];
+	unsigned evs[NET_POLL_MAX];
+	int idxs[NET_POLL_MAX], slots[NET_POLL_MAX];
+	int i, j, idx, nwait = 0, slot, had, ready = 0;
+	struct sysregs *saved;
+	struct net_waiter *w;
+
+	if (p == 0 || t == 0)
+		return (-EINVAL);
+	if (n <= 0 || n > NET_POLL_MAX)
+		return (-EINVAL);
+	if (timeout < -1)
+		return (-EINVAL);
+
+	/*
+	 * Acquire socket references before taking net_lock: net_fd_acquire
+	 * itself takes fd_slot_lock then net_lock.
+	 */
+	for (i = 0; i < n; i++) {
+		int fd = (int)(fe[i] & 0xffu);
+		unsigned ev = (fe[i] >> 8) & (NET_EV_READ | NET_EV_WRITE);
+
+		if (ev == 0)
+			continue;
+		if (net_fd_acquire(fd, &idx) != 0) {
+			for (j = 0; j < nwait; j++)
+				net_socket_put(idxs[j]);
+			return (1);
+		}
+		evs[nwait] = ev;
+		idxs[nwait] = idx;
+		nwait++;
+	}
+	if (nwait == 0)
+		return (0);
+
+	net_lock_enter();
+	for (i = 0; i < nwait; i++) {
+		sos[i] = net_socket_ptr(idxs[i]);
+		if (sos[i] == 0) {
+			for (j = 0; j < nwait; j++)
+				net_socket_put_locked(idxs[j]);
+			net_lock_exit();
+			return (1);
+		}
+		if (net_so_ready(sos[i], evs[i]))
+			ready = 1;
+	}
+	if (ready || timeout == 0) {
+		for (j = 0; j < nwait; j++)
+			net_socket_put_locked(idxs[j]);
+		net_lock_exit();
+		return (0);
+	}
+	for (i = 0; i < nwait; i++) {
+		slot = -1;
+		for (j = 0; j < NET_NWAITERS; j++) {
+			if (!net_waiters[j].nw_used) {
+				slot = j;
+				break;
+			}
+		}
+		if (slot < 0) {
+			for (j = 0; j < i; j++)
+				net_wait_clear_slot(&net_waiters[slots[j]]);
+			for (j = 0; j < nwait; j++)
+				net_socket_put_locked(idxs[j]);
+			net_lock_exit();
+			return (-ENOMEM);
+		}
+		slots[i] = slot;
+		net_waiters[slot].nw_used = 2;	/* reserved */
+	}
+	saved = net_tcb_regs(t);
+	*saved = *r;
+	for (i = 0; i < nwait; i++) {
+		w = &net_waiters[slots[i]];
+		w->nw_used = 1;
+		w->nw_so = sos[i];
+		w->nw_events = evs[i];
+		w->nw_p = p;
+		w->nw_t = t;
+		w->nw_regs = saved;
+		w->nw_ready_result = -1;	/* multi wait: wake and timeout both return 0 */
+		if (timeout > 0)
+			w->nw_deadline = clock_get_ticks() + (unsigned)timeout;
+		else
+			w->nw_deadline = 0;
+		net_socket_put_locked(idxs[i]);
+	}
+	had = smp_bkl_try_drop();
+	kthread_block_tcb(0);
+	net_lock_exit();
+	proc_sched();
+	/* NOTREACHED */
+	(void)had;
+	return (0);
 }

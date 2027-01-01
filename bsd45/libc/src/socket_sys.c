@@ -11,6 +11,9 @@
 #include <sys/socket.h>
 #include <sys/errno.h>
 #include <sys/fcntl.h>
+#include <sys/time.h>
+#include <unistd.h>
+#include <poll.h>
 #include <syscall_arch.h>
 
 #define	SYS_SOCKET	471
@@ -28,6 +31,10 @@
 #define	SYS_SOCKWAIT	483
 #define	SYS_SEND	484
 #define	SYS_RECV	485
+#define	SYS_NET_POLLWAIT 486
+#define	SYS_FD_POLL	470
+#define	SYS_GETTICKS	430
+#define	SYS_THREAD_YIELD 444
 
 #define	NET_EV_READ	1
 #define	NET_EV_WRITE	2
@@ -357,4 +364,332 @@ recvfrom(int s, void *buf, size_t len, int flags,
 {
 
 	return (sock_recv_common(s, buf, len, flags, from, fromlen, 1));
+}
+
+/*
+ * S589: select()/poll() in the guest libc.  Readiness is probed through
+ * fd_poll (470); multi-fd socket waits park in the kernel via net_poll_wait
+ * (486) so select/poll no longer busy-spin, and fall back to a yield loop for
+ * pipes/non-socket descriptors or sets larger than the 64-entry kernel array.
+ */
+static int
+sel_isset(unsigned char *p, int fd)
+{
+
+	if (p == 0)
+		return (0);
+	return ((p[fd >> 3] & (1 << (fd & 7))) != 0);
+}
+
+static void
+sel_clr(unsigned char *p, int fd)
+{
+
+	if (p == 0)
+		return;
+	p[fd >> 3] &= (unsigned char)~(1 << (fd & 7));
+}
+
+static int
+sel_scan(int nfds, unsigned char *r, unsigned char *w, int clear)
+{
+	int fd, nready = 0;
+
+	for (fd = 0; fd < nfds; fd++) {
+		int rr = sel_isset(r, fd);
+		int ww = sel_isset(w, fd);
+		int rdy = 0, q;
+
+		if (rr) {
+			q = __syscall3(SYS_FD_POLL, fd, 1, 0);
+			if (q < 0) {
+				errno = -q;
+				return (-1);
+			}
+			if (q > 0)
+				rdy = 1;
+			else if (clear)
+				sel_clr(r, fd);
+		}
+		if (ww) {
+			q = __syscall3(SYS_FD_POLL, fd, 2, 0);
+			if (q < 0) {
+				errno = -q;
+				return (-1);
+			}
+			if (q > 0)
+				rdy = 1;
+			else if (clear)
+				sel_clr(w, fd);
+		}
+		if (rdy)
+			nready++;
+	}
+	return (nready);
+}
+
+int
+select(int nfds, fd_set *r, fd_set *w, fd_set *e, struct timeval *tv)
+{
+	unsigned char *rp = (unsigned char *)r;
+	unsigned char *wp = (unsigned char *)w;
+	unsigned int fe[64];
+	unsigned int start = 0, now;
+	int fd, nbits = 0, only_fd = -1, only_rw = 0, nfe = 0;
+	int infinite, ticks = 0, nready, ret;
+
+	(void)e;
+	if (nfds < 0) {
+		errno = EINVAL;
+		return (-1);
+	}
+	if (nfds > FD_SETSIZE)
+		nfds = FD_SETSIZE;
+	if (tv == 0) {
+		infinite = 1;
+	} else {
+		if (tv->tv_sec < 0 || tv->tv_usec < 0 ||
+		    tv->tv_usec >= 1000000) {
+			errno = EINVAL;
+			return (-1);
+		}
+		ticks = (int)(tv->tv_sec * 100 + (tv->tv_usec + 9999) / 10000);
+		infinite = 0;
+	}
+	for (fd = 0; fd < nfds; fd++) {
+		if (sel_isset(rp, fd)) {
+			nbits++;
+			only_fd = fd;
+			only_rw = 1;
+			if (nfe < 64)
+				fe[nfe++] = (unsigned int)fd | (1u << 8);
+		}
+		if (sel_isset(wp, fd)) {
+			nbits++;
+			only_fd = fd;
+			only_rw = 2;
+			if (nfe < 64)
+				fe[nfe++] = (unsigned int)fd | (2u << 8);
+		}
+	}
+	if (nbits == 0) {
+		if (infinite) {
+			for (;;)
+				(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+		}
+		if (ticks == 0)
+			return (0);
+		start = (unsigned int)__syscall0(SYS_GETTICKS);
+		for (;;) {
+			now = (unsigned int)__syscall0(SYS_GETTICKS);
+			if ((int)(now - start) >= ticks)
+				return (0);
+			(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+		}
+	}
+	nready = sel_scan(nfds, rp, wp, 0);
+	if (nready < 0)
+		return (-1);
+	if (nready > 0)
+		return (sel_scan(nfds, rp, wp, 1));
+	if (!infinite && ticks == 0) {
+		(void)sel_scan(nfds, rp, wp, 1);
+		return (0);
+	}
+	if (infinite && nbits == 1) {
+		int q = __syscall3(SYS_FD_POLL, only_fd, only_rw, 1);
+
+		if (q < 0) {
+			errno = -q;
+			return (-1);
+		}
+		return (q > 0) ? 1 : 0;
+	}
+	if (!infinite)
+		start = (unsigned int)__syscall0(SYS_GETTICKS);
+	if (nbits <= 64 && nfe > 0) {
+		for (;;) {
+			int wtime = -1;
+
+			if (!infinite) {
+				now = (unsigned int)__syscall0(SYS_GETTICKS);
+				if ((int)(now - start) >= ticks) {
+					(void)sel_scan(nfds, rp, wp, 1);
+					return (0);
+				}
+				wtime = ticks - (int)(now - start);
+			}
+			ret = __syscall3(SYS_NET_POLLWAIT, (long)fe, nfe,
+			    wtime);
+			if (ret < 0) {
+				errno = -ret;
+				return (-1);
+			}
+			if (ret == 0) {
+				nready = sel_scan(nfds, rp, wp, 0);
+				if (nready < 0)
+					return (-1);
+				if (nready > 0)
+					return (sel_scan(nfds, rp, wp, 1));
+				if (!infinite) {
+					now = (unsigned int)__syscall0(SYS_GETTICKS);
+					if ((int)(now - start) >= ticks) {
+						(void)sel_scan(nfds, rp, wp, 1);
+						return (0);
+					}
+				}
+				continue;
+			}
+			break;	/* ret == 1: non-socket fd, use fallback */
+		}
+	}
+	for (;;) {
+		nready = sel_scan(nfds, rp, wp, 0);
+		if (nready < 0)
+			return (-1);
+		if (nready > 0)
+			return (sel_scan(nfds, rp, wp, 1));
+		if (!infinite) {
+			now = (unsigned int)__syscall0(SYS_GETTICKS);
+			if ((int)(now - start) >= ticks) {
+				(void)sel_scan(nfds, rp, wp, 1);
+				return (0);
+			}
+		}
+		(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+	}
+}
+
+int
+poll(struct pollfd *fds, int nfds, int timeout)
+{
+	unsigned int fe[64];
+	unsigned int start = 0, now;
+	int i, nfe = 0, infinite, ticks = 0, ret;
+
+	if (nfds < 0) {
+		errno = EINVAL;
+		return (-1);
+	}
+	if (timeout < -1) {
+		errno = EINVAL;
+		return (-1);
+	}
+	infinite = (timeout < 0);
+	if (!infinite)
+		ticks = (timeout + 9) / 10;
+	for (i = 0; i < nfds; i++)
+		fds[i].revents = 0;
+	for (;;) {
+		int nready = 0;
+
+		for (i = 0; i < nfds; i++) {
+			int fd = fds[i].fd;
+			int rw = 0, rdy = 0, q;
+
+			fds[i].revents = 0;
+			if (fd < 0)
+				continue;
+			if (fds[i].events & (POLLIN | POLLPRI))
+				rw |= 1;
+			if (fds[i].events & POLLOUT)
+				rw |= 2;
+			if (rw == 0)
+				continue;
+			if (rw & 1) {
+				q = __syscall3(SYS_FD_POLL, fd, 1, 0);
+				if (q < 0) {
+					if (-q == EBADF) {
+						fds[i].revents |= POLLNVAL;
+						nready++;
+						continue;
+					}
+					errno = -q;
+					return (-1);
+				}
+				if (q > 0) {
+					fds[i].revents |= POLLIN;
+					rdy = 1;
+				}
+			}
+			if (rw & 2) {
+				q = __syscall3(SYS_FD_POLL, fd, 2, 0);
+				if (q < 0) {
+					if (-q == EBADF) {
+						fds[i].revents |= POLLNVAL;
+						nready++;
+						continue;
+					}
+					errno = -q;
+					return (-1);
+				}
+				if (q > 0) {
+					fds[i].revents |= POLLOUT;
+					rdy = 1;
+				}
+			}
+			if (rdy) {
+				nready++;
+			} else if (nfe < 64) {
+				fe[nfe++] = (unsigned int)fd |
+				    ((unsigned int)rw << 8);
+			} else {
+				nfe = 65;	/* too many for kernel wait */
+			}
+		}
+		if (nready > 0)
+			return (nready);
+		if (!infinite && ticks == 0)
+			return (0);
+		if (nfe == 0) {
+			/* Only negative fd entries or no events: sleep. */
+			if (!infinite) {
+				start = (unsigned int)__syscall0(SYS_GETTICKS);
+				for (;;) {
+					now = (unsigned int)__syscall0(SYS_GETTICKS);
+					if ((int)(now - start) >= ticks)
+						return (0);
+					(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+				}
+			}
+			(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+			continue;
+		}
+		if (nfe > 64) {
+			nfe = 0;
+			(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+			continue;
+		}
+		if (!infinite && start == 0)
+			start = (unsigned int)__syscall0(SYS_GETTICKS);
+		for (;;) {
+			int wtime = -1;
+
+			if (!infinite) {
+				now = (unsigned int)__syscall0(SYS_GETTICKS);
+				if ((int)(now - start) >= ticks)
+					return (0);
+				wtime = ticks - (int)(now - start);
+			}
+			ret = __syscall3(SYS_NET_POLLWAIT, (long)fe, nfe,
+			    wtime);
+			if (ret < 0) {
+				errno = -ret;
+				return (-1);
+			}
+			if (ret == 0) {
+				nfe = 0;
+				break;	/* rescan */
+			}
+			/* ret == 1: non-socket fd; yield-loop rescan */
+			if (!infinite) {
+				now = (unsigned int)__syscall0(SYS_GETTICKS);
+				if ((int)(now - start) >= ticks)
+					return (0);
+			}
+			(void)__syscall3(SYS_THREAD_YIELD, 0, 0, 0);
+			nfe = 0;
+			break;
+		}
+	}
 }

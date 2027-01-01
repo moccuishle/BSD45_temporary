@@ -79,6 +79,8 @@ int	net_fd_install_socket(int idx, int flags);
 int	net_sock_wait(int fd, unsigned events, int timeout, struct sysregs *r);
 int	net_sock_wait_ex(int fd, unsigned events, int timeout, struct sysregs *r,
 	    int ready_result);
+int	net_sock_wait_multi(unsigned *fe, int n, int timeout,
+	    struct sysregs *r);
 void	net_wait_cancel_proc(struct process *p);
 void	net_wait_cancel_tcb(struct kthread *t);
 
